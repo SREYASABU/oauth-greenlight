@@ -1,0 +1,404 @@
+{
+  "slug": "github",
+  "order": 1,
+  "providerDomain": "github.com",
+  "reviewed": null,
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "title": "Creating an OAuth app (GitHub Docs)",
+      "publisher": "official"
+    },
+    {
+      "id": "s2",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "title": "Authorizing OAuth apps (GitHub Docs)",
+      "publisher": "official"
+    },
+    {
+      "id": "s3",
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "title": "About OAuth app access restrictions (GitHub Docs)",
+      "publisher": "official"
+    },
+    {
+      "id": "s4",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps",
+      "title": "Differences between GitHub Apps and OAuth apps (GitHub Docs)",
+      "publisher": "official"
+    },
+    {
+      "id": "s5",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
+      "title": "Scopes for OAuth apps (GitHub Docs)",
+      "publisher": "official"
+    },
+    {
+      "id": "s6",
+      "url": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/about-github-marketplace-for-apps",
+      "title": "About GitHub Marketplace for apps (GitHub Docs)",
+      "publisher": "official"
+    }
+  ],
+  "quotes": [
+    {
+      "id": "q1",
+      "sourceId": "s1",
+      "text": "You can create and register an OAuth app under your personal account or under any organization you have administrative access to."
+    },
+    {
+      "id": "q2",
+      "sourceId": "s1",
+      "text": "In the left sidebar, click OAuth apps."
+    },
+    {
+      "id": "q3",
+      "sourceId": "s1",
+      "text": "Only use information in your OAuth app that you consider public."
+    },
+    {
+      "id": "q4",
+      "sourceId": "s1",
+      "text": "You can enter up to 10 callback URLs."
+    },
+    {
+      "id": "q5",
+      "sourceId": "s1",
+      "text": "Starting January 5, 2027, newly registered GitHub Apps and OAuth apps on GitHub.com will only support expiring user access tokens."
+    },
+    {
+      "id": "q6",
+      "sourceId": "s2",
+      "text": "The access token expires after eight hours, and the refresh token expires after six months without use."
+    },
+    {
+      "id": "q7",
+      "sourceId": "s2",
+      "text": "The client secret you received from GitHub for your OAuth app."
+    },
+    {
+      "id": "q8",
+      "sourceId": "s5",
+      "text": "When setting up an OAuth app on GitHub, requested scopes are displayed to the user on the authorization form."
+    },
+    {
+      "id": "q9",
+      "sourceId": "s5",
+      "text": "Grants full access to public and private repositories including read and write access to code"
+    },
+    {
+      "id": "q10",
+      "sourceId": "s3",
+      "text": "When OAuth app access restrictions are enabled, organization members and outside collaborators cannot authorize OAuth app access to organization resources."
+    },
+    {
+      "id": "q11",
+      "sourceId": "s3",
+      "text": "When you create a new organization, OAuth app access restrictions are enabled by default."
+    },
+    {
+      "id": "q12",
+      "sourceId": "s3",
+      "text": "Users can request owner approval for OAuth apps they'd like to use, and organization owners receive a notification of pending requests."
+    },
+    {
+      "id": "q13",
+      "sourceId": "s3",
+      "text": "Applications that are owned by the organization are automatically given access to the organization's resources."
+    },
+    {
+      "id": "q14",
+      "sourceId": "s4",
+      "text": "OAuth tokens use the user's rate limit of 5,000 requests per hour."
+    },
+    {
+      "id": "q15",
+      "sourceId": "s4",
+      "text": "Rate limit increases are granted per OAuth app."
+    },
+    {
+      "id": "q16",
+      "sourceId": "s4",
+      "text": "GitHub Apps use fine-grained permissions, give the user more control over which repositories the app can access, and use short-lived installation access tokens."
+    },
+    {
+      "id": "q17",
+      "sourceId": "s1",
+      "text": "In \"Homepage URL\", type the full URL to your app's website."
+    },
+    {
+      "id": "q18",
+      "sourceId": "s2",
+      "text": "If the user accepts your request, GitHub redirects back to your site with a temporary code in a code parameter"
+    },
+    {
+      "id": "q19",
+      "sourceId": "s1",
+      "text": "Click Register application."
+    },
+    {
+      "id": "q20",
+      "sourceId": "s4",
+      "text": "OAuth apps can lose access to an organization or repository at any time based on the granting user's changing access."
+    },
+    {
+      "id": "q21",
+      "sourceId": "s4",
+      "text": "The OAuth app will not inform you when it loses access to a resource."
+    },
+    {
+      "id": "q22",
+      "sourceId": "s1",
+      "text": "A user or organization can own up to 100 OAuth apps."
+    },
+    {
+      "id": "q23",
+      "sourceId": "s4",
+      "text": "An authorized OAuth app has access to all of the user's or organization owner's accessible resources."
+    }
+  ],
+  "attempts": [
+    {
+      "id": "a1",
+      "text": "Hand test, 2026-12-07: Developer settings > OAuth Apps shows a 'New OAuth App' button ('New OAuth app' when the list is empty), and the form is headed 'Register a new OAuth app'."
+    },
+    {
+      "id": "a2",
+      "text": "Hand test, 2026-12-07: the form requires Application name and Homepage URL; the description is optional. Callback URLs go under 'Redirect URIs' ('You may add up to 10 redirect URIs'), each with an 'Allow wildcard matching' box that is off by default."
+    },
+    {
+      "id": "a3",
+      "text": "Hand test, 2026-12-07: 'Expire user access tokens' is ticked by default. After creation, Optional features > Token expiration says tokens expire after 8 hours and a refresh token is provided, with an Opt-out button."
+    },
+    {
+      "id": "a4",
+      "text": "Hand test, 2026-12-07: the new app's page shows the client ID and a 'Generate a new client secret' button. No secret exists until you click it."
+    },
+    {
+      "id": "a5",
+      "text": "Hand test, 2026-12-07: the console has no scope settings. Opening the consent screen with scope 'repo read:user' listed 'Repositories: Public and private' and 'Profile information (read-only)', and said it would redirect to backend.composio.dev."
+    },
+    {
+      "id": "a6",
+      "text": "Hand test, 2026-12-07: the consent screen of a new app tells users it is not owned or operated by GitHub, was created less than a day ago and has fewer than 10 GitHub users."
+    }
+  ],
+  "draft": {
+    "productName": "GitHub",
+    "providerName": "GitHub",
+    "website": "https://github.com",
+    "consoleUrl": "https://github.com/settings/developers",
+    "docsUrl": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+    "authModel": "oauth2",
+    "summary": "The easiest provider in the library: you register an OAuth app yourself in a few minutes and any GitHub user can authorise it, with no review. The catch is organisations: new organisations block OAuth apps by default, so an owner must approve your app before it can reach that organisation's private repositories.",
+    "ownTeamShortcutText": "Register the app under your organisation instead of your personal account. When access restrictions are on, apps the organisation owns get access to its resources automatically, so your own team needs no approval.",
+    "ownTeamShortcutCite": [
+      "q13",
+      "q1"
+    ],
+    "stages": [
+      {
+        "stage": 1,
+        "status": "applies",
+        "outcome": "Your app is registered and you have connected your own GitHub account through Composio.",
+        "limits": null
+      },
+      {
+        "stage": 2,
+        "status": "applies",
+        "outcome": "Any GitHub user can authorise the app straight away. Users in organisations with access restrictions need their owner's approval before the app can reach organisation repositories.",
+        "limits": "Organisation data stays blocked until each organisation's owner approves the app."
+      },
+      {
+        "stage": 3,
+        "status": "not_needed",
+        "outcome": "GitHub has no approval step for OAuth apps. Listing in GitHub Marketplace is optional and not needed to connect users.",
+        "limits": null
+      }
+    ],
+    "gates": [
+      {
+        "kind": "none",
+        "stage": 1,
+        "title": "No review to register or use the app",
+        "appliesWhen": "Every OAuth app: GitHub's setup ends at 'Register application', with no submission or approval.",
+        "conditional": false,
+        "waitMin": null,
+        "waitMax": null,
+        "waitUnit": null,
+        "costMinUsd": null,
+        "costMaxUsd": null,
+        "costRecurrence": null,
+        "userCap": null,
+        "cite": [
+          "q1",
+          "q19"
+        ]
+      },
+      {
+        "kind": "customer_admin_approval",
+        "stage": 2,
+        "title": "Organisation owner approval",
+        "appliesWhen": "Only for organisations with OAuth app access restrictions on, which is the default for new organisations.",
+        "conditional": true,
+        "waitMin": null,
+        "waitMax": null,
+        "waitUnit": null,
+        "costMinUsd": null,
+        "costMaxUsd": null,
+        "costRecurrence": null,
+        "userCap": null,
+        "cite": [
+          "q10",
+          "q11"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "stage": 1,
+        "kind": "sign_in",
+        "title": "Sign in to GitHub",
+        "detail": "Use the account (or an owner account of the organisation) that should own the app.",
+        "url": "https://github.com/login",
+        "cite": []
+      },
+      {
+        "stage": 1,
+        "kind": "create_app",
+        "title": "Open Developer settings and click New OAuth App",
+        "detail": "Profile picture → Settings → Developer settings → OAuth Apps → New OAuth App. The form is headed 'Register a new OAuth app'. To have your organisation own the app, start from the organisation's settings instead.",
+        "url": "https://github.com/settings/applications/new",
+        "cite": [
+          "q2",
+          "q1",
+          "a1"
+        ]
+      },
+      {
+        "stage": 1,
+        "kind": "configure_settings",
+        "title": "Fill in the app name and homepage URL",
+        "detail": "Both are required; a description is optional. Users see these when they authorise the app, so use only public information.",
+        "url": null,
+        "cite": [
+          "q3",
+          "q17",
+          "a2"
+        ]
+      },
+      {
+        "stage": 1,
+        "kind": "set_redirect_uri",
+        "title": "Add Composio's callback under Redirect URIs",
+        "detail": "Enter https://backend.composio.dev/api/v3/toolkits/auth/callback. Leave 'Allow wildcard matching' off. You can add up to 10 redirect URIs if you also need your own.",
+        "url": null,
+        "cite": [
+          "q4",
+          "a2"
+        ]
+      },
+      {
+        "stage": 1,
+        "kind": "configure_settings",
+        "title": "Keep 'Expire user access tokens' switched on",
+        "detail": "Tokens then last eight hours and come with a refresh token. From 5 January 2027 new apps cannot switch expiry off.",
+        "url": null,
+        "cite": [
+          "q6",
+          "q5",
+          "a3"
+        ]
+      },
+      {
+        "stage": 1,
+        "kind": "copy_credentials",
+        "title": "Generate a client secret and paste the client ID and secret into Composio",
+        "detail": "On the app's page click 'Generate a new client secret'; no secret exists before that. Create a Composio auth config for GitHub with 'Use your own developer credentials'. The secret goes there and nowhere else.",
+        "url": null,
+        "cite": [
+          "q7",
+          "a4"
+        ]
+      },
+      {
+        "stage": 1,
+        "kind": "configure_scopes",
+        "title": "Pick the smallest scopes your agent needs",
+        "detail": "GitHub's console has no scope settings: you choose scopes in the Composio auth config, and users see them on the consent screen. 'repo' grants full read and write access to all their public and private repositories; ask for it only if you need it.",
+        "url": null,
+        "cite": [
+          "q8",
+          "q9",
+          "a5"
+        ]
+      },
+      {
+        "stage": 1,
+        "kind": "test_flow",
+        "title": "Connect your own GitHub account and run one tool call",
+        "detail": "Approve the consent screen; GitHub sends you back to Composio with a code and the connection turns active. A new app's consent screen says it was created less than a day ago and has fewer than 10 users, so early users may hesitate.",
+        "url": null,
+        "cite": [
+          "q18",
+          "a6"
+        ]
+      }
+    ],
+    "requirements": [
+      {
+        "kind": "homepage",
+        "detail": "A homepage URL is a required field when you register the app.",
+        "cite": [
+          "q17"
+        ]
+      },
+      {
+        "kind": "other",
+        "detail": "GitHub recommends GitHub Apps over OAuth apps because they use fine-grained permissions. An OAuth app gets everything the user can reach, limited only by scopes.",
+        "cite": [
+          "q16",
+          "q23"
+        ]
+      },
+      {
+        "kind": "other",
+        "detail": "One account or organisation can own up to 100 OAuth apps.",
+        "cite": [
+          "q22"
+        ]
+      }
+    ],
+    "blockers": [
+      {
+        "problem": "A user connects, but your agent cannot see their company's repositories.",
+        "fix": "Their organisation has OAuth app access restrictions on. The user requests approval and an organisation owner approves it; there is nothing to change in your app.",
+        "cite": [
+          "q12",
+          "q10"
+        ]
+      },
+      {
+        "problem": "The agent suddenly loses access to a repository.",
+        "fix": "A GitHub token only reaches what the user can reach, and GitHub does not tell your app when that changes. Ask the user to check their access, then reconnect.",
+        "cite": [
+          "q20",
+          "q21"
+        ]
+      },
+      {
+        "problem": "Heavy users hit rate limits.",
+        "fix": "Each token uses that user's own limit of 5,000 requests an hour. GitHub grants increases per OAuth app, which is one reason to have your own.",
+        "cite": [
+          "q14",
+          "q15"
+        ]
+      }
+    ],
+    "whileWaiting": [
+      "Nothing to wait for. Spend the time narrowing your scopes, because users see them on the consent screen."
+    ],
+    "unknowns": []
+  }
+}

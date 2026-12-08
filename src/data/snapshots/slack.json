@@ -1,0 +1,431 @@
+{
+  "slug": "slack",
+  "fetchedAt": "2026-12-06T11:55:51.461Z",
+  "sources": {
+    "s1": {
+      "url": "https://docs.slack.dev/app-management/quickstart-app-settings",
+      "title": "Creating an app from app settings | Slack Developer Docs",
+      "fetchedAt": "2026-12-06T11:55:53.270Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 6986,
+      "sha256": "6ecbefd8f7f47da6b047c70d5995a6735b55fec9175901904abc31c82a02f803"
+    },
+    "s2": {
+      "url": "https://docs.slack.dev/authentication/installing-with-oauth",
+      "title": "Installing via OAuth authorization code flow | Slack Developer Docs",
+      "fetchedAt": "2026-12-06T11:55:54.530Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 21461,
+      "sha256": "0d46ed40ec7db6f49404352fea8365802ee4d5156296b601d36eeed308a95d54"
+    },
+    "s3": {
+      "url": "https://docs.slack.dev/app-management/distribution",
+      "title": "App lifecycle & distribution | Slack Developer Docs",
+      "fetchedAt": "2026-12-06T11:55:55.808Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 18369,
+      "sha256": "c6bcb746d03018fc8c703f2aa710c629970ae6263cb8678b38988d1b9fd56d63"
+    },
+    "s4": {
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+      "title": "Slack Marketplace review process | Slack Developer Docs",
+      "fetchedAt": "2026-12-06T11:55:57.167Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 18844,
+      "sha256": "780bc837e4fbbb808d021dfcef99576422cf3be3a3be963b48b80e5741ee62cd"
+    },
+    "s5": {
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
+      "title": "Submission guidelines and requirements | Slack Developer Docs",
+      "fetchedAt": "2026-12-06T11:55:59.340Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 49876,
+      "sha256": "cac612ecf953184175b433fc2614d6b04aad628413d32f6dfbd267910b1bd014"
+    },
+    "s6": {
+      "url": "https://docs.slack.dev/changelog/2026/11/02/slack-marketplace-submission-criteria",
+      "title": "Updated low-usage submission criteria for Slack Marketplace apps",
+      "fetchedAt": "2026-12-06T11:56:01.281Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 1256,
+      "sha256": "812c3caebf08581a4f3e3c33702a5876013fb62998801803b0201f6433a155e6"
+    },
+    "s7": {
+      "url": "https://slack.com/help/articles/222386767-Manage-app-approval-for-your-workspace",
+      "title": "Manage app approval for your workspace | Slack",
+      "fetchedAt": "2026-12-06T11:56:01.965Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 9453,
+      "sha256": "32394a509bf0c39baa342c706eea4e354dc4791fe4e3172e14bc6064d91b441b"
+    },
+    "s8": {
+      "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
+      "title": "Rate limit changes for non-Marketplace apps | Slack Developer Docs",
+      "fetchedAt": "2026-12-06T11:56:02.626Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 11260,
+      "sha256": "61ab896327d56ea7a769e772d6c5fba2864ed6c1d923106448babbd0af7bd46f"
+    }
+  },
+  "quotes": {
+    "q1": {
+      "found": true,
+      "context": "es using webhooks. want a step-by-step guide using the slack cli and bolt framework? head over to this quickstart guide. 1. creating an app ​ create a slack app via the apps page by selecting the following button: create new app (opens in new tab) - click create new app. - select pick features, then click continue. - enter your app name. for this example, enter \"grocery reminders\". - select the workspace where you'll be developing your app. you'll be able to distribute your app to other workspaces later if you choos"
+    },
+    "q2": {
+      "found": true,
+      "context": "a step-by-step guide using the slack cli and bolt framework? head over to this quickstart guide. 1. creating an app ​ create a slack app via the apps page by selecting the following button: create new app (opens in new tab) - click create new app. - select pick features, then click continue. - enter your app name. for this example, enter \"grocery reminders\". - select the workspace where you'll be developing your app. you'll be able to distribute your app to other workspaces later if you choose. - click continue until you reach the revie"
+    },
+    "q3": {
+      "found": true,
+      "context": "pp ​ create a slack app via the apps page by selecting the following button: create new app (opens in new tab) - click create new app. - select pick features, then click continue. - enter your app name. for this example, enter \"grocery reminders\". - select the workspace where you'll be developing your app. you'll be able to distribute your app to other workspaces later if you choose. - click continue until you reach the review your app page, then click create. if a pop-up appears letting you know your app can't do anything yet until you add scopes, click create anyway. tip if you need to update the name of your app later, you ca"
+    },
+    "q4": {
+      "found": true,
+      "context": "lect pick features, then click continue. - enter your app name. for this example, enter \"grocery reminders\". - select the workspace where you'll be developing your app. you'll be able to distribute your app to other workspaces later if you choose. - click continue until you reach the review your app page, then click create. if a pop-up appears letting you know your app can't do anything yet until you add scopes, click create anyway. tip if you need to update the name of your app later, you can do so from your app's home tab. changing the app name entry under basic info"
+    },
+    "q5": {
+      "found": true,
+      "context": "se of scopes. request the chat:write.public scope to gain the ability to post in all public channels without joining. otherwise, you'll need to use the conversations.join scope, or have your app invited into a channel by a user before it can post. - within oauth & permissions, scroll down to scopes. - under bot token scopes, select add an oauth scope. - to allow your app to post messages, add the chat:write scope. - to allow your app to access public slack channels, add the channels:read scope. in general, you'll add scopes to your bot token, n"
+    },
+    "q6": {
+      "found": true,
+      "context": "gain the ability to post in all public channels without joining. otherwise, you'll need to use the conversations.join scope, or have your app invited into a channel by a user before it can post. - within oauth & permissions, scroll down to scopes. - under bot token scopes, select add an oauth scope. - to allow your app to post messages, add the chat:write scope. - to allow your app to access public slack channels, add the channels:read scope. in general, you'll add scopes to your bot token, not your user token. a notable exception is if you nee"
+    },
+    "q7": {
+      "found": true,
+      "context": "within oauth & permissions, scroll down to scopes. - under bot token scopes, select add an oauth scope. - to allow your app to post messages, add the chat:write scope. - to allow your app to access public slack channels, add the channels:read scope. in general, you'll add scopes to your bot token, not your user token. a notable exception is if you need to act as a specific user (for example, posting messages on behalf of a user, or setting a user's status). slack apps cannot access the real time messaging (rtm) api the events api allows your app to listen to slack events in a structured, safe way. if you require access to rtm (for example, because you're building your app behind a corporate firewall), "
+    },
+    "q8": {
+      "found": true,
+      "context": "n to call rtm.connect. for more information, refer to legacy: real time message api. 3. installing and authorizing the app ​ - scroll back to the top of the oauth & permissions page. - install your app by selecting the install to workspace button. - you'll now be sent through the slack oauth flow. select allow on the following screen. when you follow this flow, you're playing the part of the installing user, not the app. if you were adding your app to a different workspace besides your own, this flow would be completed by a user from that workspace instead of you. after installat"
+    },
+    "q9": {
+      "found": true,
+      "context": "s that could cause installations to be rejected. oauth 2.0 refers to the 2.0 version of the oauth spec, and this is our second version of oauth 2.0. for the rest of this guide, we'll just refer to it as \"oauth\". how it works: a high-level overview ​ oauth allows a user in any slack workspace to install your app. at the end of the oauth flow, your app gains an access token. your app's access token allows your app to open doors to the slack platform. during the oauth flow, you specify which scopes your app needs. those scopes determine exactly which doors you"
+    },
+    "q10": {
+      "found": true,
+      "context": "ary authorization code afterward. include a redirecturi parameter in the url above. the redirecturi is where slack will send the user back to, along with the temporary authorization code, once the user okays your app. the redirecturi must use https. alternatively, you can configure a redirect url in the app management page under oauth & permissions. a redirect url must also use https. when there are multiple redirect url values configured, the redirecturl parameter must be sent in both the authorize and access steps described below, and the parameter value must be the same for both steps - otherwise, you will encounter a badredir"
+    },
+    "q11": {
+      "found": true,
+      "context": "arameter is sent, the oauth flow will use the first redirect url listed on the app management page. you can use the redirecturi parameter in your oauth/v2/authorize redirect as mentioned above and configure a redirect url in the app management page. your redirecturi must match or be a subdirectory of a redirect url configured under app management. a redirect url can not contain an anchor ( ). redirecturl: https://example.com/path good redirecturi: https://example.com/path good: https://example.com/path/subdir/other bad: http://example.com/bar bad: http://example.com/ bad: http://example.com:8"
+    },
+    "q12": {
+      "found": true,
+      "context": "ls and user tokens with care. restrict web api access to only ip addresses you trust by allowlisting specific ip addresses. read up on best practices for security. errors ​ below are some errors you may encounter and reasons for encountering them: - badredirecturi: occurs when there are multiple redirecturl parameter values configured and they do not match. - invalidscope: occurs if requesting a non-existent scope or requesting a set of scopes that are in conflict with each other (e.g. siws user scopes cannot be combined with non-siws user scopes). - invalidteamfornondistributedapp: occurs when attempt"
+    },
+    "q13": {
+      "found": true,
+      "context": "tps://slack-gov.com/oauth/v2/authorize. a scope conflict occurs when attempting to combine sign in with slack (siws) user scopes with non-sign in with slack scopes in the same oauth flow each set of scopes must be requested in a separate oauth flow. include both your app's client id, which is found in the app management page, and a comma-separated list of scopes, such as: scope=incoming-webhook,commands. the full redirect url will look something like this: https://slack.com/oauth/v2/authorize?scope=incoming-webhook,commands&clientid=3336676.569200954261 the scope list r"
+    },
+    "q14": {
+      "found": true,
+      "context": ". - exchanging a temporary authorization code for an access token. why is there a third exchanging step in oauth at all? why doesn't slack send your app an access token directly after the user okays your app? the reason is two-factor authentication. you have to prove both that you have the right temporary authorization code, and that you have your app's client secret. 1. request scopes ​ while developing your app, you'll determine a minimum list of scopes that your app requires to work. when a user installs your app in their workspace, you'll request those scopes. to request scopes, redirect slack users to https:"
+    },
+    "q15": {
+      "found": true,
+      "context": "he handling optional scopes in your app section below for guidance. 3. exchange a temporary authorization code for an access token ​ if all goes well, a user goes through the slack app installation and okays your app with all the scopes it requests. then, slack redirects the user back to your specified redirect url. parse the http request that lands at your redirect url for a code field. that's your temporary authorization code, which expires after ten minutes. check the state parameter if you sent one along with your initial user redirect. if it doesn't match "
+    },
+    "q16": {
+      "found": true,
+      "context": "oes well, a user goes through the slack app installation and okays your app with all the scopes it requests. then, slack redirects the user back to your specified redirect url. parse the http request that lands at your redirect url for a code field. that's your temporary authorization code, which expires after ten minutes. check the state parameter if you sent one along with your initial user redirect. if it doesn't match what you sent, consider the authorization a forgery. now, you just need to exchange the code for an access token. you'll do this by calling the oaut"
+    },
+    "q17": {
+      "found": true,
+      "context": "t in additive scopes. for example, if a user installs your app in a workspace where you request channels:history and then installs your app again where you request channels:read, both channels:history and channels:read will be assigned to the token. there is no way to remove scopes from an existing token without revoking it entirely. when requesting scopes, you also need to tell slack where to send your temporary authorization code afterward. include a redirecturi parameter in the url above. the redirecturi is where slack will send the user back to, along with the temporary auth"
+    },
+    "q18": {
+      "found": true,
+      "context": "l parameter values configured and they do not match. - invalidscope: occurs if requesting a non-existent scope or requesting a set of scopes that are in conflict with each other (e.g. siws user scopes cannot be combined with non-siws user scopes). - invalidteamfornondistributedapp: occurs when attempting to install/authorize an undistributed slack api app on a team where the app was not created. - scopenotallowedonenterprise: occurs when attempting to install an app in an enterprise org containing scopes that are not org-compatible. see below for more details. - unapprovedscope: occurs if attempting to install a published app for which the "
+    },
+    "q19": {
+      "found": true,
+      "context": " app, or shown an error asking them to contact an admin. how the team parameter is treated for an app not publicly distributed depends on whether it can be installed at the org-level: situation result your app does not support org-wide installation. your app can only be installed on the workspace that owns it. slack asks the user to sign in to that workspace if they aren't already, so team can't send the installation anywhere else. your app is created inside an enterprise org that supports org-wide installation. your app can be installed on any workspace "
+    },
+    "q20": {
+      "found": true,
+      "context": "be installed on the workspace that owns it. slack asks the user to sign in to that workspace if they aren't already, so team can't send the installation anywhere else. your app is created inside an enterprise org that supports org-wide installation. your app can be installed on any workspace in the same org, and team can select among them. see the immediate table below for more info, noting that any fallback stays inside that org. how the team parameter is treated for an app that can be installed on more than one workspace depends on the user's current session: situation result the us"
+    },
+    "q21": {
+      "found": true,
+      "context": "x-www-form-urlencoded variety. post body: post /api/conversations.list content-type: application/x-www-form-urlencoded token=xoxb-1234-abcdefgh&limit=50 revoking tokens ​ oauth tokens do not expire. if they are no longer needed, they can be revoked. revocation of an oauth token happens if a workspace owner fully uninstalls the app, a user individually removes their configurations, or the account of the user who initially authenticated the slack app is deactivated. api access tokens are revoked via the auth.revoke method. after that happens: - the bot token no longer works. - the bot user is removed from the workspace. - slash commands associated with the bot token will be removed from the workspace if no user"
+    },
+    "q22": {
+      "found": true,
+      "context": "e: to do this, open the app dashboard for your app and click install app to workspace within the install app section. after installing your app, you'll get a single access token that can be used to authenticate api method calls on behalf of the app. undistributed apps exist on a single workspace and can use the full range of app capabilities, but they can't be distributed to other workspaces. in addition, if your single-workspace app needs to take action on behalf of other users, you'll need to build an oauth 2.0 flow. unlisted distributed apps ​ by default, a newly built slack app can only be installed in its associated workspace as men"
+    },
+    "q23": {
+      "found": true,
+      "context": "equirements & guidelines to ensure a quality experience for end users. preparing your app for distribution ​ before you can distribute your app, there are a few steps to complete that are discussed in the following sections. handling installations ​ once created, your app can be installed to its associated workspace without any code for handling authorization. the one-click install for an unlisted single-workspace app generates an access token, which can then be used to authenticate api requests, but only within that associated workspace. therefore, when you're planning to distribute your app to other wor"
+    },
+    "q24": {
+      "found": true,
+      "context": "installed in its associated workspace as mentioned above. installing your app on other workspaces means that you'll need to set up an oauth 2.0 flow. once you've done that, your app will be able to generate access tokens for each workspace and user. distributing your unlisted app is perfect for when you want to test out your app by running a pilot for early customers; however, apps intended for commercial distribution should be submitted and approved for listing in the slack marketplace. unlike unlisted distributed apps, apps listed in the slack marketplace are reviewed against our requirements & guidelines to ensure a quality experience for end users. preparing your app for distribution ​ before you can distribute your app, there a"
+    },
+    "q25": {
+      "found": true,
+      "context": " user. distributing your unlisted app is perfect for when you want to test out your app by running a pilot for early customers; however, apps intended for commercial distribution should be submitted and approved for listing in the slack marketplace. unlike unlisted distributed apps, apps listed in the slack marketplace are reviewed against our requirements & guidelines to ensure a quality experience for end users. preparing your app for distribution ​ before you can distribute your app, there are a few steps to complete that are discussed in the following sections. handling installations ​ once created, your app can be installed to its associated workspace wi"
+    },
+    "q26": {
+      "found": true,
+      "context": "important to the decisions admins make, so ensure that your app only requests the permissions it absolutely needs. enabling unlisted distribution ​ if you think your app is ready to be distributed, follow these steps: - go to your app's dashboard. - scroll to share your app with other workspaces within the manage distribution section. - ensure all items in the supplied checklist are completed. - click activate public distribution. once distribution is enabled, you'll get access to an embeddable add to slack button, a shareable url that kicks off the installation process when clic"
+    },
+    "q27": {
+      "found": true,
+      "context": "ions it absolutely needs. enabling unlisted distribution ​ if you think your app is ready to be distributed, follow these steps: - go to your app's dashboard. - scroll to share your app with other workspaces within the manage distribution section. - ensure all items in the supplied checklist are completed. - click activate public distribution. once distribution is enabled, you'll get access to an embeddable add to slack button, a shareable url that kicks off the installation process when clicked, as well as an html meta tag to enable slack app suggest"
+    },
+    "q28": {
+      "found": true,
+      "context": "f you think your app is ready to be distributed, follow these steps: - go to your app's dashboard. - scroll to share your app with other workspaces within the manage distribution section. - ensure all items in the supplied checklist are completed. - click activate public distribution. once distribution is enabled, you'll get access to an embeddable add to slack button, a shareable url that kicks off the installation process when clicked, as well as an html meta tag to enable slack app suggestions. you can also go a step further a"
+    },
+    "q29": {
+      "found": true,
+      "context": " all of the following urls: - oauth redirect urls - request urls for interaction payloads from interactive components, actions and slash commands - block kit interactive component options load urls - events api request urls enabling admin approval ​ some workspaces will restrict app installation so that only workspace administrators can provide authorization. other workspaces may only allow the installation of apps officially listed in the slack marketplace. workspaces can also enable admin approval requirements so that users can't directly install apps, but can request installation via a guided interface. administrators can then screen these requests and selectively approve apps for installation. the l"
+    },
+    "q30": {
+      "found": true,
+      "context": "quest urls enabling admin approval ​ some workspaces will restrict app installation so that only workspace administrators can provide authorization. other workspaces may only allow the installation of apps officially listed in the slack marketplace. workspaces can also enable admin approval requirements so that users can't directly install apps, but can request installation via a guided interface. administrators can then screen these requests and selectively approve apps for installation. the list of permissions an app requests is also important to the decisions admins make, so ensure that your app only requests the permissions it absolutely "
+    },
+    "q31": {
+      "found": true,
+      "context": "lace. workspaces can also enable admin approval requirements so that users can't directly install apps, but can request installation via a guided interface. administrators can then screen these requests and selectively approve apps for installation. the list of permissions an app requests is also important to the decisions admins make, so ensure that your app only requests the permissions it absolutely needs. enabling unlisted distribution ​ if you think your app is ready to be distributed, follow these steps: - go to your app's dashboard. - scroll to share your app with other workspaces within the manage distribution section. - ensure all items in the s"
+    },
+    "q32": {
+      "found": true,
+      "context": "nds, and identify -will generally not be automatically uninstalled. however, there is one exception: in the app's associated workspace, the app will be uninstalled when the last creator or collaborator leaves the workspace or becomes a guest user. - apps that use scopes beyond those listed above will be automatically uninstalled if the user who installed it leaves the workspace or becomes a guest user. listed distributed apps (slack marketplace apps) ​ the slack marketplace contains distributed slack apps that have been reviewed to ensure they meet our standards of quality. distributing to the slack marketplace is the best path for safe and trustw"
+    },
+    "q33": {
+      "found": true,
+      "context": "n use the full range of app capabilities, but they can't be distributed to other workspaces. in addition, if your single-workspace app needs to take action on behalf of other users, you'll need to build an oauth 2.0 flow. unlisted distributed apps ​ by default, a newly built slack app can only be installed in its associated workspace as mentioned above. installing your app on other workspaces means that you'll need to set up an oauth 2.0 flow. once you've done that, your app will be able to generate access tokens for each workspace and user. distributing your unlisted app is perfect for when you wa"
+    },
+    "q34": {
+      "found": true,
+      "context": "end-to-end functionality, including uninstalling it, on a workspace that is not your development workspace: you should run through installation, onboarding and usage of the app as a brand-new customer might, which is how we'll approach our review. - your app has been installed on 10 or more active workspaces and the service has been tested on those workspaces in accordance with the above bullet. an active workspace is a workspace that has been used in the past 28 days. please note: apps that do not meet this requirement will be blocked from submitting to the marketplace (this does not apply to security & compliance partners working with our"
+    },
+    "q35": {
+      "found": true,
+      "context": "arding and usage of the app as a brand-new customer might, which is how we'll approach our review. - your app has been installed on 10 or more active workspaces and the service has been tested on those workspaces in accordance with the above bullet. an active workspace is a workspace that has been used in the past 28 days. please note: apps that do not meet this requirement will be blocked from submitting to the marketplace (this does not apply to security & compliance partners working with our discovery api). - you are prepared to maintain your app and to provide goo"
+    },
+    "q36": {
+      "found": true,
+      "context": "ur review. - your app has been installed on 10 or more active workspaces and the service has been tested on those workspaces in accordance with the above bullet. an active workspace is a workspace that has been used in the past 28 days. please note: apps that do not meet this requirement will be blocked from submitting to the marketplace (this does not apply to security & compliance partners working with our discovery api). - you are prepared to maintain your app and to provide good levels of support to the customers who choose to install it. - your app meets our guidelines in their"
+    },
+    "q37": {
+      "found": true,
+      "context": "hat are not ready for review. if your app is submitted with bugs, poor user experience, or we repeatedly run into issues of low quality when reviewing, we will return it and ask you to spend more time on it before resubmitting. submission timeline ​ currently, the preliminary part of the review takes up to 10 business days to receive feedback, while the functional review takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes. our review turnaround time can vary depending on volume, so please take a look at the estimated time for review listed on the submission page of your app settings to plan your launch timeline. we are unable to skip or accelerate the review process i"
+    },
+    "q38": {
+      "found": true,
+      "context": "ons and 6 weeks for published apps resubmitting changes. our review turnaround time can vary depending on volume, so please take a look at the estimated time for review listed on the submission page of your app settings to plan your launch timeline. we are unable to skip or accelerate the review process in order to coordinate with your launch.. make sure to submit as early as you can before your launch to allow time to action any feedback you receive during the review process. all feedback must be addressed before your app can be listed. once approved, you can publish your app at the tim"
+    },
+    "q39": {
+      "found": true,
+      "context": "back must be addressed before your app can be listed. once approved, you can publish your app at the time of your choosing, so submitting with plenty of time before your proposed launch date will give you a buffer to publish on time. how to submit ​ your app submission (and subsequent updates to your app) happens from the submit to the slack marketplace section of your app's configuration page. as part of the submission process, you will be asked to review your app listing information, your app's scopes, and to provide us with any supplementary information we need to test your app properly. we recommend that you review your app features se"
+    },
+    "q40": {
+      "found": true,
+      "context": "'s scopes, and to provide us with any supplementary information we need to test your app properly. we recommend that you review your app features separately before submitting to make sure that you haven't left any test slash commands in by accident. before you can submit your app, we will run some automated tests on your app. once you've fixed any issues we detect, you can submit your app. help us review ​ we aim to provide you with as smooth a review experience as we can. we request that your submitted app be in a production-ready state and that you provide us with test"
+    },
+    "q41": {
+      "found": true,
+      "context": "d tests on your app. once you've fixed any issues we detect, you can submit your app. help us review ​ we aim to provide you with as smooth a review experience as we can. we request that your submitted app be in a production-ready state and that you provide us with test account credentials needed to access your service (or any third party service your app connects with) in order to install and fully test your app submission. if a paid account is required for your service, you'll need to share login credentials with us for an account with the required level of access. if you choose to provide us with a free trial account, please make the free trial as long as possible, s"
+    },
+    "q42": {
+      "found": true,
+      "context": "r services to your app, please provide the login credentials for those 3rd party services in the \"test account details\" section of the submission flow. we can only access any test accounts or email accounts created specifically for testing purposes. we cannot access any slack workspaces (even created for testing), so please make sure to provide us with a way to install the app ourselves, rather than your test slack workspace credentials. demo your submission ​ a short video demo is required for new submissions and for updates that add functionality or scopes. for a new submission, it should include a video showing the full installation and oauth flow, set-up process, and end-to-end "
+    },
+    "q43": {
+      "found": true,
+      "context": "specifically for testing purposes. we cannot access any slack workspaces (even created for testing), so please make sure to provide us with a way to install the app ourselves, rather than your test slack workspace credentials. demo your submission ​ a short video demo is required for new submissions and for updates that add functionality or scopes. for a new submission, it should include a video showing the full installation and oauth flow, set-up process, and end-to-end functionality, including uninstallation. do not include code editors or terminal output (reviewers test the product, not the"
+    },
+    "q44": {
+      "found": true,
+      "context": " provide us with a way to install the app ourselves, rather than your test slack workspace credentials. demo your submission ​ a short video demo is required for new submissions and for updates that add functionality or scopes. for a new submission, it should include a video showing the full installation and oauth flow, set-up process, and end-to-end functionality, including uninstallation. do not include code editors or terminal output (reviewers test the product, not the source), marketing intros or outros, or features still in development. this review demo video is separate from any marketing video on your public listing. the demo i"
+    },
+    "q45": {
+      "found": true,
+      "context": "l need to make all of the requested changes before your submission can be moved to the next part of the review. if these changes aren't made, or there is information missing from your submission, this step is repeated until the requirements are met. during this part of the review, your place in the queue is reset each time you resubmit. this restarts the timeline for the next part of the review, so be sure to take a look at our submission guidelines before you submit. the more closely your app follows these guidelines, the less feedback there should be. the functional review ​ once"
+    },
+    "q46": {
+      "found": true,
+      "context": " launch timeline. we are unable to skip or accelerate the review process in order to coordinate with your launch.. make sure to submit as early as you can before your launch to allow time to action any feedback you receive during the review process. all feedback must be addressed before your app can be listed. once approved, you can publish your app at the time of your choosing, so submitting with plenty of time before your proposed launch date will give you a buffer to publish on time. how to submit ​ your app submission (and subsequent updates to your a"
+    },
+    "q47": {
+      "found": true,
+      "context": "ew the feedback, address each point, and then resubmit when ready. at this point, we'll confirm how you've addressed the feedback and either send your submission back with more questions, or finish the review for you to publish your app and changes. when your app or the updates you've made to it have been approved, you'll be able to publish at your own convenience from the app settings page. updating your app ​ once your app is published in the slack marketplace, the live version of your app is locked. this means that you will not be able to make any changes to your app's configuration, features, or scopes without re-submitting the app "
+    },
+    "q48": {
+      "found": true,
+      "context": "k with more questions, or finish the review for you to publish your app and changes. when your app or the updates you've made to it have been approved, you'll be able to publish at your own convenience from the app settings page. updating your app ​ once your app is published in the slack marketplace, the live version of your app is locked. this means that you will not be able to make any changes to your app's configuration, features, or scopes without re-submitting the app for review. additionally, any updates you make in your app that may be affected by your slack app configuration ("
+    },
+    "q49": {
+      "found": true,
+      "context": "work until you have submitted and published the changes. you will also need to manually update your oauth urls to include any new scopes after approval. if you try to make changes to your live app, it can break your app's experience for users; e.g., if you update your app's install link to add new scopes that were not previously reviewed, your app will show customers an error and they will not be able to install it. video demos ​ we love video demos! if you are adding a new feature to your app, the best way to help us review your changes quickly and easily is to provide a link to a video demo with your submission. the demo should show the new feature/functional"
+    },
+    "q50": {
+      "found": true,
+      "context": "w and approve scopes and functionality that are already available within your app (that we can test or see comprehensive demos for). please do not submit your app with scopes for a feature that you plan to build at some point in future. in addition, you'll also need to ensure that your app does not request legacy/restricted scopes, scopes that provide extensive access to workspace data, or coded workflow scopes (e.g. identity., workflow.steps:execute, read, post, client, admin., search:read, triggers: ). with that in mind, we also encourage you to consider how you'll communicate with your customers through the app when you do have updates that require the "
+    },
+    "q51": {
+      "found": true,
+      "context": "art of the review takes up to 10 business days to receive feedback, while the functional review takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes. our review turnaround time can vary depending on volume, so please take a look at the estimated time for review listed on the submission page of your app settings to plan your launch timeline. we are unable to skip or accelerate the review process in order to coordinate with your launch.. make sure to submit as early as you can before your launch to allow time to action any feedback you receive during the review process. all feedback must"
+    },
+    "q52": {
+      "found": true,
+      "context": " require an additional account. - your support experience is responsive. we expect support requests to receive a response within 2 business days. - your support page needs to be publicly accessible i.e. not behind a login. your privacy policy page ​ all slack marketplace apps must include a clear privacy policy that details how third-party data is handled and this page should be accessible on your app's landing page. at a minimum it should include: - what data is collected. - how the data that is collected is used. - how long data is kept. - how an individual can request to access, transfer, or delete their data - for deletion, this can be either a generalized s"
+    },
+    "q53": {
+      "found": true,
+      "context": "ng your app. once people install your app to their workspace, they should be redirected to a page that confirms the installation was successful and provides clear next steps for getting started with your app. - a clear link to your privacy policy. - in addition your landing page needs to be publicly accessible (i.e. not behind a login) and should be an actual web page created specifically for your slack app - not a link to a pdf, document or code repository. your support page ​ we expect all slack marketplace developers to provide accessible and responsive support for their apps. you know your app best, which means you're the expert when it comes to pr"
+    },
+    "q54": {
+      "found": true,
+      "context": "'t require signing up for any additional accounts. while using github issues or twitter as support channels is completely reasonable, you must also provide support that does not require an additional account. - your support experience is responsive. we expect support requests to receive a response within 2 business days. - your support page needs to be publicly accessible i.e. not behind a login. your privacy policy page ​ all slack marketplace apps must include a clear privacy policy that details how third-party data is handled and this page should be accessible on"
+    },
+    "q55": {
+      "found": true,
+      "context": "y may be reluctant to install apps that request a lot of access to their slack data (particularly sensitive data like their message history). - ✅ do adhere to the 'principle of least privilege' when thinking about the scopes your app will use - ✅ do provide clear reasons for each of the scopes you include in your submitted app. don't just tell us what the scope does (we know that already) but rather tell us how your app uses it - 🚫 don't include scopes in your submitted app intended for future functionality. we will only approve scopes related to functionality we can test - 🚫 don't request legacy/restricted scopes. see here for more details in addition to the above guida"
+    },
+    "q56": {
+      "found": true,
+      "context": "e approved. ai components ​ if your app allows slack users to interact with generative ai technologies, here are some things to keep in mind when submitting: - ✅ do be transparent about the actions the app will take once added to a workspace. - ✅ do add a disclaimer to your landing page and long description to let users know of the app's potential to generate inaccurate responses, summaries or other outputs if it uses a llm. - ✅ do disclose the following ai-related information in the relevant fields in the security & compliance section of your submission: - model used if your app exposes slack users to a llm - how long users' data is retained and how it is being used by"
+    },
+    "q57": {
+      "found": true,
+      "context": "t users know of the app's potential to generate inaccurate responses, summaries or other outputs if it uses a llm. - ✅ do disclose the following ai-related information in the relevant fields in the security & compliance section of your submission: - model used if your app exposes slack users to a llm - how long users' data is retained and how it is being used by the llm - llm data tenancy - llm data residency - 🚫 don't use slack data to train llms. - 🚫 don't perform unexpected actions, e.g. apps should not join all public channels by default a"
+    },
+    "q58": {
+      "found": true,
+      "context": "rity & compliance partners working with our discovery api - are in private beta, still being built, or have not been fully tested. - enable financial transactions, including cryptocurrency transactions, or the minting or transfer of nfts in slack. - use slack data to train large language models (llms). - perform sentiment analysis/insight generation, unless the insights/analysis provide very clear value to customers, are limited to an aggregate level, and it is clear how they are determined. - provide only an mcp server without meaningful in-slack"
+    },
+    "q59": {
+      "found": true,
+      "context": "any email addresses before contacting them. you can do this as part of the installation process (with an explicit opt-in option before installation), or as part of your app's onboarding flow. use case specific guidelines ​ automation platform apps ​ if your app connects slack to an automation platform (i.e a platform that allows people to build workflows, connecting different services together), here are some things to keep in mind before submitting: - ✅ do ensure that your app adheres to slack's privacy model especially when it comes to passing restricted information (e.g private channel names) between different services via a workflow. -"
+    },
+    "q60": {
+      "found": true,
+      "context": "es, direct access to the slack api using your slack app's authorization. in addition to the above, while one of the key benefits of automation platforms is their flexibility, it can also allow for the easy circumvention of free product restrictions. because of this we require that you limit the installation of your app to slack workspaces on our paid plans. to enable this you will need to request the team.billing:read bot token scope, which will enable you to check the workspace plan post-authorization and revoke it if needed. apps connecting mcp servers to the slackbot mcp client ​ if your app connect"
+    },
+    "q61": {
+      "found": true,
+      "context": "t your app adheres to slack's privacy model especially when it comes to passing restricted information (e.g private channel names) between different services via a workflow. - 🚫 don't expose the api token for your slack app to end users. - 🚫 don't request user token:history and files:read scopes for the collection of message and file data. - 🚫 don't allow your slack app's authorization to be shared between users of your service when user token scopes have been requested. - 🚫 don't facilitate the creation of workflows/automations that allow users of your service to circumvent slack m"
+    },
+    "q62": {
+      "found": true,
+      "context": "gorize users based on protected characteristics, in a manner that could result in harm e.g. using ai to predict a customer's religion from purchase history in order to exclude them from receiving certain financial services. in addition to the above, if you're requesting scopes that provide extensive access to workspace data or allow the bot to add itself to private conversations, your submission will be subject to an enhanced review, to reduce the risk of unexpected behavior. these scopes include: - search:read.,:history, files:read, and canvases:read - user token groups:write, groups:write.invites, mpim:write - conversations.connect:write - admin. agent or assistant ui ​ if yo"
+    },
+    "q63": {
+      "found": true,
+      "context": "ty. we will only approve scopes related to functionality we can test - 🚫 don't request legacy/restricted scopes. see here for more details in addition to the above guidance there are some additional caveats worth thinking about before submitting: - we are unlikely to approve broad access to workspace message/file data (e.g. user token:history scopes) without a clear use case that requires them, such as real-time search or mcp server functionality - we are unlikely to approve use of admin scopes by apps submitting to the slack marketplace who are not part of our p"
+    },
+    "q64": {
+      "found": true,
+      "context": " in the case where your app is subject to security testing. please make sure the developer and support contact details in your app submission are kept up to date so that we can contact you easily. otherwise, you may miss important notices from us. - you must add a collaborator to your app. adding app collaborators ensures that multiple people can access your app's configuration, in the event that the app creator leaves the associated workspace. edit your app's collaborator list by going to your app's settings dashboard and clicking in"
+    },
+    "q65": {
+      "found": true,
+      "context": " use slack data to train large language models (llms). - perform sentiment analysis/insight generation, unless the insights/analysis provide very clear value to customers, are limited to an aggregate level, and it is clear how they are determined. - provide only an mcp server without meaningful in-slack functionality. in addition, coded workflows are currently not eligible for listing in the slack marketplace. this list is not exhaustive-the slack marketplace team may use their judgment to deny any app from being listed-but it's useful to know upfront when your a"
+    },
+    "q66": {
+      "found": true,
+      "context": "--- title: \"updated low-usage submission criteria for slack marketplace apps\" summary: \"slack marketplace submissions that meet the low-usage criteria will not be reviewed. a submission is considered low-usage when the app:\" url: \"https://docs.slack.dev/changelog/2026/11/02/slack-marketplace-submission-criteria\" type: \"changelog\" --- source: https://docs.slack.dev/changelog/2026/11/02/slack-marketplace-submission-crite"
+    },
+    "q67": {
+      "found": true,
+      "context": "k.dev/ai/slack-skills-plugin.md updated low-usage submission criteria for slack marketplace apps november 2, 2026 slack marketplace submissions that meet the low-usage criteria will not be reviewed. a submission is considered low-usage when the app: is installed on fewer than 10 active workspaces, and has fewer than 20 monthly active users (previously: fewer than 10 weekly active users) apps that don't meet these thresholds will be unable to resubmit for 30 days, which gives developers time to build usage before trying again. tags: announcement"
+    },
+    "q68": {
+      "found": true,
+      "context": "mission criteria for slack marketplace apps november 2, 2026 slack marketplace submissions that meet the low-usage criteria will not be reviewed. a submission is considered low-usage when the app: is installed on fewer than 10 active workspaces, and has fewer than 20 monthly active users (previously: fewer than 10 weekly active users) apps that don't meet these thresholds will be unable to resubmit for 30 days, which gives developers time to build usage before trying again. tags: announcement"
+    },
+    "q69": {
+      "found": true,
+      "context": "ons that meet the low-usage criteria will not be reviewed. a submission is considered low-usage when the app: is installed on fewer than 10 active workspaces, and has fewer than 20 monthly active users (previously: fewer than 10 weekly active users) apps that don't meet these thresholds will be unable to resubmit for 30 days, which gives developers time to build usage before trying again. tags: announcement"
+    },
+    "q70": {
+      "found": true,
+      "context": "g customer authentication,csv,text file,working hours, search for \"[term]\" see [n]+ more results → - slack help centre - workspace administration - manage apps & workflows manage app approval for your workspace manage app approval for your workspace apps connect third-party services to slack, and by default, members can install them without approval from a workspace owner. if they like, workspace owners can enable app approval to pre-approve or restrict certain apps for their workspace. with app approval enabled, workspace owners can manage the following settings: - allow members to request apps and workflow builder c"
+    },
+    "q71": {
+      "found": true,
+      "context": "pace administration - manage apps & workflows manage app approval for your workspace manage app approval for your workspace apps connect third-party services to slack, and by default, members can install them without approval from a workspace owner. if they like, workspace owners can enable app approval to pre-approve or restrict certain apps for their workspace. with app approval enabled, workspace owners can manage the following settings: - allow members to request apps and workflow builder connector steps that have not been pre-approved - create customised rules to automate app requests grant members perm"
+    },
+    "q72": {
+      "found": true,
+      "context": "lack marketplace. - click app management settings in the left sidebar. - click edit next to require approved apps. - tick the box next to only allow pre-approved apps, then click save. note: if you're a workspace owner in an enterprise organisation, app approval will automatically be enabled for your workspace if an org owner has set an app management policy. pre-approve or restrict apps when app approval has been enabled, members can install and start using pre-approved apps straight away. they cannot install or request any apps that you choose to restrict. pre-approve apps restrict apps - from your de"
+    },
+    "q73": {
+      "found": true,
+      "context": "the top right. - search for and select an app. - from the app page, click restrict. if an app that you restrict has already been installed to your workspace, members can continue using it. you can uninstall any app that you don't want people to use. note: when approving a request to install an app, you are approving the scopes that it will use to take actions in your workspace. an app's steps and workflows use the same scopes and can be added after an internally developed app has been requested and approved. choose how to manage app requests allow members to request apps when app approval has been enabled, you can allow me"
+    },
+    "q74": {
+      "found": true,
+      "context": " that it will use to take actions in your workspace. an app's steps and workflows use the same scopes and can be added after an internally developed app has been requested and approved. choose how to manage app requests allow members to request apps when app approval has been enabled, you can allow members to request apps that haven't been pre-approved (as long as they're not restricted). here's how: - from your desktop, click admin in the sidebar. - select apps and workflows from the menu to open the slack marketplace. - click app management settings in the left sidebar. - click edit next to require approved apps. - tick the box nex"
+    },
+    "q75": {
+      "found": true,
+      "context": "er-built apps. japanese version available / 日本語版 you can view this page in japanese: 非 marketplace アプリのレート制限の変更. we're updating the rate limits for the conversations.history and conversations.replies web api methods methods for non-marketplace apps. this rate limit reduction will apply only to applications that are commercially distributed outside of the marketplace (also called \"unlisted\" apps). it will immediately impact affect new unlisted applications and new installations of existing unlisted non-marketplace applications. the new rate limits will be updated to allow 1 request per minute and will return a maximum of 15 objects per reques"
+    },
+    "q76": {
+      "found": true,
+      "context": "ply only to applications that are commercially distributed outside of the marketplace (also called \"unlisted\" apps). it will immediately impact affect new unlisted applications and new installations of existing unlisted non-marketplace applications. the new rate limits will be updated to allow 1 request per minute and will return a maximum of 15 objects per request. the new rate limits will not be applied to existing installations of unlisted, distributed applications published outside the marketplace. slack is updating the slack api terms of service. the updated terms are effective immediately for applications"
+    },
+    "q77": {
+      "found": true,
+      "context": " will immediately impact affect new unlisted applications and new installations of existing unlisted non-marketplace applications. the new rate limits will be updated to allow 1 request per minute and will return a maximum of 15 objects per request. the new rate limits will not be applied to existing installations of unlisted, distributed applications published outside the marketplace. slack is updating the slack api terms of service. the updated terms are effective immediately for applications created on or after may 29, 2025. they will go into effect on june 30, 2025 for apps created before may 29, 2025. in addition, slack is up"
+    },
+    "q78": {
+      "found": true,
+      "context": " created after may 29, 2025, and for net new installations of existing apps, will be limited to 1 request per minute, unless they are approved for the slack marketplace. the maximum and default for the limit parameter has been reduced to 15 objects. internal customer-built applications are not impacted by these changes. for custom apps, the conversations.history and conversations.replies api methods are limited to 50+ requests per minute. the maximum and default values for the limit parameter are 1,000 objects. read on for more answers to the questions you have. an"
+    },
+    "q79": {
+      "found": true,
+      "context": "ns, concerns, or suggestions about these changes. thank you! frequently asked questions ​ what changes are being made to the api terms of service? ​ you can read the full terms here but below is a summary of what's changing: commercial distribution: the updated terms confirm that the slack marketplace is the only appropriate channel for commercially distributing apps built with slack apis, whether those apps are \"unlisted\" (published outside of the marketplace) or provide a customer instructions for a templated custom app that connects to your product. data usage: we're reinforcing safeguards around how third-party applications can s"
+    },
+    "q80": {
+      "found": true,
+      "context": "lished on the marketplace, we perform a security review and analyze the scopes that an application requests in light of its functionality. this process bolsters customer confidence in their tools and helps ensure the security of the slack ecosystem. unlisted apps, by contrast, are for development and testing-not large-scale or commercial distribution. with these updates to the api terms of service, we're now making that distinction even clearer. along with these policy changes, we are implementing targeted rate limits to two conversations methods to focus on the applications that may be putting c"
+    },
+    "q81": {
+      "found": true,
+      "context": "olicies so we can better safeguard customers and support innovation while preventing unsanctioned data scraping and abuse. as noted in the slack developer policy, the slack marketplace has always been the intended home for secure, high-quality apps. slack does not charge for marketplace inclusion, so it is open to developers who meet marketplace guidelines and submit for review. while slack does not certify or endorse apps, before an app can be published on the marketplace, we perform a security review and analyze the scopes that an application requests in light of its functionality. this process bolsters customer confidenc"
+    },
+    "q82": {
+      "found": true,
+      "context": "tplace has always been the intended home for secure, high-quality apps. slack does not charge for marketplace inclusion, so it is open to developers who meet marketplace guidelines and submit for review. while slack does not certify or endorse apps, before an app can be published on the marketplace, we perform a security review and analyze the scopes that an application requests in light of its functionality. this process bolsters customer confidence in their tools and helps ensure the security of the slack ecosystem. unlisted apps, by contrast, are for development and testing-not large-scale or commercial distribution. with these updates to the api term"
+    },
+    "q83": {
+      "found": true,
+      "context": " limit errors? ​ if you see an increase in rate limit errors, please refer to our guide on how to respond to rate limit conditions. most apps do not need the ability to read the full content of a channel, so if you're running into rate limit errors, consider the other ways the platform may provide to get the kind of focused, contextual information an app typically requires, such as the events api or the forthcoming real-time search api. what if i do nothing? ​ most apps are unaffected by these changes. apps already using the conversations.history and conversations.replies web api methods will continue to function, but new installations may e"
+    },
+    "q84": {
+      "found": true,
+      "context": "ly for applications created on or after may 29, 2025. they will go into effect on june 30, 2025 for apps created before may 29, 2025. in addition, slack is updating the rate limits for the conversations.history and conversations.replies api methods. this change will not impact marketplace apps. new non-marketplace applications and new installations of existing non-marketplace applications will be subject to the updated rate limits immediately, as of may 29, 2025. existing installations of apps distributed outside the marketplace (excluding"
+    }
+  },
+  "probes": [
+    {
+      "url": "https://slack.com/.well-known/openid-configuration",
+      "checkedAt": "2026-12-06T11:56:02.635Z",
+      "httpStatus": 200,
+      "ok": true,
+      "authorizationEndpoint": "https://slack.com/openid/connect/authorize",
+      "tokenEndpoint": "https://slack.com/api/openid.connect.token",
+      "registrationEndpoint": null,
+      "pkceMethods": [],
+      "grantTypes": [
+        "authorization_code"
+      ]
+    }
+  ]
+}

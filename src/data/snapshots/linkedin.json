@@ -1,0 +1,381 @@
+{
+  "slug": "linkedin",
+  "fetchedAt": "2026-12-06T11:53:54.679Z",
+  "sources": {
+    "s1": {
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+      "title": "LinkedIn 3-Legged OAuth Flow - LinkedIn | Microsoft Learn",
+      "fetchedAt": "2026-12-06T11:53:54.905Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 18374,
+      "sha256": "88b7cea9a16df7eb369ab35604e20ae865c4c2bb251f52531a9127747c6fdc62"
+    },
+    "s2": {
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+      "title": "Getting Access to LinkedIn APIs - LinkedIn | Microsoft Learn",
+      "fetchedAt": "2026-12-06T11:53:54.951Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 4893,
+      "sha256": "3d2cd9e2d25d76ebf445ef990f979a4855b28a0fde5a894f29e5ae11a6bdc023"
+    },
+    "s3": {
+      "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/share-on-linkedin",
+      "title": "Share on LinkedIn - LinkedIn | Microsoft Learn",
+      "fetchedAt": "2026-12-06T11:53:54.985Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 10180,
+      "sha256": "0a6846b3e45483c976dbecc075ccd2b91a5628dfd90443fbf7d8dbf89e22efe4"
+    },
+    "s4": {
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
+      "title": "Increasing Access - LinkedIn | Microsoft Learn",
+      "fetchedAt": "2026-12-06T11:53:55.105Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 15013,
+      "sha256": "c59d62858337e1ce6f8c2efa7ce21c96952e92a21078acb6297dbf68422d1a65"
+    },
+    "s5": {
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+      "title": "Community Management App Review - LinkedIn | Microsoft Learn",
+      "fetchedAt": "2026-12-06T11:53:55.171Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 10437,
+      "sha256": "ea513d4f8b0bc7ec77fadd12023950a16ad6deb3a53e7f199653178a57c0d6f0"
+    },
+    "s6": {
+      "url": "https://www.linkedin.com/help/lms/answer/a548360",
+      "title": "Associate an app with a LinkedIn Page | Marketing Solutions Help",
+      "fetchedAt": "2026-12-06T11:53:55.526Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 2343,
+      "sha256": "cb44979064bd5a752bce4f03c39a3ba0216bb798b33290eee8747c1188848bb6"
+    },
+    "s7": {
+      "url": "https://www.linkedin.com/help/learning/answer/a1665329",
+      "title": "Send an app verification request for a LinkedIn Page | Learning Help",
+      "fetchedAt": "2026-12-06T11:53:55.958Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 2297,
+      "sha256": "7951f3fa2d2538627758be4c0e06552bde2a4335109a7b82b885eff98a8778e9"
+    },
+    "s8": {
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+      "title": "LinkedIn API Partner Support - LinkedIn | Microsoft Learn",
+      "fetchedAt": "2026-12-06T11:53:55.999Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 12266,
+      "sha256": "1b76c8b08ef60544ba4b82d559bd2258df2c91a4149f05a6cc498f45c7da073f"
+    }
+  },
+  "quotes": {
+    "q9": {
+      "found": true,
+      "context": "rior authorization access granted for at least one 3-legged oauth permission. the permission request workflow is outlined in the getting access section. step 1: configure your application - select your application in the linkedin developer portal. - click the auth tab to view your application credentials. - add the redirect (callback) url via https to your server. note linkedin servers will only communicate with urls that you have identified as trusted. - urls must be absolute: - https://dev.example.com/auth/linkedin/callback - not /auth/linkedin/cal"
+    },
+    "q10": {
+      "found": true,
+      "context": " oauth permission. the permission request workflow is outlined in the getting access section. step 1: configure your application - select your application in the linkedin developer portal. - click the auth tab to view your application credentials. - add the redirect (callback) url via https to your server. note linkedin servers will only communicate with urls that you have identified as trusted. - urls must be absolute: - https://dev.example.com/auth/linkedin/callback - not /auth/linkedin/callback - parameters are ignored: - https://dev.example.com/au"
+    },
+    "q11": {
+      "found": true,
+      "context": "escription required responsetype string the value of this field should always be: code yes clientid string the api key value generated when you registered your application. yes redirecturi url the uri your users are sent back to after authorization. this value must match one of the redirect urls defined in your application configuration. for example, https://dev.example.com/auth/linkedin/callback. yes state string a unique string value of your choice that is hard to guess. used to prevent csrf. for example, state=dceefwf45a53sdfkef424. no scope string url-encoded, space-delimited li"
+    },
+    "q12": {
+      "found": true,
+      "context": "nkedin/callback - urls cannot include a - https://dev.example.com/auth/linkedin/callback linkedin is invalid. if you are using postman to test this flow, use https://oauth.pstmn.io/v1/callback as your redirect url and enable authorize using browser. each application is assigned a unique client id (consumer key/api key) and client secret. please make a note of these values as they will be integrated into your application. your client secret protects your application's security so be sure to keep it secure! warning do not share your client secret value with anyone, and do not pass it "
+    },
+    "q13": {
+      "found": true,
+      "context": " assigned a unique client id (consumer key/api key) and client secret. please make a note of these values as they will be integrated into your application. your client secret protects your application's security so be sure to keep it secure! warning do not share your client secret value with anyone, and do not pass it in the url when making api calls, or uri query-string parameters, or post in support forums, chat, etc. step 2: request an authorization code to request an authorization code, you must direct the member's browser to linkedin's oa"
+    },
+    "q14": {
+      "found": true,
+      "context": "ions and best practices for application development for additional information. yes the scopes available to your app depend on which products or partner programs your app has access to. this information is available in the linkedin developer portal. your app's auth tab will show current scopes available. you can apply for new products under the products tab. if approved, your app will have access to new scopes. sample request get https://www.linkedin.com/oauth/v2/authorization?responsetype=code&clientid={yourclientid}&redirecturi={yourcallbackurl}&s"
+    },
+    "q15": {
+      "found": true,
+      "context": "this identifies your application and outlines the particular member permissions/scopes that your application is requesting. you can change the logo and application name in the linkedin developer portal under my apps settings. member approves request by providing valid linkedin credentials and clicking allow, the member approves your application's request to access their member data and interact with linkedin on their behalf. this approval instructs linkedin to redirect the member to the redirect url that you defined in your redirecturi parameter. https://dev.example.com/auth/linkedin/callback?state=foobar&code=aqtqmah11lalyh65"
+    },
+    "q16": {
+      "found": true,
+      "context": "an for your application to handle tokens with length of at least 1000 characters to accommodate any future expansion plans. this applies to both access tokens and refresh tokens. expiresin int the number of seconds remaining until the token expires. currently, all access tokens are issued with a 60-day lifespan. refreshtoken string your refresh token for the application. this token must be kept secure. refreshtokenexpiresin int the number of seconds remaining until the refresh token expires. refresh tokens usually have a longer lifespan than access tokens. "
+    },
+    "q17": {
+      "found": true,
+      "context": " the member is still logged into www.linkedin.com - the member's current access token has not expired if the member is no longer logged in to www.linkedin.com or their access token has expired, they are sent through the normal authorization process. programmatic refresh tokens are available for a limited set of partners. if this feature has been enabled for your application, see programmatic refresh tokens for instructions. api error details following are the api errors and thier resolution for 3-legged oauth. if you wish to view the standard http status codes and t"
+    },
+    "q18": {
+      "found": true,
+      "context": "ted api requests on behalf of the member by including an authorization header in the http call to linkedin's api. sample request curl -x get 'https://api.linkedin.com/v2/me' \\ -h 'authorization: bearer {inserttoken}' step 5: refresh access token tip to protect members' data, linkedin does not generate long-lived access tokens. make sure your application refreshes access tokens before they expire, to avoid unnecessarily sending your application's users through the authorization process again. refreshing an access token is a seamless user experience. to refresh an access to"
+    },
+    "q19": {
+      "found": true,
+      "context": "ation's users through the authorization process again. refreshing an access token is a seamless user experience. to refresh an access token, go through the authorization process again to fetch a new token. this time however, in the refresh workflow, the authorization screen is bypassed, and the member is redirected to your redirect url, provided the following conditions are met: - the member is still logged into www.linkedin.com - the member's current access token has not expired if the member is no longer logged in to www.linkedin.com or their access token has expired, they are sent through the normal authorization proces"
+    },
+    "q20": {
+      "found": true,
+      "context": " valid until the number of seconds indicated in the expiresin field in the api response. you can go through the oauth flow on multiple clients (browsers or devices) and simultaneously hold multiple valid access tokens if the same scope is requested. if you request a different scope than the previously granted scope, all the previous access tokens are invalidated. step 4: make authenticated requests once you've obtained an access token, you can start making authenticated api requests on behalf of the member by including an authorization header in the http call to linkedin's api. sample request curl -x get 'ht"
+    },
+    "q21": {
+      "found": true,
+      "context": "ntid doesn't match client id passed in the request does not match the client id of the developer application. ensure that the client id passed is in match with the developer application. 401 invalid scope permissions passed in the request is invalid ensure that the permissions sent in scope parameter is assigned to the developer application in the linkedin developer portal. /oauth/v2/accesstoken http status code error message error description resolution 401 invalidrequest \"unable to retrieve access token: authorization code not found\" authorization code sent is invalid or not found. check whether the sent authorizatio"
+    },
+    "q22": {
+      "found": true,
+      "context": "and thier resolution for 3-legged oauth. if you wish to view the standard http status codes and thier meaning, see error handling page. /oauth/v2/authorization http status code error message error description resolution 401 redirecturi doesn't match redirect uri passed in the request does not match the redirect uri added to the developer application. ensure that the redirect uri passed in the request match the redirect uri added in the developer application under the authorization tab. 401 clientid doesn't match client id passed in the request does not match the client id of the developer applic"
+    },
+    "q23": {
+      "found": true,
+      "context": "pe=liteprofile%20emailaddress%20wmembersocial once redirected, the member is presented with linkedin's authentication screen. this identifies your application and outlines the particular member permissions/scopes that your application is requesting. you can change the logo and application name in the linkedin developer portal under my apps settings. member approves request by providing valid linkedin credentials and clicking allow, the member approves your application's request to access their member data and interact with linkedin on their behalf. this approval instructs linkedin to redirect t"
+    },
+    "q24": {
+      "found": true,
+      "context": "member, and once approved your application may begin making api calls on behalf of that member. this approval process ensures that linkedin members are aware of what level of detail an application may access or action it may perform on their behalf. if multiple scopes are requested, the user must consent to all of them and may not select the individual scopes. for the benefit of your linkedin users, please ensure that your application requests the least number of scope permissions. note generate a token manually using the linkedin developer portal the linkedin developer portal has a token generator for ma"
+    },
+    "q25": {
+      "found": true,
+      "context": " is bypassed and the member is immediately redirected to the url provided in the redirecturi query parameter. when the member completes the authorization process, the browser is redirected to the url provided in the redirecturi query parameter. note if the scope permissions are changed in your app, your users must re-authenticate to ensure that they have explicitly granted your application all of the permissions that it is requesting on their behalf. get https://www.linkedin.com/oauth/v2/authorization parameter type description required responsetype string the value of this "
+    },
+    "q26": {
+      "found": true,
+      "context": " redirected to linkedin's authorization consent window. - if there is an existing permission grant from the member: the authorization screen is bypassed and the member is immediately redirected to the url provided in the redirecturi query parameter. when the member completes the authorization process, the browser is redirected to the url provided in the redirecturi query parameter. note if the scope permissions are changed in your app, your users must re-authenticate to ensure that they have explicitly granted your application all of the permissions that it is requesting on their behalf. get https://www.linkedin.com/oauth/v2/a"
+    },
+    "q27": {
+      "found": true,
+      "context": "linkedin.com/oauth/v2/authorization?responsetype=code&clientid={yourclientid}&redirecturi={yourcallbackurl}&state=foobar&scope=liteprofile%20emailaddress%20wmembersocial once redirected, the member is presented with linkedin's authentication screen. this identifies your application and outlines the particular member permissions/scopes that your application is requesting. you can change the logo and application name in the linkedin developer portal under my apps settings. member approves request by providing valid linkedin credentials and clicking allow, the member approves your application's request to access their "
+    },
+    "q28": {
+      "found": true,
+      "context": "ion in the linkedin developer portal. - click the auth tab to view your application credentials. - add the redirect (callback) url via https to your server. note linkedin servers will only communicate with urls that you have identified as trusted. - urls must be absolute: - https://dev.example.com/auth/linkedin/callback - not /auth/linkedin/callback - parameters are ignored: - https://dev.example.com/auth/linkedin/callback?id=1 - will be https://dev.example.com/auth/linkedin/callback - urls cannot include a - https:"
+    },
+    "q1": {
+      "found": true,
+      "context": "d api authentication. applications must be authorized and authenticated before they can fetch data from linkedin or get access to member data. this page summarizes the available permissions and partner programs available for accessing linkedin apis. most permissions and partner programs require explicit approval from linkedin. open permissions are the only permissions that are available to all developers without special approval. all permissions listed below are used in either member authentication flow (3-legged) or application authentication flow (2-legged). more about "
+    },
+    "q2": {
+      "found": true,
+      "context": "they can fetch data from linkedin or get access to member data. this page summarizes the available permissions and partner programs available for accessing linkedin apis. most permissions and partner programs require explicit approval from linkedin. open permissions are the only permissions that are available to all developers without special approval. all permissions listed below are used in either member authentication flow (3-legged) or application authentication flow (2-legged). more about these permission types can be found in authenticating with oauth 2.0 overview. open permissions (consumer"
+    },
+    "q3": {
+      "found": true,
+      "context": "ation flow (3-legged) or application authentication flow (2-legged). more about these permission types can be found in authenticating with oauth 2.0 overview. open permissions (consumer) the following permissions are available to all developers, and may be added via self-service through the linkedin developer portal, under the products tab on your application page. linkedin products can be enabled after creating a new application. product/program permission description sign in with linkedin using openid connect profile member auth: retrieve authenticated member's name, headline, and photo. sign in with linkedi"
+    },
+    "q4": {
+      "found": true,
+      "context": "eating a new application. product/program permission description sign in with linkedin using openid connect profile member auth: retrieve authenticated member's name, headline, and photo. sign in with linkedin using openid connect email member auth: retrieve authenticated member's primary email address. share on linkedin wmembersocial member auth: post, comment and like posts on behalf of an authenticated member. learning developers seeking to build a learning related integration should refer to the request api access page within the linkedin learn"
+    },
+    "q5": {
+      "found": true,
+      "context": "rsocial member auth: post, comment and like posts on behalf of an authenticated member. learning developers seeking to build a learning related integration should refer to the request api access page within the linkedin learning api space. marketing developers seeking to build a marketing related integration using advertising api permissions must be approved. you can apply for access through the developer portal. to do this, select your app from my apps, navigate to the products tab, and add the advertising api product. more information of linkedin marketing partners here. audiences permissions may be ap"
+    },
+    "q6": {
+      "found": true,
+      "context": "r application information. for the most up-to-date list of available permissions and their descriptions, see the linkedin marketing api permissions table. sales developers seeking to build sales related integration using one of the permissions below must be approved as a sales navigator application platform (snap) partner. apply here to be a snap partner. product/program permission description sales navigator application platform(snap) rsalesnavanalytics member auth: enables access to sales navigator analytics retrieval. sales navigator application platform(snap) rsal"
+    },
+    "q7": {
+      "found": true,
+      "context": "th: access sales navigator endpoints for crm data validation. sales navigator application platform(snap) rsalesnavprofiles application auth: access sales navigator endpoints that present matched, publicly available member profile information. talent developers seeking to build talent related integrations through one of the programs listed below can apply here. we recommend familiarizing yourself with the types of partner integrations available before applying by visiting here and here. - recruiter system connect (rsc) - apply connect - apply with linkedin - premium job posting compliance (closed) the foll"
+    },
+    "q8": {
+      "found": true,
+      "context": "e applying by visiting here and here. - recruiter system connect (rsc) - apply connect - apply with linkedin - premium job posting compliance (closed) the following permissions used for compliance integrations are listed for reference purposes only. access is closed and may not be requested. product/program permission description compliance rcompliance member auth: retrieve activities for compliance monitoring and archiving compliance wcompliance member auth: manage and delete data for compliance. feedback was this page helpful? yes no "
+    },
+    "q29": {
+      "found": true,
+      "context": " you will acquire an access token that can be used in the next step of the share process. if your application does not have this permission, you can add it through the developer portal. select your app from my apps, navigate to the products tab, and add the share on linkedin product which will grant you wmembersocial. creating a share on linkedin there are multiple ways to share content with your linkedin network. in this guide, we will show you how to create shares using text, urls, and images. for all shares created on linkedin, the request will always be a po"
+    },
+    "q30": {
+      "found": true,
+      "context": " \"com.linkedin.ugc.membernetworkvisibility\": \"public\" } } response a successful response will return 201 created, and the newly created post will be identified by the x-restli-id response header. rate limits throttle type daily request limit ( utc ) member 150 requests application 100,000 requests feedback was this page helpful? yes no no need help with this topic? want to try using ask learn to clarify or guide you through this topic? ask learn ask learn suggest a fix? additional resources last updated on 2025-02-05 was this page helpful? ne"
+    },
+    "q31": {
+      "found": true,
+      "context": " contact developer support for status updates. - refer to the list in the api products and permissions table. how to upgrade your access tier the advertising api and community management api each have two access tiers with different access criteria. all applications start with development tier. you must apply separately to upgrade to the standard tier. - advertising api: development tier is designed to build end-to-end workflows and supports read-only access for unlimited ad accounts and edit capabilities for up to five (5) ad accounts. standard tier is designed to support campaign management solu"
+    },
+    "q32": {
+      "found": true,
+      "context": "oper support portal. community management development this is the default tier provisioned. developers are expected to build core business use cases, using the provided permissions and apis, within twelve (12) months of the provisioning. all apis: - 500 api calls for an app for 24 hrs - 100 api calls per member of an app for 24 hrs all apis with batchget: - no api calls allowed webhook for social actions: - push notifications disabled apply for access to community management api development tier community management standard this"
+    },
+    "q33": {
+      "found": true,
+      "context": "ent development this is the default tier provisioned. developers are expected to build core business use cases, using the provided permissions and apis, within twelve (12) months of the provisioning. all apis: - 500 api calls for an app for 24 hrs - 100 api calls per member of an app for 24 hrs all apis with batchget: - no api calls allowed webhook for social actions: - push notifications disabled apply for access to community management api development tier community management standard this is the full-featured capability of the program "
+    },
+    "q34": {
+      "found": true,
+      "context": "d accounts. standard tier is designed to support campaign management solutions including edit capabilities for unlimited ad accounts. - community management api: development tier is designed to build and test integrations with api call restrictions. you must complete your integration and testing within twelve months of receiving the api access. standard tier is designed for live production with no restrictions. api access tier description api access granted request process advertising development build end-to-end workflows - read: no limits on reading data related to ad accounts you admini"
+    },
+    "q35": {
+      "found": true,
+      "context": "abilities for unlimited ad accounts. - community management api: development tier is designed to build and test integrations with api call restrictions. you must complete your integration and testing within twelve months of receiving the api access. standard tier is designed for live production with no restrictions. api access tier description api access granted request process advertising development build end-to-end workflows - read: no limits on reading data related to ad accounts you administer - create: access to create 1 test ad account through the api. a"
+    },
+    "q36": {
+      "found": true,
+      "context": "bhook for social actions: - push notifications disabled apply for access to community management api development tier community management standard this is the full-featured capability of the program no restrictions apply for standard tier important linkedin reserves the right to review applications and select partners at its discretion and a partner might not be upgraded even if they meet these minimum requirements. api products and permissions the following table lists all oauth permission scopes available across linkedin marketing api products. all permissions listed are member permissions (3-legged oauth), meaning they require an authenticated linkedin membe"
+    },
+    "q37": {
+      "found": true,
+      "context": "id disruptions. for information on all the supported versions, refer to the migrations documentation. if you haven't yet migrated and have questions, submit a request on the linkedin developer support portal. to access the community management apis, every developer must complete an access request form(s) which linkedin will review and vet the developer and app to ensure the apis will be used in accordance with our api terms and supported use cases. before submitting any access request, read the information below to understand the vetting process and requirements. before you submit the access request - rea"
+    },
+    "q38": {
+      "found": true,
+      "context": " the access request - read the linkedin marketing api terms and developer documentation. - review our api and data restrictions to ensure your use case is supported and your application won't be rejected due to a restricted use case. - at this time, our community management apis are only available to registered legal organizations for commercial use cases only. - be prepared to share your business email address and your organization's legal name, registered address, website, and privacy policy. your business email address will have to be verified. if you don't receive the verification email, be sure to che"
+    },
+    "q39": {
+      "found": true,
+      "context": "estrictions to ensure your use case is supported and your application won't be rejected due to a restricted use case. - at this time, our community management apis are only available to registered legal organizations for commercial use cases only. - be prepared to share your business email address and your organization's legal name, registered address, website, and privacy policy. your business email address will have to be verified. if you don't receive the verification email, be sure to check your email's spam folder, junk folder, social tab, and promotional tab. personal email addresses won't pass the vetting process. - en"
+    },
+    "q40": {
+      "found": true,
+      "context": " legal name, registered address, website, and privacy policy. your business email address will have to be verified. if you don't receive the verification email, be sure to check your email's spam folder, junk folder, social tab, and promotional tab. personal email addresses won't pass the vetting process. - ensure a super admin of the linkedin page associated with your organization has verified your application. - ensure that your application doesn't include any portion of the linkedin or microsoft names or logos (e.g. linked or in). - ensure that yo"
+    },
+    "q41": {
+      "found": true,
+      "context": "y. your business email address will have to be verified. if you don't receive the verification email, be sure to check your email's spam folder, junk folder, social tab, and promotional tab. personal email addresses won't pass the vetting process. - ensure a super admin of the linkedin page associated with your organization has verified your application. - ensure that your application doesn't include any portion of the linkedin or microsoft names or logos (e.g. linked or in). - ensure that you have filled out all required fields in the access request form accurately and completely. requirements for "
+    },
+    "q42": {
+      "found": true,
+      "context": " to check your email's spam folder, junk folder, social tab, and promotional tab. personal email addresses won't pass the vetting process. - ensure a super admin of the linkedin page associated with your organization has verified your application. - ensure that your application doesn't include any portion of the linkedin or microsoft names or logos (e.g. linked or in). - ensure that you have filled out all required fields in the access request form accurately and completely. requirements for standard tier upgrade only - make sure your application has been approved for the development tier and you have fully integr"
+    },
+    "q43": {
+      "found": true,
+      "context": "approved for the development tier and you have fully integrated the community management apis into your application. subsequent changes to your application's functionality after your application has been reviewed by linkedin may require re-review. - prepare to provide a company and product overview, description of your use case, and test credentials for our reviewers to review your application. - prepare a screen recording/ screencast of your application that demonstrates each use case that you specified in the access request form (additional details are included below): - ensure the screen recording is high resolution and downloadable. - "
+    },
+    "q44": {
+      "found": true,
+      "context": "ation's functionality after your application has been reviewed by linkedin may require re-review. - prepare to provide a company and product overview, description of your use case, and test credentials for our reviewers to review your application. - prepare a screen recording/ screencast of your application that demonstrates each use case that you specified in the access request form (additional details are included below): - ensure the screen recording is high resolution and downloadable. - please limit your screencast to just the screens associated with your application (i.e. close all other windows and applications before rec"
+    },
+    "q45": {
+      "found": true,
+      "context": " create a new app, and submit a new development tier access request form. you won't be able to re-apply for development tier access with your existing app. standard tier access once you meet the above requirements for access to the development tier, you'll find a standard tier access request form in the developer portal under my apps products. to get access to standard tier, you'll be required to complete this access request form and submit a screen recording of your app. your application and access request form will be reviewed for the following: - approved use case - valid privacy polic"
+    },
+    "q46": {
+      "found": true,
+      "context": "r my apps products. to get access to standard tier, you'll be required to complete this access request form and submit a screen recording of your app. your application and access request form will be reviewed for the following: - approved use case - valid privacy policy - compliance with our terms, restrictions, security, privacy, and trust requirements, and data storage requirements - screen recording that accurately demonstrates all core functionality as outlined above if you're approved for standard tier and wou"
+    },
+    "q47": {
+      "found": true,
+      "context": "verified organization - verified organization website and domain address - application verified by linkedin page associated with same organization if your application is reviewed and approved, you'll get community management development tier access. if your application is rejected, review the qualifications, create a new app, and submit a new development tier access request form. you won't be able to re-apply for development tier access with your existing app. standard tier access once you meet the above requirements for access to the development tier, you'll find a standard tier access request form in the developer portal u"
+    },
+    "q48": {
+      "found": true,
+      "context": " organization if your application is reviewed and approved, you'll get community management development tier access. if your application is rejected, review the qualifications, create a new app, and submit a new development tier access request form. you won't be able to re-apply for development tier access with your existing app. standard tier access once you meet the above requirements for access to the development tier, you'll find a standard tier access request form in the developer portal under my apps products. to get access to standard tier, you'll be required to compl"
+    },
+    "q49": {
+      "found": true,
+      "context": " and test credentials for our reviewers to review your application. - prepare a screen recording/ screencast of your application that demonstrates each use case that you specified in the access request form (additional details are included below): - ensure the screen recording is high resolution and downloadable. - please limit your screencast to just the screens associated with your application (i.e. close all other windows and applications before recording). - narration is recommended. note any failure to complete the above tasks may result in your access "
+    },
+    "q50": {
+      "found": true,
+      "context": "re demonstrating. - prepare a screen recording/screencast of your application that demonstrates the following test cases for each use case that you specified in the access request form for access to the standard tier. for page management use cases - demonstrate an application user approving access to their linkedin page data via the complete oauth flow. - demonstrate a user posting to their linkedin page via your app. - demonstrate how a comment on that post by a member is displayed to users in your app. - demonstrate what personal data fields from the commenter's linkedin profile are displayed to "
+    },
+    "q51": {
+      "found": true,
+      "context": "ill be reviewed by linkedin for the following: - approved use case - verified business email address - verified organization - verified organization website and domain address - application verified by linkedin page associated with same organization if your application is reviewed and approved, you'll get community management development tier access. if your application is rejected, review the qualifications, create a new app, and submit a new development tier access request form. you won't be able to re-apply for development tier access with your existing app. standard tier access once you meet"
+    },
+    "q52": {
+      "found": true,
+      "context": "get access to standard tier, you'll be required to complete this access request form and submit a screen recording of your app. your application and access request form will be reviewed for the following: - approved use case - valid privacy policy - compliance with our terms, restrictions, security, privacy, and trust requirements, and data storage requirements - screen recording that accurately demonstrates all core functionality as outlined above if you're approved for standard tier and would like to apply your standard tier access to a different app, you'll need to complete another standard tier access "
+    },
+    "q53": {
+      "found": true,
+      "context": "associate an app with a linkedin page marketing solutions help associate an app with a linkedin page last updated: 3 months ago for certain functionality and products, you&rsquo;re required to associate your app with a linkedin page. the organization that owns the page you select will function as the publisher of the app. if you don&rsquo;t have a page, you&rsquo;ve the option to create a page. your page super admin is responsible for approving or denying the request to associate an app with a linkedin page. your page super admin has 30 days to approve the request to"
+    },
+    "q54": {
+      "found": true,
+      "context": "ing or denying the request to associate an app with a linkedin page. your page super admin has 30 days to approve the request to associate an app with a linkedin page. once approved, the association is visible in your app settings. important to know apps are permanently associated with a specific linkedin page and cannot be transferred to another page. if your organization undergoes a merger, an acquisition, or a rebranding that requires a new page, or if the original page is deactivated or becomes inaccessible, you&rsquo;ll need to create new apps associated with the new page. api products availa"
+    },
+    "q55": {
+      "found": true,
+      "context": " a new app before proceeding with this procedure. to send an app verification request: go to developer.linkedin.com. click my apps in the upper-right corner of the page. select the required app from the list of existing apps. click the settings tab. click the verify button. in the verify company dialog, click the generate url button. click copy url and send it to the page super admin for verification. you can send the url using email or linkedin messaging. click the i&rsquo;m done button to complete and close the verif"
+    },
+    "q56": {
+      "found": true,
+      "context": "ing with this procedure. to send an app verification request: go to developer.linkedin.com. click my apps in the upper-right corner of the page. select the required app from the list of existing apps. click the settings tab. click the verify button. in the verify company dialog, click the generate url button. click copy url and send it to the page super admin for verification. you can send the url using email or linkedin messaging. click the i&rsquo;m done button to complete and close the verify company dialog. results - the page super admin will approve"
+    },
+    "q57": {
+      "found": true,
+      "context": " go to developer.linkedin.com. click my apps in the upper-right corner of the page. select the required app from the list of existing apps. click the settings tab. click the verify button. in the verify company dialog, click the generate url button. click copy url and send it to the page super admin for verification. you can send the url using email or linkedin messaging. click the i&rsquo;m done button to complete and close the verify company dialog. results - the page super admin will approve or deny your request when they click on the unique url sent to them."
+    },
+    "q58": {
+      "found": true,
+      "context": " them. - your name, profile image, current title, and company is visible to the page super admin during the approval process. if you&rsquo;re a 1st-degree connection with the page super admin, they&rsquo;ll see a notice indicating your connection. - your page super admin has 30 days to verify the app with the unique url. once the page super admin approves the request, the app is verified in your app settings. the unique url will only expire earlier than 30 days if a page super admin denies the request. this will invalidate all generated links by any developer on tha"
+    },
+    "q59": {
+      "found": true,
+      "context": "- stay updated and track changes request api access to access linkedin apis, log in to the linkedin developer portal with your linkedin credentials and create an application. within the linkedin developer portal: - navigate to the my apps section. - click create app and configure your application details. - once the app is created, go to the products tab and select the api products you want to request access to. different business lines have different requirements and eligibility criteria. some allow immediate access without approval; others require "
+    },
+    "q60": {
+      "found": true,
+      "context": "ss linkedin apis, log in to the linkedin developer portal with your linkedin credentials and create an application. within the linkedin developer portal: - navigate to the my apps section. - click create app and configure your application details. - once the app is created, go to the products tab and select the api products you want to request access to. different business lines have different requirements and eligibility criteria. some allow immediate access without approval; others require a vetting process and use-case review before access can be granted. for example, linkedin marketing apis use "
+    },
+    "q61": {
+      "found": true,
+      "context": "n. - click create app and configure your application details. - once the app is created, go to the products tab and select the api products you want to request access to. different business lines have different requirements and eligibility criteria. some allow immediate access without approval; others require a vetting process and use-case review before access can be granted. for example, linkedin marketing apis use a tiered vetting process. development tier access lets you build and test your integration with limited capabilities. once your integration meets the business line requirements, you can request standard tier "
+    },
+    "q62": {
+      "found": true,
+      "context": "error message or error code received (if applicable) - number of customers impacted (if applicable) - screenshots or logs demonstrating the issue (if applicable) faqs and troubleshooting why is the community management api request button grayed out? the community management api requires that it be the only product associated with a developer application due to legal and security constraints. if your current application already has other provisioned products (for example, ads api, share) or pending product requests, the option to request the community management api is disabled (grayed out). in this case, create a new developer applicati"
+    },
+    "q63": {
+      "found": true,
+      "context": " legal and security constraints. if your current application already has other provisioned products (for example, ads api, share) or pending product requests, the option to request the community management api is disabled (grayed out). in this case, create a new developer application using the same company page that is associated with your existing ads api or other api application. after creating the new application, follow these steps: - apply for community management api development tier access through the new developer application. - once the development tier request is approved, complete the standard tier access request fo"
+    },
+    "q64": {
+      "found": true,
+      "context": "agement api migration guide. how does the vetting survey work for api access requests? when you apply for api products that require vetting of your company and use case, a survey is automatically generated and made available in the developer portal. you must complete this survey within 21 days from the date it is triggered. once your survey is submitted, the review team works to review all access requests in a timely manner. if additional information is required, the review team reaches out on your registered business email to request further documentation. such follow"
+    },
+    "q65": {
+      "found": true,
+      "context": "is automatically generated and made available in the developer portal. you must complete this survey within 21 days from the date it is triggered. once your survey is submitted, the review team works to review all access requests in a timely manner. if additional information is required, the review team reaches out on your registered business email to request further documentation. such follow-ups may result in a slight delay in the final decision. if the survey is not submitted within the 21-day timeframe, your request is marked as incomplete and the application may be closed. if your application was missing information, a re"
+    },
+    "q66": {
+      "found": true,
+      "context": "ft sharepoint link) demonstrating campaign creation, campaign editing, and campaign optimization workflows. important if your use case includes creating ads for more than 5 ad accounts, ensure this functionality is clearly demonstrated in the video. the review process can take up to 30 business days due to the high volume of requests. linkedin follows up with status updates as the review progresses. stay updated and track changes to ensure your integration remains compliant, performant, and aligned with the latest linkedin platform updates, regularly monitor: - developer news and"
+    },
+    "q67": {
+      "found": true,
+      "context": "tation. how do i request a tier upgrade for the ads api? note there is no limit on the number of accounts you can call to retrieve data or analytics. do not apply for a tier upgrade for data or analytics use cases only - these requests are rejected. the tier upgrade from development to standard is only needed to create ads for more than 5 ad accounts using the post method. to request a tier upgrade: - log in to the linkedin developer portal. - navigate to my apps → select the app → products. - locate the advertising api product. - review your current access tier. - if you are on the development tier, submit a standard"
+    },
+    "q68": {
+      "found": true,
+      "context": "api endpoint url is correct confirm the api endpoint url is correct and matches the official documentation. how do i request a tier upgrade for the ads api? note there is no limit on the number of accounts you can call to retrieve data or analytics. do not apply for a tier upgrade for data or analytics use cases only - these requests are rejected. the tier upgrade from development to standard is only needed to create ads for more than 5 ad accounts using the post method. to request a tier upgrade: - log in to the linkedin developer portal. - navigate to my apps "
+    },
+    "q69": {
+      "found": true,
+      "context": "review all access requests in a timely manner. if additional information is required, the review team reaches out on your registered business email to request further documentation. such follow-ups may result in a slight delay in the final decision. if the survey is not submitted within the 21-day timeframe, your request is marked as incomplete and the application may be closed. if your application was missing information, a reapply option appears in the developer portal, which allows you to resubmit your request for the same product. this applies in cases where: - the survey was not started or completed. - the survey was p"
+    },
+    "q70": {
+      "found": true,
+      "context": "ion. such follow-ups may result in a slight delay in the final decision. if the survey is not submitted within the 21-day timeframe, your request is marked as incomplete and the application may be closed. if your application was missing information, a reapply option appears in the developer portal, which allows you to resubmit your request for the same product. this applies in cases where: - the survey was not started or completed. - the survey was partially filled but not submitted. - additional information was requested but no response was provided within 21 days. in all such scenarios, the request is ma"
+    },
+    "q71": {
+      "found": true,
+      "context": "t via a support ticket. include the following information: - business use case - describe what your application offers to customers and how it uses linkedin ads apis (for example, campaign creation, optimization, analytics). - demo video recording - provide a video (google drive or microsoft sharepoint link) demonstrating campaign creation, campaign editing, and campaign optimization workflows. important if your use case includes creating ads for more than 5 ad accounts, ensure this functionality is clearly demonstrated in the video. the review process can take up to 30 business days due to the high volume of requests. linkedin follows up "
+    },
+    "q72": {
+      "found": true,
+      "context": " (if applicable) faqs and troubleshooting why is the community management api request button grayed out? the community management api requires that it be the only product associated with a developer application due to legal and security constraints. if your current application already has other provisioned products (for example, ads api, share) or pending product requests, the option to request the community management api is disabled (grayed out). in this case, create a new developer application using the same company page that is associated with your existing ads api or other api application. after creating the new application, follow these steps: - apply for community management api develop"
+    }
+  },
+  "probes": [
+    {
+      "url": "https://www.linkedin.com/oauth/.well-known/openid-configuration",
+      "checkedAt": "2026-12-06T11:53:56.014Z",
+      "httpStatus": 200,
+      "ok": true,
+      "authorizationEndpoint": "https://www.linkedin.com/oauth/v2/authorization",
+      "tokenEndpoint": "https://www.linkedin.com/oauth/v2/accessToken",
+      "registrationEndpoint": null,
+      "pkceMethods": [],
+      "grantTypes": []
+    }
+  ]
+}

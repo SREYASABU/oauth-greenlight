@@ -1,0 +1,171 @@
+{
+  "slug": "github",
+  "fetchedAt": "2026-12-06T11:45:10.996Z",
+  "sources": {
+    "s1": {
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "title": "Creating an OAuth app - GitHub Docs",
+      "fetchedAt": "2026-12-06T11:45:11.560Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 2554,
+      "sha256": "b3256e3d735cd0500a192fefc8e858b052b02b53db92a057ad73886226e144fa"
+    },
+    "s2": {
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "title": "Authorizing OAuth apps - GitHub Docs",
+      "fetchedAt": "2026-12-06T11:45:11.667Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 26623,
+      "sha256": "6f8f9d9988ab490a31099cd478164163ecfed829ab02efb18920c4c07e3d0829"
+    },
+    "s3": {
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "title": "About OAuth app access restrictions - GitHub Docs",
+      "fetchedAt": "2026-12-06T11:45:11.699Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 4208,
+      "sha256": "67c6332831b3ebc53f70dd0c075c605c9a010c9b17eb9811ef1edfce6a37e3f6"
+    },
+    "s4": {
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps",
+      "title": "Differences between GitHub Apps and OAuth apps - GitHub Docs",
+      "fetchedAt": "2026-12-06T11:45:11.729Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 12451,
+      "sha256": "daca90ad2870bce477a9a010ce8d813ab3cac28906b9afceec14f2d5b1908259"
+    },
+    "s5": {
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
+      "title": "Scopes for OAuth apps - GitHub Docs",
+      "fetchedAt": "2026-12-06T11:45:11.760Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 8306,
+      "sha256": "e8cb83573a938e9ed42bb6d82f9a5c29ab7b5cd9680585cab7c6dac8cb0fb930"
+    },
+    "s6": {
+      "url": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/about-github-marketplace-for-apps",
+      "title": "About GitHub Marketplace for apps - GitHub Docs",
+      "fetchedAt": "2026-12-06T11:45:11.783Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 3647,
+      "sha256": "7eb61b419893b48f546a5b5dac2e94fbb0d269ef2d9a903527da5123b73f4277"
+    }
+  },
+  "quotes": {
+    "q1": {
+      "found": true,
+      "context": "- creating an oauth app - github docs - skip to main content skip to content collapse sidebar expand sidebar creating an oauth app you can create and register an oauth app under your personal account or under any organization you have administrative access to. while creating your oauth app, remember to protect your privacy by only using information you consider public. copy markdown note consider building a github app instead of an oauth app. both oauth apps and github apps use oauth 2.0. oauth apps can o"
+    },
+    "q2": {
+      "found": true,
+      "context": "ort expiring user access tokens. for these apps, you can't disable token expiration during registration. in the upper-right corner of any page on github, click your profile picture, then click settings. in the left sidebar, click developer settings. in the left sidebar, click oauth apps. click new oauth app. note if you haven't created an app before, this button will say, register a new application. in \"application name\", type the name of your app. warning only use information in your oauth app that you consider public. avoid using "
+    },
+    "q3": {
+      "found": true,
+      "context": "eft sidebar, click developer settings. in the left sidebar, click oauth apps. click new oauth app. note if you haven't created an app before, this button will say, register a new application. in \"application name\", type the name of your app. warning only use information in your oauth app that you consider public. avoid using sensitive data, such as internal urls, when creating an oauth app. in \"homepage url\", type the full url to your app's website. optionally, in \"application description\", type a description of your app that users will see. in \"authorizatio"
+    },
+    "q4": {
+      "found": true,
+      "context": "when creating an oauth app. in \"homepage url\", type the full url to your app's website. optionally, in \"application description\", type a description of your app that users will see. in \"authorization callback url\", type the callback url of your app. you can enter up to 10 callback urls. to add additional callback urls, click add callback url. if your oauth app will use the device flow to identify and authorize users, click enable device flow. for more information about the device flow, see authorizing oauth apps. if expire user acc"
+    },
+    "q5": {
+      "found": true,
+      "context": "which repositories the app can access, and use short-lived installation access tokens. for more information, see differences between github apps and oauth apps and about creating github apps. note a user or organization can own up to 100 oauth apps. starting january 5, 2027, newly registered github apps and oauth apps on github.com will only support expiring user access tokens. for these apps, you can't disable token expiration during registration. in the upper-right corner of any page on github, click your profile picture, then click settings. in the left sidebar, click developer settings. in the left sidebar, click oauth"
+    },
+    "q17": {
+      "found": true,
+      "context": "is button will say, register a new application. in \"application name\", type the name of your app. warning only use information in your oauth app that you consider public. avoid using sensitive data, such as internal urls, when creating an oauth app. in \"homepage url\", type the full url to your app's website. optionally, in \"application description\", type a description of your app that users will see. in \"authorization callback url\", type the callback url of your app. you can enter up to 10 callback urls. to add additional callback urls, click add callba"
+    },
+    "q19": {
+      "found": true,
+      "context": "ss tokens is available, it is enabled by default. you can deselect expire user access tokens if your app's authentication code hasn't been updated to support short-lived tokens. for more information about expiring tokens, see authorizing oauth apps. click register application. further reading - modifying an oauth app"
+    },
+    "q22": {
+      "found": true,
+      "context": "grained permissions, give the user more control over which repositories the app can access, and use short-lived installation access tokens. for more information, see differences between github apps and oauth apps and about creating github apps. note a user or organization can own up to 100 oauth apps. starting january 5, 2027, newly registered github apps and oauth apps on github.com will only support expiring user access tokens. for these apps, you can't disable token expiration during registration. in the upper-right corner of any page on githu"
+    },
+    "q6": {
+      "found": true,
+      "context": "ive a refresh token with your access token. both the web application flow and the device flow support expiring tokens. starting january 5, 2027, newly registered github apps and oauth apps on github.com will only support expiring user access tokens. the access token expires after eight hours, and the refresh token expires after six months without use. you can use the refresh token to generate a new access token and a new refresh token. for more information, see refreshing an access token with a refresh token. opting in to expiring tokens at runtime to test and gradually roll out support for expir"
+    },
+    "q7": {
+      "found": true,
+      "context": "https://github.com/login/oauth/accesstoken this endpoint takes the following input parameters. parameter name type required? description clientid string required the client id you received from github for your oauth app. clientsecret string required the client secret you received from github for your oauth app. code string required the code you received as a response to step 1. redirecturi string strongly recommended the url in your application where users are sent after authorization. we can use this to match against the uri originally provided when the c"
+    },
+    "q18": {
+      "found": true,
+      "context": "the account picker will also appear if the application has a non-http redirect uri or if the user has multiple accounts signed in. cors pre-flight requests (options) are not supported at this time. 2. users are redirected back to your site by github if the user accepts your request, github redirects back to your site with a temporary code in a code parameter as well as the state you provided in the previous step in a state parameter. the temporary code will expire after 10 minutes. if the states don't match, then a third party created the request, and you should abort the process. exchange this code for"
+    },
+    "q10": {
+      "found": true,
+      "context": " article about oauth app access restrictions organizations can choose which oauth apps have access to their repositories and other resources by enabling oauth app access restrictions. copy markdown in this article about oauth app access restrictions when oauth app access restrictions are enabled, organization members and outside collaborators cannot authorize oauth app access to organization resources. users can request owner approval for oauth apps they'd like to use, and organization owners receive a notification of pending requests. organization owners can choose whether to allow outside collaborators to request access for unapproved oauth apps"
+    },
+    "q11": {
+      "found": true,
+      "context": "b app access requests and installations. even if you restrict oauth apps access in your organization, users can still authorize privileged oauth apps and use them to access data from the organization. for more information, see privileged oauth apps. when you create a new organization, oauth app access restrictions are enabled by default. organization owners can disable oauth app access restrictions at any time. warning when an organization has not set up oauth app access restrictions, any oauth app authorized by an organization member can also access the organization's private resou"
+    },
+    "q12": {
+      "found": true,
+      "context": "th app access restrictions. copy markdown in this article about oauth app access restrictions when oauth app access restrictions are enabled, organization members and outside collaborators cannot authorize oauth app access to organization resources. users can request owner approval for oauth apps they'd like to use, and organization owners receive a notification of pending requests. organization owners can choose whether to allow outside collaborators to request access for unapproved oauth apps and github apps. for more information, see limiting oauth app and github app access requests and installations. even if you restrict oa"
+    },
+    "q13": {
+      "found": true,
+      "context": "re information about how you can try github enterprise cloud for free, see setting up a trial of github enterprise cloud. setting up oauth app access restrictions when an organization owner sets up oauth app access restrictions for the first time: - applications that are owned by the organization are automatically given access to the organization's resources. - oauth apps immediately lose access to the organization's resources. - ssh keys created before february 2014 immediately lose access to the organization's resources (this includes user and deploy keys). - ssh keys created by oauth apps during or af"
+    },
+    "q14": {
+      "found": true,
+      "context": "ore information, see authorizing oauth apps. github apps installed on organizations or repositories are subject to rate limits that scale with the number of users and repositories in an account. for more information, see rate limits for github apps. oauth tokens use the user's rate limit of 5,000 requests per hour. rate limit increases can be granted both at the github apps level (affecting all installations) and at the individual installation level. rate limit increases are granted per oauth app. every token granted to that oauth app gets the increased limit."
+    },
+    "q15": {
+      "found": true,
+      "context": "nformation, see rate limits for github apps. oauth tokens use the user's rate limit of 5,000 requests per hour. rate limit increases can be granted both at the github apps level (affecting all installations) and at the individual installation level. rate limit increases are granted per oauth app. every token granted to that oauth app gets the increased limit. github apps can authenticate on behalf of the user. the flow to authorize is the same as the oauth app authorization flow. user access tokens can expire and be renewed with a refresh to"
+    },
+    "q16": {
+      "found": true,
+      "context": "-grained permissions, give more control over which repositories the app can access, and use short-lived installation access tokens. copy markdown in this article about github apps and oauth apps in general, github apps are preferred over oauth apps. github apps use fine-grained permissions, give the user more control over which repositories the app can access, and use short-lived installation access tokens. these properties can harden the security of your app by limiting the damage that could be done if your app's credentials were leaked. similar to oauth apps, github apps can still use oauth 2.0 and generate a type of oauth token (called a user access"
+    },
+    "q20": {
+      "found": true,
+      "context": "token the organization owner has within the approved organization. a github app receives a webhook event when an installation is changed or removed. this tells the app creator when they've received more or less access to an organization's resources. oauth apps can lose access to an organization or repository at any time based on the granting user's changing access. the oauth app will not inform you when it loses access to a resource. token-based identification note github apps can also use a user-based token. for more information, see authenticating with a github app on behalf of a user. github apps oauth apps"
+    },
+    "q21": {
+      "found": true,
+      "context": "llation is changed or removed. this tells the app creator when they've received more or less access to an organization's resources. oauth apps can lose access to an organization or repository at any time based on the granting user's changing access. the oauth app will not inform you when it loses access to a resource. token-based identification note github apps can also use a user-based token. for more information, see authenticating with a github app on behalf of a user. github apps oauth apps a github app can request an installation access token by using a priv"
+    },
+    "q23": {
+      "found": true,
+      "context": " can install a third-party build service on your employer's organization, but decide not to grant that build service access to repositories in your personal account. a github app remains installed if the person who set it up leaves the organization. an authorized oauth app has access to all of the user's or organization owner's accessible resources. github apps oauth apps installing a github app grants the app access to a user or organization account's chosen repositories. authorizing an oauth app grants the app access to the user's accessible resources. for example, repositories they can acces"
+    },
+    "q8": {
+      "found": true,
+      "context": " app instead of an oauth app. github apps use fine-grained permissions instead of scopes, which give you more control over what your app can do. for more information, see differences between github apps and oauth apps and about creating github apps. when setting up an oauth app on github, requested scopes are displayed to the user on the authorization form. note if you're building a github app, you don't provide scopes in your authorization request. for more on this, see authenticating with a github app on behalf of a user. check headers to see what oauth scopes you have, and what the api action accept"
+    },
+    "q9": {
+      "found": true,
+      "context": "ur token has authorized. - x-accepted-oauth-scopes lists the scopes that the action checks for. available scopes name description (no scope) grants read-only access to public information (including user profile info, repository info, and gists) repo grants full access to public and private repositories including read and write access to code, commit statuses, repository invitations, collaborators, deployment statuses, and repository webhooks. note: in addition to repository related resources, the repo scope also grants access to manage organization-owned resources including projects, in"
+    }
+  },
+  "probes": [
+    {
+      "url": "https://github.com/login/oauth/.well-known/openid-configuration",
+      "checkedAt": "2026-12-06T11:45:11.784Z",
+      "httpStatus": 200,
+      "ok": true,
+      "authorizationEndpoint": "https://github.com/login/oauth/authorize",
+      "tokenEndpoint": "https://github.com/login/oauth/access_token",
+      "registrationEndpoint": null,
+      "pkceMethods": [],
+      "grantTypes": [
+        "authorization_code",
+        "refresh_token",
+        "urn:ietf:params:oauth:grant-type:device_code"
+      ]
+    }
+  ]
+}

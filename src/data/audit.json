@@ -1,0 +1,353 @@
+{
+  "updatedAt": "2026-12-07",
+  "attempts": [
+    {
+      "id": "github-2026-12-07",
+      "provider": "GitHub",
+      "date": "2026-12-07",
+      "outcome": "OAuth app registered with Composio's callback in about 1 minute of agent work. We stopped before generating a client secret, opened the consent screen without approving it, then deleted the app.",
+      "minutes": 8,
+      "steps": [
+        {
+          "kind": "sign_in",
+          "actor": "you",
+          "what": "Signed in with a password and a two-factor code",
+          "note": "The first code expired before it was sent; a fresh one worked."
+        },
+        {
+          "kind": "create_app",
+          "actor": "agent",
+          "what": "Opened github.com/settings/applications/new",
+          "note": "The form is headed 'Register a new OAuth app', not 'Register a new application' as our guide said."
+        },
+        {
+          "kind": "configure_settings",
+          "actor": "agent",
+          "what": "Entered the app name and homepage URL and left the description empty",
+          "note": "Name and homepage are required; the description is optional."
+        },
+        {
+          "kind": "set_redirect_uri",
+          "actor": "agent",
+          "what": "Added Composio's callback URL",
+          "note": "The field is now called 'Redirect URIs' and has an 'Allow wildcard matching' box, off by default. Our guide said 'authorization callback URL'."
+        },
+        {
+          "kind": "configure_settings",
+          "actor": "agent",
+          "what": "Left 'Expire user access tokens' ticked (the default) and registered the app",
+          "note": "After creation this setting moves to Optional features > Token expiration."
+        },
+        {
+          "kind": "test_flow",
+          "actor": "agent",
+          "what": "Opened the consent screen for the scopes repo and read:user, without approving",
+          "note": "It listed both scopes, named backend.composio.dev as the redirect, and warned that the app was new with fewer than 10 users."
+        }
+      ]
+    },
+    {
+      "id": "google-2026-12-07",
+      "provider": "Google (Gmail)",
+      "date": "2026-12-07",
+      "outcome": "Partial. The agent created a Cloud project and enabled the Gmail API, then reached the Google Auth Platform branding form. We stopped there because the next fields needed the tester's email address and acceptance of Google's User Data Policy, then shut the project down.",
+      "minutes": null,
+      "steps": [
+        {
+          "kind": "create_app",
+          "actor": "agent",
+          "what": "Created a new Cloud project from the New Project page",
+          "note": "The page shows how many projects the account's quota still allows."
+        },
+        {
+          "kind": "create_app",
+          "actor": "agent",
+          "what": "Enabled the Gmail API from APIs & Services > Library",
+          "note": null
+        },
+        {
+          "kind": "configure_settings",
+          "actor": "agent",
+          "what": "Opened Google Auth Platform > Branding and clicked Get started",
+          "note": "It said 'Google Auth Platform not configured yet', then showed a 4-step form: App Information, Audience, Contact Information, Finish."
+        }
+      ]
+    }
+  ],
+  "claimChecks": [
+    {
+      "guide": "github",
+      "claim": "The button says 'Register a new application' the first time.",
+      "verdict": "wrong",
+      "how": "In the console: the empty list's button says 'New OAuth app' and the form is headed 'Register a new OAuth app'.",
+      "fix": "Step now uses the console's wording."
+    },
+    {
+      "guide": "github",
+      "claim": "Set the authorization callback URL to Composio's.",
+      "verdict": "partly",
+      "how": "The form now labels this field 'Redirect URIs' and adds an 'Allow wildcard matching' box.",
+      "fix": "Step now says 'Redirect URIs' and tells you to leave wildcard matching off."
+    },
+    {
+      "guide": "github",
+      "claim": "You can add up to 10 callback URLs.",
+      "verdict": "confirmed",
+      "how": "The form says 'You may add up to 10 redirect URIs'.",
+      "fix": null
+    },
+    {
+      "guide": "github",
+      "claim": "A homepage URL is required.",
+      "verdict": "confirmed",
+      "how": "Marked required on the form; the description is optional.",
+      "fix": "Step title no longer implies the description is needed."
+    },
+    {
+      "guide": "github",
+      "claim": "Keep 'Expire user access tokens' on: tokens last eight hours and come with a refresh token.",
+      "verdict": "confirmed",
+      "how": "Ticked by default; after creation, Optional features > Token expiration says the same, with an Opt-out button.",
+      "fix": null
+    },
+    {
+      "guide": "github",
+      "claim": "Generate a client secret, then paste it into Composio.",
+      "verdict": "confirmed",
+      "how": "The app page has a 'Generate a new client secret' button and no secret before it is clicked. We did not click it.",
+      "fix": null
+    },
+    {
+      "guide": "github",
+      "claim": "Users see the requested scopes on the consent screen; 'repo' covers public and private repositories.",
+      "verdict": "confirmed",
+      "how": "Opened the test app's consent screen with scope 'repo read:user' without approving.",
+      "fix": null
+    },
+    {
+      "guide": "github",
+      "claim": "Pick the smallest scopes your agent needs.",
+      "verdict": "partly",
+      "how": "GitHub's console has no scope settings; scopes are sent in the authorization request, so you set them in Composio.",
+      "fix": "Step now says scopes are chosen in the Composio auth config."
+    },
+    {
+      "guide": "github",
+      "claim": "Organisations that restrict OAuth apps block them until an owner approves, and members can request approval.",
+      "verdict": "confirmed",
+      "how": "The consent screen showed an organisation of the test account as blocked, with a 'Request' button. We did not click it.",
+      "fix": null
+    },
+    {
+      "guide": "github",
+      "claim": "Connect your own account and run one tool call.",
+      "verdict": "unverifiable",
+      "how": "Needs a client secret and a Composio account; we stopped before creating the secret.",
+      "fix": null
+    },
+    {
+      "guide": "gmail",
+      "claim": "Create or pick a project, then enable the Gmail API under APIs & Services > Library.",
+      "verdict": "confirmed",
+      "how": "Done by the agent in a new test project.",
+      "fix": null
+    },
+    {
+      "guide": "gmail",
+      "claim": "If Google Auth Platform says it is not configured yet, click Get started.",
+      "verdict": "confirmed",
+      "how": "The Branding page showed exactly that message and button.",
+      "fix": null
+    }
+  ],
+  "pipelineDiffs": [
+    {
+      "app": "GitHub",
+      "library": "difficulty 1–2 · no wait · 18 claims",
+      "live": "difficulty 1–2 · no wait · 21 claims · written by Gemini 3.8 Flash in 40 s",
+      "matched": [
+        "No review to register or use the app",
+        "Organisation owner approval, only for organisations with OAuth app restrictions on",
+        "Console link: github.com/settings/developers",
+        "You generate and keep the client secret; token expiry is a setting to leave on",
+        "Difficulty 1–2 and nothing to wait for"
+      ],
+      "missed": [
+        "OAuth app restrictions are on by default for new organisations",
+        "A sign-in step before creating the app",
+        "Rate limits for heavy users"
+      ],
+      "wrong": []
+    },
+    {
+      "app": "Slack",
+      "library": "difficulty 1–4 · 0–12 weeks · 37 claims",
+      "live": "difficulty 4–4 · 10–20 weeks · 19 claims · written by Gemini 3.5 Flash-Lite in 21 s",
+      "matched": [
+        "Workspace admin approval, only where owners turned it on",
+        "Marketplace preliminary review: up to 10 business days",
+        "Marketplace functional review: up to 10 weeks",
+        "Requirements: privacy policy, demo video, a reason for each scope, a test account",
+        "Console link: api.slack.com/apps"
+      ],
+      "missed": [
+        "Sharing the app unlisted needs no review",
+        "The install threshold (10 active workspaces or 20 monthly active users) appears only as a blocker",
+        "Slack's May 2025 rule: commercial apps belong in the Marketplace, and other apps read channel history at 1 request a minute",
+        "A test step: connect your own account first"
+      ],
+      "wrong": [
+        "Treats both Marketplace reviews as required for every app, so difficulty is 4–4 instead of 1–4 and the wait never drops to zero"
+      ]
+    },
+    {
+      "app": "Gmail",
+      "library": "difficulty 2–5 · 0–9 weeks · 38 claims",
+      "live": "difficulty 3–5 · 5–7 days · 20 claims · written by Gemini 3.5 Flash-Lite in 25 s",
+      "matched": [
+        "A 100-user cap before verification",
+        "Verification for sensitive and restricted scopes",
+        "A paid security assessment for restricted scopes, price not published",
+        "Requirements: privacy policy, verified domain, a reason for each scope, demo video",
+        "Console link: console.cloud.google.com"
+      ],
+      "missed": [
+        "In Testing mode, access expires after 7 days",
+        "Brand verification as its own step",
+        "Registering Composio's callback adds composio.dev to your authorised domains, which Google then asks you to verify",
+        "The security assessment repeats every year"
+      ],
+      "wrong": [
+        "Marks verification as required for every app, though apps using only basic sign-in scopes need none, so the low end is 3 instead of 2",
+        "One wait of 3–5 business days for all verification, which understates the restricted-scope review (up to 6 weeks in Google's docs)"
+      ]
+    },
+    {
+      "app": "LinkedIn",
+      "library": "difficulty 1–4 · 0–6 weeks · 34 claims",
+      "live": "difficulty 1–4 · 0–3 weeks · 16 claims · written by Gemini 3.5 Flash-Lite in 70 s (second run)",
+      "matched": [
+        "Sign In with LinkedIn and Share on LinkedIn need no review",
+        "The Community Management API needs an application and a review",
+        "Console link: linkedin.com/developers/apps",
+        "Difficulty 1–4"
+      ],
+      "missed": [
+        "Access tokens last 60 days and most apps get no refresh token",
+        "The Community Management API must be the only product on its app",
+        "The Advertising API's separate review (up to 30 business days)",
+        "The Development tier's limit of 500 calls a day"
+      ],
+      "wrong": [
+        "The first run named Microsoft as the provider because it hosts LinkedIn's docs, searched Microsoft 365 topics, and missed every review (difficulty 1–1). We fixed the identify step; the results above are from the second run."
+      ]
+    }
+  ],
+  "learned": [
+    {
+      "kind": "learned",
+      "text": "A provider's public OAuth metadata can leave things out. GitHub's metadata does not list PKCE, but its docs say PKCE with S256 is supported. So the agent's live probe only adds facts and never rules anything out.",
+      "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps"
+    },
+    {
+      "kind": "learned",
+      "text": "Composio's own docs back the Start-by planner: when you move from its shared app to your own, existing users reconnect once, \"so an earlier move means fewer people to reconnect\".",
+      "link": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app"
+    },
+    {
+      "kind": "learned",
+      "text": "GitHub has no review for OAuth apps, but new GitHub organisations block OAuth apps by default. For many business users the real gate is their own organisation's owner, not GitHub.",
+      "link": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions"
+    },
+    {
+      "kind": "learned",
+      "text": "On LinkedIn, most apps get no refresh token and access tokens last 60 days, so users of a self-serve LinkedIn integration reconnect about every two months. LinkedIn only gives refresh tokens to \"a limited set of partners\".",
+      "link": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow"
+    },
+    {
+      "kind": "learned",
+      "text": "LinkedIn's Community Management API must be the only product on its app (partner support guide), and a rejected request cannot be retried on the same app (app review page). Plan a separate app for it from the start.",
+      "link": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review"
+    },
+    {
+      "kind": "corrected",
+      "text": "Our first LinkedIn draft counted the partner programme (Sales Navigator, Talent) as a gate, which rated LinkedIn \"Very hard\". Typical agent integrations never touch that data, so it is now a note, and the range is Easy to Hard.",
+      "link": null
+    },
+    {
+      "kind": "learned",
+      "text": "Since May 2025, Slack treats the Marketplace as \"the only appropriate channel for commercially distributing apps\", and new installs of unlisted commercial apps get message-history reads cut to 1 request a minute. For an agent that reads Slack history, an unlisted app is not a real option for customers.",
+      "link": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps"
+    },
+    {
+      "kind": "learned",
+      "text": "Since November 2026, Slack skips Marketplace submissions with fewer than 10 active workspaces and fewer than 20 monthly active users, and those apps \"will be unable to resubmit for 30 days\". Run an unlisted pilot first.",
+      "link": "https://docs.slack.dev/changelog/2026/11/02/slack-marketplace-submission-criteria"
+    },
+    {
+      "kind": "learned",
+      "text": "Composio-specific trap: Google requires you to verify ownership of every authorised domain, and registering Composio's callback adds composio.dev, which you cannot verify. A Composio customer hit this (open Composio docs change, PR 5453). The Gmail guide says to test with Composio's callback, then switch to a callback on your own domain that forwards to Composio before verification.",
+      "link": "https://support.google.com/cloud/answer/13464321"
+    },
+    {
+      "kind": "learned",
+      "text": "Google has a 'Personal' user type for projects only the creator uses: no verification, no 100-user cap, no 7-day token expiry and no warning screen. It cannot be switched to External later, so it suits solo prototypes only.",
+      "link": "https://support.google.com/cloud/answer/15549945"
+    },
+    {
+      "kind": "corrected",
+      "text": "Our Gmail draft first backed \"you must verify every authorised domain\" with a quote that only covered the homepage. We replaced it with Google's exact rule: \"You must verify that you own all domains listed in your Authorized domains section\".",
+      "link": "https://support.google.com/cloud/answer/13464321"
+    },
+    {
+      "kind": "unverified",
+      "text": "Whether Google reviews sensitive and restricted Gmail scopes in one request or one after another. The Gmail guide's worst case (about 9 weeks) assumes back to back.",
+      "link": null
+    },
+    {
+      "kind": "unverified",
+      "text": "The price and duration of Google's yearly CASA security assessment. Google charges no fee itself and the price is agreed with the assessor, so the guide shows it as not published.",
+      "link": "https://support.google.com/cloud/answer/13463817"
+    },
+    {
+      "kind": "unverified",
+      "text": "How long LinkedIn takes to review Community Management API access, and Slack's exact rule for when an app counts as \"commercially distributed\". Both are in the ready-to-send emails on those guides.",
+      "link": null
+    },
+    {
+      "kind": "corrected",
+      "text": "The live agent's DocuSign guide showed a 68-day wait: the page said \"48 hours\", the writer wrote 48 business days, and code kept it because 48 was on the page. A wait now needs its unit next to the number in the source.",
+      "link": null
+    },
+    {
+      "kind": "corrected",
+      "text": "The live agent named Microsoft as LinkedIn's provider, because LinkedIn's API docs live on learn.microsoft.com, and so missed LinkedIn's reviews. The identify step now separates the company that issues the app from the site that hosts its docs.",
+      "link": null
+    },
+    {
+      "kind": "learned",
+      "text": "On Gemini's free tier, 3.8 Flash finished 3 of 18 guide-writing attempts on 6 December 2026; the rest timed out or were unavailable. So most live guides were written by 3.5 Flash-Lite, in seconds. They have 9–20 claims, against 18–38 in the library.",
+      "link": null
+    },
+    {
+      "kind": "learned",
+      "text": "Against the library, the live agent finds the main gate and the console link for all four apps, but tends to mark optional reviews as required (Slack, Gmail) and misses nuances that sit outside the main setup pages, such as Gmail's 7-day testing expiry and the composio.dev domain trap.",
+      "link": null
+    },
+    {
+      "kind": "corrected",
+      "text": "Our GitHub guide used old console wording: 'authorization callback URL' is now 'Redirect URIs', and the button is 'New OAuth app', not 'Register a new application'. Only the hands-on test caught this.",
+      "link": null
+    },
+    {
+      "kind": "learned",
+      "text": "A brand-new GitHub OAuth app shows users warnings on its consent screen: not owned by GitHub, created less than a day ago, fewer than 10 users. Expect early users to hesitate.",
+      "link": null
+    },
+    {
+      "kind": "unverified",
+      "text": "We could not try the Slack setup: every Slack app belongs to a workspace, and the tester had no personal one. The Slack guide's claims therefore rest on Slack's docs only, and its first step assumes you already have a workspace.",
+      "link": null
+    }
+  ]
+}

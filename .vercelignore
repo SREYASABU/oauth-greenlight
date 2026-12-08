@@ -1,0 +1,10 @@
+# Never upload keys or local data to Vercel; keys are set in Vercel's settings.
+.env*
+!.env.example
+.data
+.next
+node_modules
+.claude
+.claude-flow
+*.tsbuildinfo
+docs/video-script.md

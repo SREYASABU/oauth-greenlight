@@ -1,0 +1,495 @@
+{
+  "slug": "gmail",
+  "fetchedAt": "2026-12-06T11:58:00.465Z",
+  "sources": {
+    "s1": {
+      "url": "https://developers.google.com/workspace/gmail/api/quickstart/python",
+      "title": "https://developers.google.com/workspace/gmail/api/quickstart/python",
+      "fetchedAt": "2026-12-06T11:58:00.981Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 8403,
+      "sha256": "444835c875c13dbcea08c417286f9516533f7e37574d304e43181dbb887c4d98"
+    },
+    "s2": {
+      "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+      "title": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+      "fetchedAt": "2026-12-06T11:58:02.193Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 5841,
+      "sha256": "10695e858a8f20491bea9958b30ff35100458799809d7e6fc6b270e8caa3f920"
+    },
+    "s3": {
+      "url": "https://support.google.com/cloud/answer/15549945",
+      "title": "Manage App Audience - Google Cloud Platform Console Help",
+      "fetchedAt": "2026-12-06T11:58:02.713Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 7364,
+      "sha256": "168bedcc713c891810be32d398256ea25ebf86da8be369096057fe8c47f970fd"
+    },
+    "s4": {
+      "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+      "title": "Choose Gmail API scopes",
+      "fetchedAt": "2026-12-06T11:58:04.046Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 6699,
+      "sha256": "e0f6d3d4589e381a0e31d795ff229901212509e12bf178e5b7ce73505012205b"
+    },
+    "s5": {
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "title": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "fetchedAt": "2026-12-06T11:58:05.260Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 22188,
+      "sha256": "8085d0a6d2d95f0214bd0db25c38e1e3ddd8033b721e10bca5193b5b59b56db4"
+    },
+    "s6": {
+      "url": "https://support.google.com/cloud/answer/13464321",
+      "title": "Verification requirements - Google Cloud Platform Console Help",
+      "fetchedAt": "2026-12-06T11:58:05.677Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 10732,
+      "sha256": "adf3fe8e4b036c3ac56708d92a1a63756cbe7f4122904c9148acef7625bcf5f5"
+    },
+    "s7": {
+      "url": "https://support.google.com/cloud/answer/13463817",
+      "title": "Frequently Asked Questions - Google Cloud Platform Console Help",
+      "fetchedAt": "2026-12-06T11:58:06.102Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 19348,
+      "sha256": "f18fcaf1161f33ccd3764847917f7142f2b1196b457c8e6c9b12771da490479e"
+    },
+    "s8": {
+      "url": "https://support.google.com/cloud/answer/15549257",
+      "title": "Manage OAuth Clients - Google Cloud Platform Console Help",
+      "fetchedAt": "2026-12-06T11:58:06.596Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 22700,
+      "sha256": "82a5b16c101e614965fdd3d80b976af4b3de617e51bb6ba0789a0052e41b9d86"
+    },
+    "s9": {
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+      "title": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+      "fetchedAt": "2026-12-06T11:58:07.955Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 17914,
+      "sha256": "26695fbf2c3cdc6551a40e0da5c1886ac0d4b5c35504a597bd4d2969e2c9286b"
+    },
+    "s10": {
+      "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+      "title": "White-labeling authentication (/docs/authentication/white-labeling-authentication)",
+      "fetchedAt": "2026-12-06T11:58:08.787Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 38444,
+      "sha256": "827666321353619d170203f2cbabd60f53c2a16788fa751f475cf14614c09934"
+    }
+  },
+  "quotes": {
+    "q29": {
+      "found": true,
+      "context": "ing prerequisites: - python 3.10.7 or greater - the pip package management tool - a google cloud project. <br / - a google account with gmail enabled. <br / set up your environment to complete this quickstart, set up your environment. enable the api before using google apis, you need to turn them on in a google cloud project. you can turn on one or more apis in a single google cloud project. - in the google cloud console, enable the gmail api. enable the api configure the oauth consent screen if you're using a new google cloud project to complete this quickstart, configu"
+    },
+    "q30": {
+      "found": true,
+      "context": "ed. <br / set up your environment to complete this quickstart, set up your environment. enable the api before using google apis, you need to turn them on in a google cloud project. you can turn on one or more apis in a single google cloud project. - in the google cloud console, enable the gmail api. enable the api configure the oauth consent screen if you're using a new google cloud project to complete this quickstart, configure the oauth consent screen. if you've already completed this step for your cloud project, skip to the next section. 1. "
+    },
+    "q46": {
+      "found": true,
+      "context": "sole, go to menu \\ google auth platform \\ clients. go to clients 2. click create client. 3. click application type \\ desktop app. 4. in the name field, type a name for the credential. this name is only shown in the google cloud console. 5. optional: if your app is an ai agent that takes actions on behalf of users, select use this client for an ai-powered agent. if your app supports both ai agent workflows and standard user features, create separate oauth clients for each. you can't change this setting after you create the client. 6. click create. the newly created credential appears under \"oauth 2.0 client"
+    },
+    "q47": {
+      "found": true,
+      "context": " \\ desktop app. 4. in the name field, type a name for the credential. this name is only shown in the google cloud console. 5. optional: if your app is an ai agent that takes actions on behalf of users, select use this client for an ai-powered agent. if your app supports both ai agent workflows and standard user features, create separate oauth clients for each. you can't change this setting after you create the client. 6. click create. the newly created credential appears under \"oauth 2.0 client ids.\" 7. save the downloaded json file as credentials.json, and move the file to your working directory. install the google client library - install the google client libr"
+    },
+    "q1": {
+      "found": true,
+      "context": "stricted scopes. for any scopes listed in the \"your sensitive scopes\" or \"your restricted scopes\" sections, try to identify alternative non-sensitive scopes to avoid unnecessary additional reviews. - some scopes require additional reviews by google. for apps used only internally by your google workspace organization, scopes aren't listed on the consent screen and use of restricted or sensitive scopes doesn't require further review by google. for more information, see scope categories. 4. after selecting the scopes required by your app, click save. for more information about configuring oauth consent, see get started with the google auth platform. scope categories some scopes require add"
+    },
+    "q33": {
+      "found": true,
+      "context": "in the google api console, go to menu \\ google auth platform \\ branding. go to branding 2. if you have already configured the google auth platform, you can configure the following oauth consent screen settings in branding, audience, and data access. if you see a message that says google auth platform not configured yet, click get started: 1. under app information, in app name, enter an app name. 2. in user support email, choose a support email address where users can contact you if they have questions about their consent. 3. click next. 4. under audience, select the user type for yo"
+    },
+    "q34": {
+      "found": true,
+      "context": "you have already configured the google auth platform, you can configure the following oauth consent screen settings in branding, audience, and data access. if you see a message that says google auth platform not configured yet, click get started: 1. under app information, in app name, enter an app name. 2. in user support email, choose a support email address where users can contact you if they have questions about their consent. 3. click next. 4. under audience, select the user type for your app. 5. click next. 6. under contact information, enter "
+    },
+    "q35": {
+      "found": true,
+      "context": "can configure the following oauth consent screen settings in branding, audience, and data access. if you see a message that says google auth platform not configured yet, click get started: 1. under app information, in app name, enter an app name. 2. in user support email, choose a support email address where users can contact you if they have questions about their consent. 3. click next. 4. under audience, select the user type for your app. 5. click next. 6. under contact information, enter an email address where you can be notified about any changes to your project. 7. click next. 8. under finish, review the google a"
+    },
+    "q36": {
+      "found": true,
+      "context": "tform not configured yet, click get started: 1. under app information, in app name, enter an app name. 2. in user support email, choose a support email address where users can contact you if they have questions about their consent. 3. click next. 4. under audience, select the user type for your app. 5. click next. 6. under contact information, enter an email address where you can be notified about any changes to your project. 7. click next. 8. under finish, review the google api services user data policy and if you agree, select i agree to the "
+    },
+    "q37": {
+      "found": true,
+      "context": "sh, review the google api services user data policy and if you agree, select i agree to the google api services: user data policy. 9. click continue. 10. click create. 11. if you selected external for user type, add test users: 1. click audience. 2. under test users, click add users. 3. enter your email address and any other authorized test users, then click save. 3. if you're creating an app for use outside of your google workspace organization, click data access \\ add or remove scopes. we recommend the following best practices"
+    },
+    "q38": {
+      "found": true,
+      "context": "r data policy and if you agree, select i agree to the google api services: user data policy. 9. click continue. 10. click create. 11. if you selected external for user type, add test users: 1. click audience. 2. under test users, click add users. 3. enter your email address and any other authorized test users, then click save. 3. if you're creating an app for use outside of your google workspace organization, click data access \\ add or remove scopes. we recommend the following best practices when selecting scopes: - select the scopes that provide the minimum level of acce"
+    },
+    "q39": {
+      "found": true,
+      "context": "ss and any other authorized test users, then click save. 3. if you're creating an app for use outside of your google workspace organization, click data access \\ add or remove scopes. we recommend the following best practices when selecting scopes: - select the scopes that provide the minimum level of access required by your app. for a list of available scopes, see oauth 2.0 scopes for google apis. - review the scopes listed in each of the three sections: non-sensitive scopes, sensitive scopes, and restricted scopes. for any scopes listed in the \"your sensitive scopes\" or \"y"
+    },
+    "q5": {
+      "found": true,
+      "context": "le cloud organization can configure internal users to limit authorization requests to members of the organization. for more information about migrating a project into a google cloud organization resource, see migrating projects into an organization. user authorization of scopes associated with restricted google workspace services, including high-risk gmail and drive scopes, might require additional configuration by your organization's administrators. for more information, see the let internal apps access restricted google workspace apis section of the control which third-party and internal apps access google workspace data article. an orginternal authorization error is displayed when authorizati"
+    },
+    "q6": {
+      "found": true,
+      "context": "ng status the publishing status determines if an external application is in test or production mode. (note: publishing status is not applicable to internal or personal projects and is not displayed on the audience page for those user types.) testing projects configured with a publishing status of testing are limited to up to 100 test users listed in the oauth consent screen. a test user consumes a project's test user quota once added to the project. google will display a warning message before allowing a specified test user to authorize scopes requested by your project's oauth clients. the warning message confirms the u"
+    },
+    "q7": {
+      "found": true,
+      "context": "pecified test user to authorize scopes requested by your project's oauth clients. the warning message confirms the user has test access to your project but should consider the risks associated with granting access to their data to an unverified app. authorizations by a test user will expire seven days from the time of consent. if your oauth client requests an offline access type and receives a refresh token, that token will also expire. a brand account may authorize scopes requested by your project's oauth clients if a specified test user manages the brand account. the on"
+    },
+    "q8": {
+      "found": true,
+      "context": "s. the warning message confirms the user has test access to your project but should consider the risks associated with granting access to their data to an unverified app. authorizations by a test user will expire seven days from the time of consent. if your oauth client requests an offline access type and receives a refresh token, that token will also expire. a brand account may authorize scopes requested by your project's oauth clients if a specified test user manages the brand account. the only exception to this behavior is if your app requests a subset of the following: name, email address, and user p"
+    },
+    "q9": {
+      "found": true,
+      "context": "blishing status of in production should complete the verification process, including defining scopes actively requested by your project's oauth clients, if it meets one or more of the oauth verification criteria, as described in verification status. google will display an unverified apps warning message if your project's oauth clients request authorization of scopes considered sensitive or restricted before your project has completed verification for those scopes. oauth user cap to protect users and google systems from abuse, apps that use oauth and cloud identity have certain quota restrictions based on the risk level of the oauth scopes an app uses. the user cap limits the number of users that can grant per"
+    },
+    "q10": {
+      "found": true,
+      "context": "ser quotas are summarized in the following table. these might be adjusted for specific apps based on the app history, developer reputation, and riskiness. applicable apps quota appeal new user cap apps that present the unverified app screen to users 100 new users in total, after the app presents the unverified app screen request verification for your app for more information, see the oauth application rate limits page. was this helpful? how can we improve it? yes no true search clear search close search google apps main menu 1880735020395384729 true search help cent"
+    },
+    "q11": {
+      "found": true,
+      "context": "auth and cloud identity have certain quota restrictions based on the risk level of the oauth scopes an app uses. the user cap limits the number of users that can grant permission to your app when requesting unapproved sensitive or restricted scopes. the user cap applies over the entire lifetime of the project, and it cannot be reset or changed. verified apps will still display the user cap on this page, but the user cap does not apply if you are requesting only approved sensitive or restricted scopes. if your users are seeing the \"unverified app\" screen, it is because your oauth request in"
+    },
+    "q12": {
+      "found": true,
+      "context": " your project has completed verification for those scopes. oauth user cap to protect users and google systems from abuse, apps that use oauth and cloud identity have certain quota restrictions based on the risk level of the oauth scopes an app uses. the user cap limits the number of users that can grant permission to your app when requesting unapproved sensitive or restricted scopes. the user cap applies over the entire lifetime of the project, and it cannot be reset or changed. verified apps will still display the user cap on this page, but the user cap does not apply if you are requesting only approved sensitive or restricted "
+    },
+    "q51": {
+      "found": true,
+      "context": "isted in the oauth consent screen. a test user consumes a project's test user quota once added to the project. google will display a warning message before allowing a specified test user to authorize scopes requested by your project's oauth clients. the warning message confirms the user has test access to your project but should consider the risks associated with granting access to their data to an unverified app. authorizations by a test user will expire seven days from the time of consent. if your oauth client requests an offline access type and receives a refresh token, that token will also expire. a brand account may authorize scopes requested by your pro"
+    },
+    "q52": {
+      "found": true,
+      "context": "control which third-party apps access its data or an account enrolled in advanced protection may block most non-google apps. in production projects configured with a publishing status of in production are available to any user with a google account. a project's publishing status is considered in production after selecting the publish app button. your project's configuration may be subject to verification before its name and logo are displayed on an authorization screen or before it may request authorization of sensitive or restricted scopes. projects configured with a publishing status of i"
+    },
+    "q84": {
+      "found": true,
+      "context": "ly to the single google account that created the application. you can configure a project in personal mode and generate an oauth 2.0 client in a single step using the personal mode onboarding page (see quick setup for personal use (personal mode) ). personal mode apps do not require oauth app verification, are not subject to the oauth user cap or 7-day test user token expiration, and do not display the unverified app screen. if your account belongs to a google workspace organization, user authorization of scopes associated with restricted google workspace services might still require configuration by your organization's administrators (see control which third-party and "
+    },
+    "q85": {
+      "found": true,
+      "context": "gle workspace services might still require configuration by your organization's administrators (see control which third-party and internal apps access google workspace data ). personal mode is a one-time selection when configuring a new application: once a project is configured with a user type of personal, it cannot be changed to external or internal, and existing external or internal applications cannot be switched to personal. note: an clientusermismatch authorization error is displayed when authorization is requested from any google account other than the creator of the personal mode applicat"
+    },
+    "q90": {
+      "found": true,
+      "context": "r app requests any other oauth scopes, then this exception does not apply. a test user may be unable to authorize scopes requested by your project's oauth clients due to the availability of google services for the account or configured restrictions. a google workspace may control which third-party apps access its data or an account enrolled in advanced protection may block most non-google apps. in production projects configured with a publishing status of in production are available to any user with a google account. a project's publishing status is considered in"
+    },
+    "q18": {
+      "found": true,
+      "context": "s://www.googleapis.com/auth/gmail.addons.current.message.metadata view your email message metadata when the add-on is running. https://www.googleapis.com/auth/gmail.addons.current.message.readonly view your email messages when the add-on is running. https://www.googleapis.com/auth/gmail.send send email on your behalf. restricted scopes scope code description --- --- https://mail.google.com/ read, compose, send, and permanently delete all your email from gmail. <br / note: request this scope only if your application needs to immediately and permanently delete thre"
+    },
+    "q22": {
+      "found": true,
+      "context": "manently delete all your email from gmail. <br / note: request this scope only if your application needs to immediately and permanently delete threads and messages, bypassing the trash. you can perform all other actions using less permissive scopes. https://www.googleapis.com/auth/gmail.readonly view your email messages and settings. https://www.googleapis.com/auth/gmail.compose manage drafts and send emails. https://www.googleapis.com/auth/gmail.insert add emails into your gmail mailbox. https://www.googleapis.com/auth/gmail.modify read, compose, and send emails from your gmail"
+    },
+    "q23": {
+      "found": true,
+      "context": "opes. https://www.googleapis.com/auth/gmail.readonly view your email messages and settings. https://www.googleapis.com/auth/gmail.compose manage drafts and send emails. https://www.googleapis.com/auth/gmail.insert add emails into your gmail mailbox. https://www.googleapis.com/auth/gmail.modify read, compose, and send emails from your gmail account. this scope does not allow immediate, permanent deletion of threads and messages, bypassing the trash. https://www.googleapis.com/auth/gmail.metadata view your email message metadata such as labels and headers, but not the email body. https://www.goo"
+    },
+    "q26": {
+      "found": true,
+      "context": "requirements. - restricted: these scopes provide wide access to google user data and require restricted scope oauth app verification. for more information, see google api services user data policy and additional requirements for specific api scopes. if you store restricted scope data on servers (or transmit), then you must go through a security assessment. for more information about what governs your use of and access to the gmail api when you request access to user data, see the google workspace user data and developer policy. if your app requires access to any other google apis, you can add those sc"
+    },
+    "q40": {
+      "found": true,
+      "context": "uth/gmail.addons.current.action.compose manage drafts and send emails when you interact with the google workspace add-on. https://www.googleapis.com/auth/gmail.addons.current.message.action view your email messages when you interact with the add-on. https://www.googleapis.com/auth/gmail.labels see and edit your email labels. sensitive scopes scope code description --- --- https://www.googleapis.com/auth/gmail.addons.current.message.metadata view your email message metadata when the add-on is running. https://www.googleapis.com/auth/gmail.addons.current.message.readonly "
+    },
+    "q41": {
+      "found": true,
+      "context": "ification requirements. - sensitive: these scopes provide access to specific google user data that users authorize for your app. they require additional oauth app verification. for more information, see sensitive and restricted scope requirements. - restricted: these scopes provide wide access to google user data and require restricted scope oauth app verification. for more information, see google api services user data policy and additional requirements for specific api scopes. if you store restricted scope data on servers (or transmit), then you must go through a security assessment. for more information abo"
+    },
+    "q2": {
+      "found": true,
+      "context": "ogle cloud's documentation. for instructions on how to use a service account, see using oauth 2.0 for server to server applications. internal use only this means the app is used only by people in your google workspace or cloud identity organization. the project must be owned by the organization, and its oauth consent screen needs to be configured for an internal user type. in this case, your app might need approval from an organization administrator. for more information, see additional considerations for google workspace. - learn more about public and internal applications. - learn how to mark your app as internal in"
+    },
+    "q4": {
+      "found": true,
+      "context": "tions. internal use only this means the app is used only by people in your google workspace or cloud identity organization. the project must be owned by the organization, and its oauth consent screen needs to be configured for an internal user type. in this case, your app might need approval from an organization administrator. for more information, see additional considerations for google workspace. - learn more about public and internal applications. - learn how to mark your app as internal in the faq how can i mark my app as internal-only? domain-wide installation if yo"
+    },
+    "q16": {
+      "found": true,
+      "context": "ication again. 10. if your app also requires verification for sensitive or restricted scopes, navigate to the oauth verification center to track your data access status and provide any additional information requested, such as a demonstration video. note that you must have a published branding status before you can request verification for data access. 11. use the add or remove scopes button to declare all scopes requested by your app. an initial set of scopes that are necessary for google sign-in are pre-filled in the non-sensitive scopes section. added scopes are classified as non-sensitive, sen"
+    },
+    "q25": {
+      "found": true,
+      "context": " unsure of your app's application type, you can select no options for the what features will you use? question when you submit the app for verification. the google api's verification team will then determine the application type. security assessment every app that requests access to google users' restricted data and has the ability to access data from or through a third-party server must go through a security assessment from google-empanelled security assessors. this assessment helps keep google users' data safe by verifying that all apps that access google user data demonstrate the capability to handle data securely and to delete user data upon a user's request. to standardize our security assessment we us"
+    },
+    "q27": {
+      "found": true,
+      "context": " verification into your launch plan for your app or any new features that require a new scope. one of these additional requirements occurs if the app accesses or has the capability to access google user data from or through a server. in these cases, the system must undergo an annual security assessment from an independent, third-party assessor that is approved by google. for this reason, the restricted scopes verification process can potentially take several weeks to complete. note that all apps must complete the brand verification step first, which typically takes 2-3 business days, if branding information has chan"
+    },
+    "q28": {
+      "found": true,
+      "context": "delete user data upon a user's request. to standardize our security assessment we use the app defense alliance and the cloud application security assessment framework (casa). as mentioned previously, to keep access to any verified restricted scopes, apps must be reverified for compliance and complete a security assessment at least every 12 months after your assessor's letter of assessment (loa) approval date. if your app adds a new restricted scope, your app might need to be reassessed to cover the additional scope if it wasn't included in a prior security assessment. the google review team emails you when it is time to recertify your app. to make sure t"
+    },
+    "q32": {
+      "found": true,
+      "context": "nal accounts access to your app. [!note] note: a user cap restricts the number of google accounts able to grant access to your unverified app. projects used in development, testing, or staging tiers in order to comply with google oauth 2.0 policies, we recommend that you have different projects for testing and production environments. we recommend that you only submit your app for verification if you want to make your app available to any user with a google account. therefore, if your app is in the development, testing, or staging phases, verification isn't required. if your app "
+    },
+    "q61": {
+      "found": true,
+      "context": " automated, and in which directions user data flows. 4. prepare a video that fully demonstrates how a user initiates and grants access to the requested scopes and shows, in detail, the usage of the granted sensitive and restricted scopes in the app. upload the video to youtube studio and set visibility as unlisted. you need to provide a link to the demonstration video in the youtube link field. 1. show the oauth grant process that users will experience, in english. this includes the consent flow and, if you use google sign-in, the sign-in flow. 2. show that th"
+    },
+    "q62": {
+      "found": true,
+      "context": "ssment if your app accesses restricted scope google users' data from or through a third-party server. 2. ensure your app is one of the allowed types specified in the limited use section of the additional requirements for specific api scopes page. 3. if your app is a task automation platform, your demonstration video must showcase how multiple api workflows are created and automated, and in which directions user data flows. 4. prepare a video that fully demonstrates how a user initiates and grants access to the requested scopes and shows, in detail, the usage of the granted sensitive and restricted scopes in the app. upload the video to youtube studio and set visibilit"
+    },
+    "q63": {
+      "found": true,
+      "context": "projectid\\]</var with the project id you want to use. 6. in the branding page, provide your app's branding information, including app name, logo, developer contact information, and relevant links. any changes you make are saved as draft branding. 7. click the verify branding button to start the evaluation process. the automated review usually completes in a few minutes. [!note] note: branding modifications are not permitted while verification is in progress. to make branding changes, you must first cancel any ongoing verification by clicking the cancel button"
+    },
+    "q64": {
+      "found": true,
+      "context": " the cancel button. 8. once the evaluation is complete, review the status. if successful, the status changes to ready to publish. if the automated verification fails, you can see the issues detected and either fix them or request a manual review. 9. click the publish branding button to make the new branding live. [!note] note: compliant verification results are valid for 7 days. if you don't publish within that timeframe, the status will change to need to re-verify and you will have to run the brand verification again. 10. if your app also requires verificat"
+    },
+    "q65": {
+      "found": true,
+      "context": "sults are valid for 7 days. if you don't publish within that timeframe, the status will change to need to re-verify and you will have to run the brand verification again. 10. if your app also requires verification for sensitive or restricted scopes, navigate to the oauth verification center to track your data access status and provide any additional information requested, such as a demonstration video. note that you must have a published branding status before you can request verification for data access. 11. use the add or remove scopes button to declare all scopes requested by your app. an initial set of scopes that are necessary for google sign"
+    },
+    "q66": {
+      "found": true,
+      "context": " will be used, demonstrate the functionality that's enabled by each sensitive and restricted scope that you request. 5. if you use multiple clients, and therefore have multiple oauth client ids, show how the data is accessed on each oauth client. 5. select your permitted application type from the \"what features will you use?\" list. 6. describe how you will use the restricted scopes in your app and why more limited scopes aren't sufficient. after you publish your branding or submit a data access request, google's trust \\& safety team may follow up by email with any additional i"
+    },
+    "q67": {
+      "found": true,
+      "context": "t from google-empanelled security assessors. this assessment helps keep google users' data safe by verifying that all apps that access google user data demonstrate the capability to handle data securely and to delete user data upon a user's request. to standardize our security assessment we use the app defense alliance and the cloud application security assessment framework (casa). as mentioned previously, to keep access to any verified restricted scopes, apps must be reverified for compliance and complete a security assessment at least every 12 months after your assessor's letter of assessment (loa) approval date. if your app"
+    },
+    "q70": {
+      "found": true,
+      "context": "type from the \"what features will you use?\" list. 6. describe how you will use the restricted scopes in your app and why more limited scopes aren't sufficient. after you publish your branding or submit a data access request, google's trust \\& safety team may follow up by email with any additional information they need or steps you must complete. check your email addresses in the developer contact information section and the support email of your oauth consent screen for requests for additional information. you can also view your project's branding or verification center pages to confirm you"
+    },
+    "q74": {
+      "found": true,
+      "context": "icted scope that you request. 5. if you use multiple clients, and therefore have multiple oauth client ids, show how the data is accessed on each oauth client. 5. select your permitted application type from the \"what features will you use?\" list. 6. describe how you will use the restricted scopes in your app and why more limited scopes aren't sufficient. after you publish your branding or submit a data access request, google's trust \\& safety team may follow up by email with any additional information they need or steps you must complete. check your email addresses in the developer contact informati"
+    },
+    "q54": {
+      "found": true,
+      "context": "t be prominently displayed in your app interface so that users can find this information easily. - your privacy policy and in-product privacy notification must be kept up to date about how your app uses google user data. 3. verify domain ownership - you must verify that you own all domains listed in your authorized domains section of the oauth consent screen editor. - an account listed as a project owner or editor on your gcp account must verify ownership of the authorized domain using google search console. for more information about domain verifications in google search console, see verify your site ownership"
+    },
+    "q56": {
+      "found": true,
+      "context": "rvice, api services user data policy, and product-specific google developer policy. we call this step \"brand verification,\" which includes the following requirements: 1. homepage requirements your app homepage must meet the following requirements: - the homepage must be hosted on a verified domain you own - the homepage must accurately represent and identify your app or brand - the homepage must describe your app's functionality to its users. your homepage can not be only a login page - you must add the link of your privacy policy to your homepage an"
+    },
+    "q57": {
+      "found": true,
+      "context": "app homepage must meet the following requirements: - the homepage must be hosted on a verified domain you own - the homepage must accurately represent and identify your app or brand - the homepage must describe your app's functionality to its users. your homepage can not be only a login page - you must add the link of your privacy policy to your homepage and this link should match the link you added on your oauth consent screen configuration 2. privacy policy your privacy policy and in-product privacy notifications must meet the followi"
+    },
+    "q58": {
+      "found": true,
+      "context": "hat users can find this information easily - the privacy policy must be linked from the oauth consent screen on the google api console - the privacy policy linked on your homepage and the one linked on the app's oauth consent screen should be same - the privacy policy, together with your product-specific privacy disclosures, must disclose how your app accesses, uses, stores, and/or shares google user data. - your use of google user data must be limited to the practices disclosed in your published privacy policy and should conform with google's limited use requirements - in-product privacy notifications must be prominently displayed in your app interfa"
+    },
+    "q59": {
+      "found": true,
+      "context": "ata based on \"future enhancements\" that has not been implemented yet in your app - you must only request the narrowest scope(s) your app needs to function - you must provide a detailed justification for your requested scope(s) which should include - an explanation why narrower scopes would not work, including specifics on what functionality would not work as intended. - we will assess your justification and seek additional clarification as required. if the requested scope(s) goes beyond the usage needed, you will be directed to request a narrower scope to proceed with verification. - if your justification is deem"
+    },
+    "q60": {
+      "found": true,
+      "context": "applicable, the product-specific policy on the google developer page. in order to do this, we ask you to provide a link to a demonstration video of your app when submitting your app for verification. the video must meet the following requirements: - must show the end-to-end flow of your app including the oauth grant process - must show the same application you have submitted for verification (including app name, branding) - show the complete oauth consent screen. the consent screen must also show the same exact scopes you are requesting (or you have already been verifi"
+    },
+    "q71": {
+      "found": true,
+      "context": " link of your privacy policy to your homepage and this link should match the link you added on your oauth consent screen configuration 2. privacy policy your privacy policy and in-product privacy notifications must meet the following requirements: - the privacy policy should be hosted within the domain that hosts your homepage - the privacy policy should be linked on your homepage so that users can find this information easily - the privacy policy must be linked from the oauth consent screen on the google api console - the privacy policy linked on your homepage and the on"
+    },
+    "q73": {
+      "found": true,
+      "context": "ditionally if your application transfers data for ai model training, under the approved use cases described above, your demonstration video must show the flow of the user explicitly consenting to their data used for personalized ai model training. - must demonstrate the app functionalities that utilize the requested oauth scopes 3. data obtained through the api is subject to limited uses - the raw data obtained through google apis, along with any data aggregated, anonymized, or derived from the raw data must be handled in accordance with the following requirements: - data m"
+    },
+    "q75": {
+      "found": true,
+      "context": "y would not work as intended. - we will assess your justification and seek additional clarification as required. if the requested scope(s) goes beyond the usage needed, you will be directed to request a narrower scope to proceed with verification. - if your justification is deemed insufficient, your app verification request may be rejected. example of an acceptable justification: my app will use https://www.googleapis.com/auth/calendar to show a user's google calendar data on the scheduling screen of my app, so that users can manage their schedules through my app and sync the changes w"
+    },
+    "q76": {
+      "found": true,
+      "context": "com/auth/calendar to show a user's google calendar data on the scheduling screen of my app, so that users can manage their schedules through my app and sync the changes with their google calendar. 5. security assessment ( for restricted scopes only) apps requesting access to restricted scopes must meet the additional requirement of secure data handling by submitting to an annual security assessment from a google empanelled group of security assessors. see the security assessment section to learn more. was this helpful? how can we improve it? yes no true search clear search close search google apps main menu 11776933631048277784 true search help center false true true true true true 95384 false fa"
+    },
+    "q94": {
+      "found": true,
+      "context": "t be prominently displayed in your app interface so that users can find this information easily. - your privacy policy and in-product privacy notification must be kept up to date about how your app uses google user data. 3. verify domain ownership - you must verify that you own all domains listed in your authorized domains section of the oauth consent screen editor. - an account listed as a project owner or editor on your gcp account must verify ownership of the authorized domain using google search console. for more information about domain verifications in google search console, see verify your site ownership"
+    },
+    "q3": {
+      "found": true,
+      "context": " mark it as internal-only in the oauth consent screen configuration: - go to the cloud console oauth consent screen page. - click the project selector drop-down at the top of the page. - on the select from dialog that appears, select your project. - under user type, select internal, and then click save. if you don't see this option, then your project might not be part of an organization. to determine if your project is part of an organization: - go to the cloud console iam & admin settings page. - click the project selector drop-down at the top of "
+    },
+    "q17": {
+      "found": true,
+      "context": "etion brand verification ensure that an app accurately represents its identity and intent per the google api policy by verifying the logo, display name, urls, domain ownership, etc. 2-3 business days sensitive scope verification ensure that an app's usage of sensitive scopes is not deceptive and in alignment with the appropriate use case, limited use, and minimum scope requirements, to protect user data per the google api policy and the additional requirements for specific api scopes. 10 business days restricted scope verification ensure that an app does not misuse user data obtained using restricted scopes per the google api policy and the additional requirements for specific api scopes. an additional security assessment is required to demonstra"
+    },
+    "q19": {
+      "found": true,
+      "context": "per the google api policy and the additional requirements for specific api scopes. an additional security assessment is required to demonstrate a minimum level of capability in handling data securely and deleting user data upon user request. 6 weeks please note that these estimates are not guaranteed and will vary based on developer responsiveness what happens if my app gets rejected from the verification process? if the app has been rejected for sensitive or restricted scopes, users' access to the unapproved sensitive or restricted scopes in the app via oauth will no longer work. if you want"
+    },
+    "q20": {
+      "found": true,
+      "context": "f sensitive scopes is not deceptive and in alignment with the appropriate use case, limited use, and minimum scope requirements, to protect user data per the google api policy and the additional requirements for specific api scopes. 10 business days restricted scope verification ensure that an app does not misuse user data obtained using restricted scopes per the google api policy and the additional requirements for specific api scopes. an additional security assessment is required to demonstrate a minimum level of capability in handling data securely and deleting user data upon user request. 6 weeks"
+    },
+    "q21": {
+      "found": true,
+      "context": "nal requirements for specific api scopes. 10 business days restricted scope verification ensure that an app does not misuse user data obtained using restricted scopes per the google api policy and the additional requirements for specific api scopes. an additional security assessment is required to demonstrate a minimum level of capability in handling data securely and deleting user data upon user request. 6 weeks please note that these estimates are not guaranteed and will vary based on developer responsiveness what happens if my app gets rejected from the verification process? if the app has been rejected for sensitive or restricted scopes, users' access to"
+    },
+    "q24": {
+      "found": true,
+      "context": " are having issues creating a service account or using iam policies to grant your project the appropriate permissions, please direct them to google cloud support imap / smtp what if my app is using imap or smtp? do i need to submit for verification? yes, because imap and smtp usage requires using https://mail.google.com/, you will need to submit your app for the restricted scope verification for this determination. if your usage of imap/smtp is deemed to violate the minimum scope policy within the verification process, you will need to migrate to using the gmail api. if your app uses imap protocol or joint imap/smtp protocols, note that the https://mail.google"
+    },
+    "q42": {
+      "found": true,
+      "context": "t in your project's 100 new-user cap eventually getting exhausted and google sign-in being disabled for your users. learn more about unverified apps. why are users of verified and approved apps seeing the unverified app screen or \"sign-in disabled\"? this is caused by approved apps making requests to sensitive or restricted scopes that the app has not been approved for during the verification process. review the approved scopes in your cloud console for the project and make sure that the codebase of your app is not requesting any scopes that are not listed in your gcp project. if you need assistance with identifying which unapproved scopes your p"
+    },
+    "q68": {
+      "found": true,
+      "context": "ivity of the data the application is accessing, each data type is given a risk weight to affect the tier calculation - the amount of users per type of data accessed - internal risk indicators why is google charging a fee for the security assessment? google does not charge the developer any fees for security assessment. security assessments are conducted by casa authorized independent security assessors. the app defense alliance (ada) provides industry standard based requirements against which the independent security assessor tests an app. the cost for such a serv"
+    },
+    "q69": {
+      "found": true,
+      "context": "for security assessment. security assessments are conducted by casa authorized independent security assessors. the app defense alliance (ada) provides industry standard based requirements against which the independent security assessor tests an app. the cost for such a service is agreed on between the developer and the assessor without any involvement from google. we encourage our developers to reachout to multiple assessors to find what works best for them. if i have gone through a security assessment once for restricted scopes, do i need to go through the assessment again when the list of restricted scopes "
+    },
+    "q77": {
+      "found": true,
+      "context": "rovides which commands to enter and reviews results. this approach will take more time and therefore will be a more costly assessment. does the annual security reassessment only test changes i've made to my application since the previous assessment? we require the annual security reassessment to be a complete test of your application whether you have made any changes or not. what happens if i don't remediate my vulnerabilities? if a critical vulnerability is not resolved within a reasonable amount of time or exceeds the time frame set by your assessor, your use of the api may be suspended due to failure to comply with t"
+    },
+    "q78": {
+      "found": true,
+      "context": "e amount of users per type of data accessed - internal risk indicators if i am in scope for tier 2, but i don't want to scan my own application, what should i do? you can choose to reachout to the casa authorized assessor and pay for the assessment. if you are in scope for the free tier 2 assessment and choose to reachout to the authorized assessors you will be required to pay the authorized assessor directly. can my tier change? yes, your tier depends on: - sensitivity of the data the application is accessing, each data type is given a risk weight to affect the tier calculation - the amount of users per type of data accessed - internal risk indicators wh"
+    },
+    "q79": {
+      "found": true,
+      "context": "gle user data without explicit consent. the workspace api user data and developer policy also prohibits google user data from being used to create, train, or improve a machine learning or artificial intelligence model, including foundational models. google user data may not be used to train or improve foundational models or be stored in conjunction with foundational models. how do the limited use clauses apply to machine learning and artificial intelligence? for purposes of the workspace api policy, the limited use section allows transfers of data to provide or improve the user-facing feature or user-directed appropria"
+    },
+    "q80": {
+      "found": true,
+      "context": "and messages, bypassing trash; all other actions can be performed with less permissive scopes. if your app does not do this, you will need to migrate to the gmail api and request less permissive scopes. if your app uses smtp protocol only, note that using the broad access https://mail.google.com/ scope just for sending emails with the smtp protocol violates the minimum scope policy. to use the gmail api and continue with the verification process, you will need to migrate off smtp protocol and use the sensitive https://www.googleapis.com/auth/gmail.send scope instead. privacy policy what if my privacy policy covers multiple typ"
+    },
+    "q81": {
+      "found": true,
+      "context": ". if your app uses smtp protocol only, note that using the broad access https://mail.google.com/ scope just for sending emails with the smtp protocol violates the minimum scope policy. to use the gmail api and continue with the verification process, you will need to migrate off smtp protocol and use the sensitive https://www.googleapis.com/auth/gmail.send scope instead. privacy policy what if my privacy policy covers multiple types of data, including non-restricted scope data? only data from restricted scopes needs to comply with our additional requirements for specific api scopes. the exact wording of your privacy"
+    },
+    "q89": {
+      "found": true,
+      "context": " or changed. you can check your user cap with the following these instructions: - sign in to google cloud console - select your project-id - go to oauth consent screen under apis & services - go to oauth user cap and check your user cap usage status failure to get your app verified for sensitive and/or restricted scopes might result in exhaustion of your project's 100-user cap and cause google sign-in to be disabled. learn more about unverified apps how can i mark my app as internal-only so it doesn't require verification? if you're an apps script developer, and the project owner is using a google workspace account and the project is only used by google accounts"
+    },
+    "q31": {
+      "found": true,
+      "context": "pt-based apps fall under this category. they cannot securely store secrets, as they reside on user devices and as such do not use client secrets. to create an oauth 2.0 client id in the console: - navigate to the google auth platform clients page. - you will be prompted to create a project if you do not have one selected. - you will be prompted to register your application to use google auth if you are yet to do so. this is required before creating a client. - click create client - select the appropriate application type for your application and enter any additional "
+    },
+    "q43": {
+      "found": true,
+      "context": "ents page. - you will be prompted to create a project if you do not have one selected. - you will be prompted to register your application to use google auth if you are yet to do so. this is required before creating a client. - click create client - select the appropriate application type for your application and enter any additional information required. application types are described in more detail in the following sections. - fill out the required information for the select client type and click the create button to create the client. note: your application's client secret will only be shown afte"
+    },
+    "q44": {
+      "found": true,
+      "context": "two hexadecimal digits) - null characters (an encoded null character, e.g., %00, %c0%80 ) if you send a request to a google oauth 2.0 endpoint from an unregistered javascript origin, you will receive an originmismatch error. authorized redirect uris applications that access google apis from a server (often using languages and frameworks like node.js, java,.net, and python) must specify authorized redirect uris. the redirect uris are the endpoints of your application server to which the oauth 2.0 server can send responses. users are redirected to this path after they have authenticated with google. redirect uris must adhere to the following rules: - redirec"
+    },
+    "q48": {
+      "found": true,
+      "context": "plication and enter any additional information required. application types are described in more detail in the following sections. - fill out the required information for the select client type and click the create button to create the client. note: your application's client secret will only be shown after you create the client. store this information in a secure place such as google cloud secret manager because it will not be visible or accessible again. learn more. tip for personal-use apps: if you are creating an oauth 2.0 client solely for your own google account, you c"
+    },
+    "q49": {
+      "found": true,
+      "context": "scribed in more detail in the following sections. - fill out the required information for the select client type and click the create button to create the client. note: your application's client secret will only be shown after you create the client. store this information in a secure place such as google cloud secret manager because it will not be visible or accessible again. learn more. tip for personal-use apps: if you are creating an oauth 2.0 client solely for your own google account, you can use the personal mode onboarding page to configure your project in personal mode and create your oauth client in a single step"
+    },
+    "q86": {
+      "found": true,
+      "context": "rs ('') - non-printable ascii characters - invalid percent encodings (any percent encoding that does not follow url-encoding form of a percent sign followed by two hexadecimal digits) - null characters (an encoded null character, e.g., %00, %c0%80 ) if the redirecturi passed in the authorization request does not match an authorized redirect uri for the oauth client id, you will receive a redirecturimismatch error. note: it may take 5 minutes to a few hours for changes made to these settings to take effect native applications (android, ios, desktop, chrome extensions, tv and limited input) if your application is going to be installed on a device or computer (s"
+    },
+    "q87": {
+      "found": true,
+      "context": "l digits) - null characters (an encoded null character, e.g., %00, %c0%80 ) if the redirecturi passed in the authorization request does not match an authorized redirect uri for the oauth client id, you will receive a redirecturimismatch error. note: it may take 5 minutes to a few hours for changes made to these settings to take effect native applications (android, ios, desktop, chrome extensions, tv and limited input) if your application is going to be installed on a device or computer (such as a system running android, ios, universal windows platform, chrome, or any desktop os),"
+    },
+    "q88": {
+      "found": true,
+      "context": "er. after the initial creation, the google cloud console will only display the last four characters of the client secret. this truncated version is provided solely for identification purposes, allowing you to distinguish between your client secrets. if you lose your client secret, you can use the client secret rotation feature to get a new one. best practices for client secret management - never add client secrets directly in your code or check them into version control systems such as git or subversion. - do not share client secrets in public forums, email, or other insecure communication"
+    },
+    "q91": {
+      "found": true,
+      "context": "t once you've confirmed that your app is working seamlessly with the new client secret, you are safe to delete the disabled old secret. to delete the secret, click the delete button next to it. note that this cannot be undone. unused client deletion oauth 2.0 clients that have been inactive for six months are automatically deleted. this mitigates risks associated with unused client credentials, such as potential app impersonation or unauthorized data access if credentials are compromised. note: deletion applies only to individual inactive oauth clients. active clients in the s"
+    },
+    "q92": {
+      "found": true,
+      "context": "google oauth2.0 endpoint. - the client's settings have not been modified programmatically or manually within the google cloud console. examples of modifications include changing the client name, rotating the client secret, or updating redirect uris. you will receive an email notification 30 days before an inactive client is scheduled for deletion. to prevent the automatic deletion of a client you still require, ensure it is used for an authorization or authorization request before the 30 days elapses. you can see the list of active and inactive clients for your project in the clients page of "
+    },
+    "q93": {
+      "found": true,
+      "context": "uthorization for data access. - calls to google apis using existing access tokens or refresh tokens associated with the deleted client will fail. - attempts to use the deleted client id in authorization requests will result in a deletedclient error. deleted clients are typically recoverable at least 30 days following deletion. to restore a deleted client, navigate to the deleted credentials page. only restore a client if you have a confirmed, ongoing need for it. to ensure that you receive these notifications and others related to your app, review your contact information"
+    },
+    "q13": {
+      "found": true,
+      "context": "r revocations later on when a user or google workspace administrator reviews third-party apps and services with access to the account. the automated brand verification process typically takes a few minutes after you click the verify branding button. in some cases, where a result cannot be automatically determined, your app may undergo a manual review process that usually takes 2-3 business days. [!note] note: if you change any of the details that appear on your oauth consent screen, such as the app's logo, name, home page, privacy policy uri, or authorized domains, the changes are saved as draft branding. you need to verify the new branding"
+    },
+    "q14": {
+      "found": true,
+      "context": "eets all the following criteria: - in the google api console, your app's configuration is set for a user type of external and a published status of published. this means your app is in production and is available to any user with a google account. - you want your app to display a logo or display name on the oauth consent screen. if you verify brand information of your app, you can increase the likelihood that a user recognizes your brand and decides to grant access to your app. verified brand information can also lead to fewer revocations later on when a user or google work"
+    },
+    "q15": {
+      "found": true,
+      "context": "ser recognizes your brand and decides to grant access to your app. verified brand information can also lead to fewer revocations later on when a user or google workspace administrator reviews third-party apps and services with access to the account. the automated brand verification process typically takes a few minutes after you click the verify branding button. in some cases, where a result cannot be automatically determined, your app may undergo a manual review process that usually takes 2-3 business days. [!note] note: if you change any of the details that appear on your oauth consent screen, such as the"
+    },
+    "q53": {
+      "found": true,
+      "context": "domain section. these domains include the app home page, privacy policy, and terms of service. the authorized domains section also needs to include the redirect uris or javascript origins authorized in your \"web application\" oauth application types. verify the ownership of your authorized domains using the google search console. a google account with owner permissions for a domain must be associated with the api console project that uses that authorized domain. for more information about domain verifications in google search console, see verify your site ownership. steps to"
+    },
+    "q55": {
+      "found": true,
+      "context": "om domain. the authorized domains section of the oauth consent screen editor needs to contain the top private domains that are used in the uris of the app domain section. these domains include the app home page, privacy policy, and terms of service. the authorized domains section also needs to include the redirect uris or javascript origins authorized in your \"web application\" oauth application types. verify the ownership of your authorized domains using the google search console. a google account with owner permissions for a domain must be associated with the api console project that uses that authorized domain. for more information about domain"
+    },
+    "q72": {
+      "found": true,
+      "context": "o your privacy policy and terms of service (box 3 of figure 1)!numbered labels illustrate different features of an oauth consent screen from a project with approved brand information. figure 1. mock-up of the oauth consent screen. authorized domains as part of the brand verification process, google requires verification of all domains that are associated with an application's oauth consent screen and credentials. we ask you to verify the domain component available for registration on a public suffix: the \"top private domain.\" for example, an oauth consent screen that's configured with an application home page of https://sub.example.com/product asks the accou"
+    },
+    "q45": {
+      "found": true,
+      "context": "auth-config] 1. register an oauth app in the provider's developer portal. configure its name, logo, support details, and the scopes your product needs. complete any provider verification or publishing requirements before offering it to customers. 2. register https://backend.composio.dev/api/v3/toolkits/auth/callback as the provider's authorized redirect uri. set this same url explicitly as oauthredirecturi in composio. some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add; don't rely on a default that differs from your provider registration. 3. in the dashboard's auth configs, cr"
+    },
+    "q50": {
+      "found": true,
+      "context": "hredirecturi in composio. some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add; don't rely on a default that differs from your provider registration. 3. in the dashboard's auth configs, create an auth config for the toolkit. select oauth2, enable use your own developer credentials, and enter the client id, client secret, scopes, and redirect uri. copy the resulting ac... id. 4. keep the client secret and composio api key on your server. use separate oauth apps and auth configs for environments that need different credentials or redirect uris. for code-based provisioning, see programmatic aut"
+    },
+    "q82": {
+      "found": true,
+      "context": "vider, and may show hosted completion ui when no application callback is set. short links and provider-specific steps may add other hops. optional: register your own provider callback endpoint [ optional-register-your-own-provider-callback-endpoint] if the toolkit and provider support a custom redirect uri, you can register an https endpoint you control, such as https://your-app.com/oauth/provider-callback, in both the provider's oauth app and the auth config's oauthredirecturi. for an oauth2 provider that returns the authorization response in a get query, that endpoint must return a browser redirect to the fixed composio callback, preserving the original query string, including code, state, or provider error parameters: ht"
+    },
+    "q83": {
+      "found": true,
+      "context": "can register an https endpoint you control, such as https://your-app.com/oauth/provider-callback, in both the provider's oauth app and the auth config's oauthredirecturi. for an oauth2 provider that returns the authorization response in a get query, that endpoint must return a browser redirect to the fixed composio callback, preserving the original query string, including code, state, or provider error parameters: http http/1.1 302 found location: https://backend.composio.dev/api/v3/toolkits/auth/callback?<original-query-string cache-control: no-store referrer-policy: no-referrer this is a response shape, not a literal location value. append the original que"
+    }
+  },
+  "probes": [
+    {
+      "url": "https://accounts.google.com/.well-known/openid-configuration",
+      "checkedAt": "2026-12-06T11:58:08.800Z",
+      "httpStatus": 200,
+      "ok": true,
+      "authorizationEndpoint": "https://accounts.google.com/o/oauth2/v2/auth",
+      "tokenEndpoint": "https://oauth2.googleapis.com/token",
+      "registrationEndpoint": null,
+      "pkceMethods": [
+        "plain",
+        "S256"
+      ],
+      "grantTypes": [
+        "authorization_code",
+        "refresh_token",
+        "urn:ietf:params:oauth:grant-type:device_code",
+        "urn:ietf:params:oauth:grant-type:jwt-bearer"
+      ]
+    }
+  ]
+}

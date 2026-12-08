@@ -1,0 +1,956 @@
+{
+  "slug": "slack",
+  "baseSlug": "slack",
+  "schemaVersion": 1,
+  "app": {
+    "name": "Slack",
+    "provider": "Slack",
+    "website": "https://slack.com",
+    "consoleUrl": "https://api.slack.com/apps",
+    "docsUrl": "https://docs.slack.dev/authentication/installing-with-oauth"
+  },
+  "authModel": "oauth2",
+  "summary": "Easy for your own workspace: you create the app and connect it in minutes, with no review. Opening it to other companies is the hard part. Slack's terms say commercial apps belong in the Slack Marketplace, unlisted apps get much lower limits on reading message history, and Slack only reviews a listing once the app has real usage (10 active workspaces or 20 monthly active users), and the review can take up to 10 business days plus up to 10 weeks.",
+  "nextStep": {
+    "text": "Create the app at api.slack.com/apps",
+    "url": "https://api.slack.com/apps"
+  },
+  "ownTeamShortcut": {
+    "text": "If only your own workspace will use the app, skip distribution and the Marketplace. An app you never distribute installs straight into the workspace that owns it, with no review, and Slack's 2025 cut to message-history rate limits does not apply to apps a company builds for itself. In an Enterprise org that supports org-wide installs, it can go on any workspace in that org.",
+    "claimIds": [
+      "c35"
+    ]
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "title": "Set it up and test it yourself",
+      "status": "applies",
+      "outcome": "Your app exists in your own workspace and you have connected your own Slack account through Composio.",
+      "limits": "Until you turn on public distribution, only the workspace that owns the app can install it."
+    },
+    {
+      "stage": 2,
+      "title": "Open it to real users",
+      "status": "applies",
+      "outcome": "After you activate public distribution, users in any Slack workspace can install the app and connect through Composio. There is no review.",
+      "limits": "Slack says unlisted apps are for development, testing and pilots, not commercial distribution. New installs of an unlisted app you distribute commercially can call conversations.history and conversations.replies only once a minute, 15 messages per call. Workspaces with app approval on need an owner's OK, and some allow only Marketplace apps."
+    },
+    {
+      "stage": 3,
+      "title": "Get fully approved",
+      "status": "applies",
+      "outcome": "Your app is listed in the Slack Marketplace. Slack's terms expect this for any app you distribute commercially, and the lower message-history limits stop applying.",
+      "limits": "You need 10 or more active workspaces before you can submit. After you publish, the live app is locked: scope or redirect URL changes need another review."
+    }
+  ],
+  "gates": [
+    {
+      "id": "g1",
+      "kind": "none",
+      "stage": 2,
+      "title": "No review to create the app or share it unlisted",
+      "appliesWhen": "Every app: you create it, install it in your own workspace and switch on public distribution yourself. Slack reviews only apps listed in the Marketplace.",
+      "conditional": false,
+      "waitDays": null,
+      "waitText": null,
+      "cost": null,
+      "userCap": null,
+      "claimIds": [
+        "c1"
+      ]
+    },
+    {
+      "id": "g2",
+      "kind": "customer_admin_approval",
+      "stage": 2,
+      "title": "Workspace owner approval",
+      "appliesWhen": "Only in workspaces whose owners turned on app approval. It is off by default but comes on automatically in Enterprise orgs with an app management policy.",
+      "conditional": true,
+      "waitDays": null,
+      "waitText": null,
+      "cost": null,
+      "userCap": null,
+      "claimIds": [
+        "c2"
+      ]
+    },
+    {
+      "id": "g3",
+      "kind": "marketplace_review",
+      "stage": 3,
+      "title": "Slack Marketplace preliminary review (up to 10 business days)",
+      "appliesWhen": "Only if you distribute the app commercially. Slack's API terms make the Marketplace the only appropriate channel for that, and treat unlisted apps as being for development and testing.",
+      "conditional": true,
+      "waitDays": {
+        "min": 14,
+        "max": 14
+      },
+      "waitText": "10 business days",
+      "cost": null,
+      "userCap": null,
+      "claimIds": [
+        "c3"
+      ]
+    },
+    {
+      "id": "g4",
+      "kind": "marketplace_review",
+      "stage": 3,
+      "title": "Slack Marketplace functional review (up to 10 weeks)",
+      "appliesWhen": "Only for Marketplace submissions that pass the preliminary review. Published apps resubmitting changes wait up to 6 weeks.",
+      "conditional": true,
+      "waitDays": {
+        "min": 70,
+        "max": 70
+      },
+      "waitText": "10 weeks",
+      "cost": null,
+      "userCap": null,
+      "claimIds": [
+        "c4"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "stage": 1,
+      "kind": "sign_in",
+      "title": "Sign in to the Slack workspace that should own the app",
+      "detail": "The app will belong to this workspace, and your first test install happens here.",
+      "url": "https://slack.com/signin",
+      "actor": "you",
+      "handoffReason": "Needs your password and two-factor code",
+      "actorBasis": "observed",
+      "minutes": {
+        "min": 1,
+        "max": 3
+      },
+      "claimIds": []
+    },
+    {
+      "id": "s2",
+      "stage": 1,
+      "kind": "create_app",
+      "title": "Create the app at api.slack.com/apps",
+      "detail": "Click Create New App, choose Pick features and click Continue. Enter an app name, select your workspace, then click Continue until the Review your app page and click Create.",
+      "url": "https://api.slack.com/apps",
+      "actor": "agent",
+      "handoffReason": null,
+      "actorBasis": "observed",
+      "minutes": {
+        "min": 3,
+        "max": 10
+      },
+      "claimIds": [
+        "c5"
+      ]
+    },
+    {
+      "id": "s3",
+      "stage": 1,
+      "kind": "set_redirect_uri",
+      "title": "Add Composio's redirect URL under OAuth & Permissions",
+      "detail": "On the app's OAuth & Permissions page, add https://backend.composio.dev/api/v3/toolkits/auth/callback as a Redirect URL and save. Slack accepts only HTTPS, and the URL Composio sends must match it exactly or be a subfolder of it.",
+      "url": null,
+      "actor": "agent",
+      "handoffReason": null,
+      "actorBasis": "observed",
+      "minutes": {
+        "min": 1,
+        "max": 3
+      },
+      "claimIds": [
+        "c6"
+      ]
+    },
+    {
+      "id": "s4",
+      "stage": 1,
+      "kind": "configure_scopes",
+      "title": "Add only the scopes your agent needs",
+      "detail": "On OAuth & Permissions, scroll to Scopes. Add bot scopes under Bot Token Scopes. Add User Token Scopes only if the agent must act as the user, for example to post as them. You cannot remove a scope from a token later without revoking it.",
+      "url": null,
+      "actor": "agent",
+      "handoffReason": null,
+      "actorBasis": "rule",
+      "minutes": {
+        "min": 5,
+        "max": 15
+      },
+      "claimIds": [
+        "c7"
+      ]
+    },
+    {
+      "id": "s5",
+      "stage": 1,
+      "kind": "copy_credentials",
+      "title": "Paste the client ID and client secret into Composio",
+      "detail": "Copy both from your app's settings at api.slack.com/apps. In Composio, create a Slack auth config, choose 'Use your own developer credentials' and paste them there. The secret goes nowhere else.",
+      "url": null,
+      "actor": "you",
+      "handoffReason": "The client secret should go straight into your secret store, not through an agent",
+      "actorBasis": "rule",
+      "minutes": {
+        "min": 2,
+        "max": 5
+      },
+      "claimIds": [
+        "c8"
+      ]
+    },
+    {
+      "id": "s6",
+      "stage": 1,
+      "kind": "test_flow",
+      "title": "Connect your own Slack account and run one tool call",
+      "detail": "Start a connection in Composio and click Allow on Slack's screen. Slack sends you back to Composio with a one-time code that expires after ten minutes, and the connection turns active.",
+      "url": null,
+      "actor": "you",
+      "handoffReason": "Approving the consent screen means signing in as yourself",
+      "actorBasis": "rule",
+      "minutes": {
+        "min": 5,
+        "max": 15
+      },
+      "claimIds": [
+        "c9"
+      ]
+    },
+    {
+      "id": "s7",
+      "stage": 2,
+      "kind": "configure_settings",
+      "title": "Activate public distribution",
+      "detail": "In the app's settings, open Manage Distribution and scroll to Share Your App with Other Workspaces. Complete every item in the checklist, then click Activate Public Distribution. Until you do, other workspaces get an invalid_team_for_non_distributed_app error.",
+      "url": null,
+      "actor": "agent",
+      "handoffReason": null,
+      "actorBasis": "observed",
+      "minutes": {
+        "min": 2,
+        "max": 10
+      },
+      "claimIds": [
+        "c10"
+      ]
+    },
+    {
+      "id": "s8",
+      "stage": 3,
+      "kind": "prepare_material",
+      "title": "Publish a landing page, support page and privacy policy",
+      "detail": "The landing page must be public, made for your Slack app, and link to the privacy policy, which must say how you handle third-party data. Support should answer within 2 business days. If your agent uses an LLM, add a disclaimer that it can give inaccurate answers.",
+      "url": null,
+      "actor": "agent",
+      "handoffReason": null,
+      "actorBasis": "rule",
+      "minutes": {
+        "min": 30,
+        "max": 180
+      },
+      "claimIds": [
+        "c11"
+      ]
+    },
+    {
+      "id": "s9",
+      "stage": 3,
+      "kind": "prepare_material",
+      "title": "Write a reason for every scope and record a demo video",
+      "detail": "For each scope, explain how your app uses it, not what the scope does. The video must show the full install and OAuth flow, setup, real use and uninstalling.",
+      "url": null,
+      "actor": "agent",
+      "handoffReason": null,
+      "actorBasis": "rule",
+      "minutes": {
+        "min": 30,
+        "max": 180
+      },
+      "claimIds": [
+        "c12"
+      ]
+    },
+    {
+      "id": "s10",
+      "stage": 3,
+      "kind": "submit_for_review",
+      "title": "Submit from 'Submit to the Slack Marketplace' in your app settings",
+      "detail": "First get the app onto 10 or more active workspaces. Fix anything Slack's automated tests flag, then submit with test account logins for your service. Reviewers cannot use your Slack workspace, so they must be able to install the app themselves.",
+      "url": null,
+      "actor": "you",
+      "handoffReason": "You attest that the submission is true",
+      "actorBasis": "rule",
+      "minutes": {
+        "min": 15,
+        "max": 45
+      },
+      "claimIds": [
+        "c13"
+      ]
+    },
+    {
+      "id": "s11",
+      "stage": 3,
+      "kind": "wait",
+      "title": "Wait for the preliminary and functional reviews",
+      "detail": "The preliminary check takes up to 10 business days, then the functional review up to 10 weeks for a new app. Your app's submission page shows the current estimate, and Slack will not speed it up for a launch date.",
+      "url": null,
+      "actor": "provider",
+      "handoffReason": null,
+      "actorBasis": "rule",
+      "minutes": {
+        "min": 0,
+        "max": 0
+      },
+      "claimIds": [
+        "c14"
+      ]
+    },
+    {
+      "id": "s12",
+      "stage": 3,
+      "kind": "respond_to_reviewer",
+      "title": "Fix every point of feedback and resubmit",
+      "detail": "All feedback must be addressed before listing. In the preliminary stage, each resubmission puts you back at the end of the queue.",
+      "url": null,
+      "actor": "you",
+      "handoffReason": "Reviewers expect answers from the app's owner",
+      "actorBasis": "rule",
+      "minutes": {
+        "min": 15,
+        "max": 60
+      },
+      "claimIds": [
+        "c15"
+      ]
+    },
+    {
+      "id": "s13",
+      "stage": 3,
+      "kind": "configure_settings",
+      "title": "Publish the approved app",
+      "detail": "Once approved, publish from the app settings when you are ready. After that the live app is locked, so changes to scopes or redirect URLs need a new review first.",
+      "url": null,
+      "actor": "agent",
+      "handoffReason": null,
+      "actorBasis": "observed",
+      "minutes": {
+        "min": 2,
+        "max": 10
+      },
+      "claimIds": [
+        "c16"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "kind": "minimum_installs",
+      "detail": "To submit to the Marketplace, the app must already be installed on 10 or more active workspaces (used in the past 28 days). Slack blocks submissions below that.",
+      "claimIds": [
+        "c17"
+      ]
+    },
+    {
+      "kind": "homepage",
+      "detail": "A Marketplace app needs a public landing page made for the Slack app, not hidden behind a login.",
+      "claimIds": [
+        "c18"
+      ]
+    },
+    {
+      "kind": "privacy_policy",
+      "detail": "A Marketplace app needs a privacy policy, linked from the landing page, that explains how third-party data is handled.",
+      "claimIds": [
+        "c19"
+      ]
+    },
+    {
+      "kind": "demo_video",
+      "detail": "A short demo video is required for new submissions and for updates that add features or scopes.",
+      "claimIds": [
+        "c20"
+      ]
+    },
+    {
+      "kind": "scope_justification",
+      "detail": "Give a reason for every scope, saying how your app uses it.",
+      "claimIds": [
+        "c21"
+      ]
+    },
+    {
+      "kind": "test_account_for_reviewer",
+      "detail": "Give reviewers test logins for your service and any service it connects to, so they can install and test the app themselves.",
+      "claimIds": [
+        "c22"
+      ]
+    },
+    {
+      "kind": "other",
+      "detail": "AI apps: say on the landing page that answers may be inaccurate, and in the submission name the model and how long user data is kept. Slack will not list apps that train models on Slack data, or that are only an MCP server with no real in-Slack features.",
+      "claimIds": [
+        "c23"
+      ]
+    },
+    {
+      "kind": "other",
+      "detail": "If your app connects Slack to an automation platform (a tool for building workflows across services), Slack requires that only workspaces on paid Slack plans can install it, and you must not request user-token history or files:read scopes to collect messages.",
+      "claimIds": [
+        "c24"
+      ]
+    },
+    {
+      "kind": "other",
+      "detail": "A Marketplace listing is free. Before publishing, Slack runs a security review and checks your scopes against what the app does.",
+      "claimIds": [
+        "c25"
+      ]
+    },
+    {
+      "kind": "other",
+      "detail": "Listed apps must have at least one collaborator besides the creator.",
+      "claimIds": [
+        "c26"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Someone from another workspace tries to connect and sees invalid_team_for_non_distributed_app.",
+      "fix": "The app is still limited to the workspace that owns it. Activate public distribution under Manage Distribution.",
+      "claimIds": [
+        "c27"
+      ]
+    },
+    {
+      "problem": "Slack shows a bad_redirect_uri error.",
+      "fix": "This happens when several Redirect URLs are saved and the one sent does not match. Make sure Composio's callback URL is in the list exactly, and remove ones you do not use.",
+      "claimIds": [
+        "c28"
+      ]
+    },
+    {
+      "problem": "The agent reads channel history slowly, 15 messages at a time.",
+      "fix": "Since May 2025, new installs of unlisted apps you distribute commercially get 1 call a minute and 15 messages per call for conversations.history and conversations.replies. Marketplace apps and apps a company builds for itself are not affected. Use the Events API where you can.",
+      "claimIds": [
+        "c29"
+      ]
+    },
+    {
+      "problem": "A user cannot install the app in their company's workspace.",
+      "fix": "That workspace requires app approval, or allows only Marketplace apps. The user requests the app and a workspace owner approves it, including its scopes. Fewer scopes make approval easier.",
+      "claimIds": [
+        "c30"
+      ]
+    },
+    {
+      "problem": "Your Marketplace submission is turned away without a review.",
+      "fix": "Slack does not review low-usage apps: fewer than 10 active workspaces and fewer than 20 monthly active users. You then cannot resubmit for 30 days, so run an unlisted pilot with early customers first.",
+      "claimIds": [
+        "c31"
+      ]
+    },
+    {
+      "problem": "Reviewers push back on broad scopes such as search:read, admin scopes or message history.",
+      "fix": "Slack will not approve restricted scopes, and broad access to messages and files gets an enhanced review and needs a clear use case. Drop them or explain exactly why the agent needs them.",
+      "claimIds": [
+        "c32"
+      ]
+    },
+    {
+      "problem": "A connection stops working after the person who installed the app leaves the company.",
+      "fix": "Slack uninstalls apps with broader scopes when the installing user leaves or becomes a guest, and revokes tokens when that account is deactivated. Someone still in the workspace has to reconnect.",
+      "claimIds": [
+        "c33"
+      ]
+    },
+    {
+      "problem": "After listing, a scope change breaks new installs.",
+      "fix": "The live app is locked, and an install link with unreviewed scopes shows users an error. Submit the change for review and update the install link only after it is approved.",
+      "claimIds": [
+        "c34"
+      ]
+    }
+  ],
+  "whileWaiting": [
+    "Keep your pilot workspaces in use: Slack counts a workspace as active only if it was used in the past 28 days.",
+    "Check the estimated review time on your app's submission page. It changes with demand.",
+    "Keep the test accounts you gave reviewers working, with dummy data in them.",
+    "Watch your email and the submission page in your app settings for feedback."
+  ],
+  "unknowns": [
+    "Does Slack treat an AI agent product that reaches Slack through Composio as an 'automation platform' app, which must limit installs to paid Slack plans?",
+    "What counts as 'commercially distributed' for the API terms and the lower rate limits? Does a free product or a small paid pilot count?",
+    "Do the lower conversations.history and conversations.replies limits for unlisted apps apply to user tokens as well as bot tokens?",
+    "Will Marketplace reviewers accept an app whose OAuth redirect URL is on a third-party domain (backend.composio.dev) rather than the developer's own domain?"
+  ],
+  "verdict": {
+    "tier": {
+      "min": 1,
+      "max": 4
+    },
+    "tierReasons": [
+      "Hard: Slack Marketplace functional review (up to 10 weeks), marketplace review (only for Marketplace submissions that pass the preliminary review. Published apps resubmitting changes wait up to 6 weeks.)",
+      "Involved: Slack Marketplace preliminary review (up to 10 business days), marketplace review (only if you distribute the app commercially. Slack's API terms make the Marketplace the only appropriate channel for that, and treat unlisted apps as being for development and testing.)",
+      "Moderate: Workspace owner approval, each customer's admin must allow it (only in workspaces whose owners turned on app approval. It is off by default but comes on automatically in Enterprise orgs with an app management policy.)",
+      "Easy: No review to create the app or share it unlisted, no review needed"
+    ],
+    "handsOnMinutes": {
+      "min": 111,
+      "max": 536
+    },
+    "calendarDays": {
+      "min": 0,
+      "max": 84
+    },
+    "calendarNote": "Best case is the longest review every app needs; worst case is every review back to back.",
+    "cost": "No fees found",
+    "biggestBlocker": "Slack Marketplace functional review (up to 10 weeks) (only in some cases)",
+    "confidence": "high",
+    "confidenceReasons": []
+  },
+  "composio": {
+    "managed": true,
+    "toolkitSlug": "SLACK",
+    "managedRatePerCall": 0.002,
+    "snapshotDate": "2026-12-06"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "text": "No review to create the app or share it unlisted. Every app: you create it, install it in your own workspace and switch on public distribution yourself. Slack reviews only apps listed in the Marketplace.",
+      "status": "official",
+      "sourceId": "s3",
+      "quote": "Once created, your app can be installed to its associated workspace without any code for handling authorization.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c2",
+      "text": "Workspace owner approval. Only in workspaces whose owners turned on app approval. It is off by default but comes on automatically in Enterprise orgs with an app management policy.",
+      "status": "official",
+      "sourceId": "s7",
+      "quote": "Apps connect third-party services to Slack, and by default, members can install them without approval from a workspace owner.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c3",
+      "text": "Slack Marketplace preliminary review (up to 10 business days). Only if you distribute the app commercially. Slack's API terms make the Marketplace the only appropriate channel for that, and treat unlisted apps as being for development and testing. Stated wait: 10 business days.",
+      "status": "official",
+      "sourceId": "s4",
+      "quote": "Currently, the preliminary part of the review takes up to 10 business days to receive feedback, while the functional review takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c4",
+      "text": "Slack Marketplace functional review (up to 10 weeks). Only for Marketplace submissions that pass the preliminary review. Published apps resubmitting changes wait up to 6 weeks. Stated wait: 10 weeks.",
+      "status": "official",
+      "sourceId": "s4",
+      "quote": "Currently, the preliminary part of the review takes up to 10 business days to receive feedback, while the functional review takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c5",
+      "text": "Create the app at api.slack.com/apps: Click Create New App, choose Pick features and click Continue. Enter an app name, select your workspace, then click Continue until the Review your app page and click Create.",
+      "status": "official",
+      "sourceId": "s1",
+      "quote": "Click Create New App.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c6",
+      "text": "Add Composio's redirect URL under OAuth & Permissions: On the app's OAuth & Permissions page, add https://backend.composio.dev/api/v3/toolkits/auth/callback as a Redirect URL and save. Slack accepts only HTTPS, and the URL Composio sends must match it exactly or be a subfolder of it.",
+      "status": "official",
+      "sourceId": "s2",
+      "quote": "Alternatively, you can configure a Redirect URL in the App Management page under OAuth & Permissions. A Redirect URL must also use HTTPS.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c7",
+      "text": "Add only the scopes your agent needs: On OAuth & Permissions, scroll to Scopes. Add bot scopes under Bot Token Scopes. Add User Token Scopes only if the agent must act as the user, for example to post as them. You cannot remove a scope from a token later without revoking it.",
+      "status": "official",
+      "sourceId": "s1",
+      "quote": "Within OAuth & Permissions, scroll down to Scopes.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c8",
+      "text": "Paste the client ID and client secret into Composio: Copy both from your app's settings at api.slack.com/apps. In Composio, create a Slack auth config, choose 'Use your own developer credentials' and paste them there. The secret goes nowhere else.",
+      "status": "official",
+      "sourceId": "s2",
+      "quote": "Include both your app's client ID, which is found in the App Management page",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c9",
+      "text": "Connect your own Slack account and run one tool call: Start a connection in Composio and click Allow on Slack's screen. Slack sends you back to Composio with a one-time code that expires after ten minutes, and the connection turns active.",
+      "status": "official",
+      "sourceId": "s1",
+      "quote": "You'll now be sent through the Slack OAuth flow. Select Allow on the following screen.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c10",
+      "text": "Activate public distribution: In the app's settings, open Manage Distribution and scroll to Share Your App with Other Workspaces. Complete every item in the checklist, then click Activate Public Distribution. Until you do, other workspaces get an invalid_team_for_non_distributed_app error.",
+      "status": "official",
+      "sourceId": "s3",
+      "quote": "Scroll to Share Your App with Other Workspaces within the Manage Distribution section.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c11",
+      "text": "Publish a landing page, support page and privacy policy: The landing page must be public, made for your Slack app, and link to the privacy policy, which must say how you handle third-party data. Support should answer within 2 business days. If your agent uses an LLM, add a disclaimer that it can give inaccurate answers.",
+      "status": "official",
+      "sourceId": "s5",
+      "quote": "In addition your landing page needs to be publicly accessible (i.e. not behind a login) and should be an actual web page created specifically for your Slack app",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c12",
+      "text": "Write a reason for every scope and record a demo video: For each scope, explain how your app uses it, not what the scope does. The video must show the full install and OAuth flow, setup, real use and uninstalling.",
+      "status": "official",
+      "sourceId": "s5",
+      "quote": "provide clear reasons for each of the scopes you include in your submitted app. Don't just tell us what the scope does (we know that already) but rather tell us how your app uses it",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c13",
+      "text": "Submit from 'Submit to the Slack Marketplace' in your app settings: First get the app onto 10 or more active workspaces. Fix anything Slack's automated tests flag, then submit with test account logins for your service. Reviewers cannot use your Slack workspace, so they must be able to install the app themselves.",
+      "status": "official",
+      "sourceId": "s4",
+      "quote": "Your app submission (and subsequent updates to your app) happens from the Submit to the Slack Marketplace section of your app's configuration page.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c14",
+      "text": "Wait for the preliminary and functional reviews: The preliminary check takes up to 10 business days, then the functional review up to 10 weeks for a new app. Your app's submission page shows the current estimate, and Slack will not speed it up for a launch date.",
+      "status": "official",
+      "sourceId": "s4",
+      "quote": "Currently, the preliminary part of the review takes up to 10 business days to receive feedback, while the functional review takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c15",
+      "text": "Fix every point of feedback and resubmit: All feedback must be addressed before listing. In the preliminary stage, each resubmission puts you back at the end of the queue.",
+      "status": "official",
+      "sourceId": "s4",
+      "quote": "All feedback must be addressed before your app can be listed.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c16",
+      "text": "Publish the approved app: Once approved, publish from the app settings when you are ready. After that the live app is locked, so changes to scopes or redirect URLs need a new review first.",
+      "status": "official",
+      "sourceId": "s4",
+      "quote": "When your app or the updates you've made to it have been approved, you'll be able to publish at your own convenience from the app settings page.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c17",
+      "text": "To submit to the Marketplace, the app must already be installed on 10 or more active workspaces (used in the past 28 days). Slack blocks submissions below that.",
+      "status": "official",
+      "sourceId": "s4",
+      "quote": "Your app has been installed on 10 or more active workspaces and the service has been tested on those workspaces in accordance with the above bullet.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c18",
+      "text": "A Marketplace app needs a public landing page made for the Slack app, not hidden behind a login.",
+      "status": "official",
+      "sourceId": "s5",
+      "quote": "In addition your landing page needs to be publicly accessible (i.e. not behind a login) and should be an actual web page created specifically for your Slack app",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c19",
+      "text": "A Marketplace app needs a privacy policy, linked from the landing page, that explains how third-party data is handled.",
+      "status": "official",
+      "sourceId": "s5",
+      "quote": "All Slack Marketplace apps must include a clear privacy policy that details how third-party data is handled and this page should be accessible on your app's landing page.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c20",
+      "text": "A short demo video is required for new submissions and for updates that add features or scopes.",
+      "status": "official",
+      "sourceId": "s4",
+      "quote": "A short video demo is required for new submissions and for updates that add functionality or scopes.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c21",
+      "text": "Give a reason for every scope, saying how your app uses it.",
+      "status": "official",
+      "sourceId": "s5",
+      "quote": "provide clear reasons for each of the scopes you include in your submitted app. Don't just tell us what the scope does (we know that already) but rather tell us how your app uses it",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c22",
+      "text": "Give reviewers test logins for your service and any service it connects to, so they can install and test the app themselves.",
+      "status": "official",
+      "sourceId": "s4",
+      "quote": "provide us with test account credentials needed to access your service (or any third party service your app connects with) in order to install and fully test your app submission.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c23",
+      "text": "AI apps: say on the landing page that answers may be inaccurate, and in the submission name the model and how long user data is kept. Slack will not list apps that train models on Slack data, or that are only an MCP server with no real in-Slack features.",
+      "status": "official",
+      "sourceId": "s5",
+      "quote": "add a disclaimer to your landing page and long description to let users know of the app's potential to generate inaccurate responses, summaries or other outputs if it uses a LLM.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c24",
+      "text": "If your app connects Slack to an automation platform (a tool for building workflows across services), Slack requires that only workspaces on paid Slack plans can install it, and you must not request user-token history or files:read scopes to collect messages.",
+      "status": "official",
+      "sourceId": "s5",
+      "quote": "If your app connects Slack to an automation platform (i.e a platform that allows people to build workflows, connecting different services together)",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c25",
+      "text": "A Marketplace listing is free. Before publishing, Slack runs a security review and checks your scopes against what the app does.",
+      "status": "official",
+      "sourceId": "s8",
+      "quote": "Slack does not charge for Marketplace inclusion, so it is open to developers who meet Marketplace guidelines and submit for review.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c26",
+      "text": "Listed apps must have at least one collaborator besides the creator.",
+      "status": "official",
+      "sourceId": "s5",
+      "quote": "You must add a collaborator to your app.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c27",
+      "text": "Someone from another workspace tries to connect and sees invalid_team_for_non_distributed_app. Fix: The app is still limited to the workspace that owns it. Activate public distribution under Manage Distribution.",
+      "status": "official",
+      "sourceId": "s2",
+      "quote": "invalid_team_for_non_distributed_app: Occurs when attempting to install/authorize an undistributed Slack API app on a team where the app was not created.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c28",
+      "text": "Slack shows a bad_redirect_uri error. Fix: This happens when several Redirect URLs are saved and the one sent does not match. Make sure Composio's callback URL is in the list exactly, and remove ones you do not use.",
+      "status": "official",
+      "sourceId": "s2",
+      "quote": "bad_redirect_uri: Occurs when there are multiple redirect_url parameter values configured and they do not match.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c29",
+      "text": "The agent reads channel history slowly, 15 messages at a time. Fix: Since May 2025, new installs of unlisted apps you distribute commercially get 1 call a minute and 15 messages per call for conversations.history and conversations.replies. Marketplace apps and apps a company builds for itself are not affected. Use the Events API where you can.",
+      "status": "official",
+      "sourceId": "s8",
+      "quote": "This rate limit reduction will apply only to applications that are commercially distributed outside of the Marketplace (also called \"unlisted\" apps).",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c30",
+      "text": "A user cannot install the app in their company's workspace. Fix: That workspace requires app approval, or allows only Marketplace apps. The user requests the app and a workspace owner approves it, including its scopes. Fewer scopes make approval easier.",
+      "status": "official",
+      "sourceId": "s3",
+      "quote": "Some workspaces will restrict app installation so that only workspace administrators can provide authorization. Other workspaces may only allow the installation of apps officially listed in the Slack Marketplace.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c31",
+      "text": "Your Marketplace submission is turned away without a review. Fix: Slack does not review low-usage apps: fewer than 10 active workspaces and fewer than 20 monthly active users. You then cannot resubmit for 30 days, so run an unlisted pilot with early customers first.",
+      "status": "official",
+      "sourceId": "s6",
+      "quote": "Slack Marketplace submissions that meet the low-usage criteria will not be reviewed.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c32",
+      "text": "Reviewers push back on broad scopes such as search:read, admin scopes or message history. Fix: Slack will not approve restricted scopes, and broad access to messages and files gets an enhanced review and needs a clear use case. Drop them or explain exactly why the agent needs them.",
+      "status": "official",
+      "sourceId": "s4",
+      "quote": "you'll also need to ensure that your app does not request legacy/restricted scopes, scopes that provide extensive access to workspace data, or coded workflow scopes",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c33",
+      "text": "A connection stops working after the person who installed the app leaves the company. Fix: Slack uninstalls apps with broader scopes when the installing user leaves or becomes a guest, and revokes tokens when that account is deactivated. Someone still in the workspace has to reconnect.",
+      "status": "official",
+      "sourceId": "s3",
+      "quote": "Apps that use scopes beyond those listed above will be automatically uninstalled if the user who installed it leaves the workspace or becomes a guest user.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c34",
+      "text": "After listing, a scope change breaks new installs. Fix: The live app is locked, and an install link with unreviewed scopes shows users an error. Submit the change for review and update the install link only after it is approved.",
+      "status": "official",
+      "sourceId": "s4",
+      "quote": "Once your app is published in the Slack Marketplace, the live version of your app is locked.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c35",
+      "text": "If only your own workspace will use the app, skip distribution and the Marketplace. An app you never distribute installs straight into the workspace that owns it, with no review, and Slack's 2025 cut to message-history rate limits does not apply to apps a company builds for itself. In an Enterprise org that supports org-wide installs, it can go on any workspace in that org.",
+      "status": "official",
+      "sourceId": "s3",
+      "quote": "Undistributed apps exist on a single workspace and can use the full range of app capabilities, but they can't be distributed to other workspaces.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c36",
+      "text": "The provider publishes its OAuth endpoints.",
+      "status": "probed",
+      "sourceId": null,
+      "quote": "https://slack.com/.well-known/openid-configuration → authorization_endpoint: https://slack.com/openid/connect/authorize; token_endpoint: https://slack.com/api/openid.connect.token",
+      "quoteCheck": "not_applicable",
+      "note": null
+    },
+    {
+      "id": "c37",
+      "text": "Automatic client registration is not advertised, so expect a person to create the app in the developer console.",
+      "status": "probed",
+      "sourceId": null,
+      "quote": "https://slack.com/.well-known/openid-configuration → registration_endpoint: (not present)",
+      "quoteCheck": "not_applicable",
+      "note": "Not advertised does not always mean not supported."
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://docs.slack.dev/app-management/quickstart-app-settings",
+      "title": "Creating an app from app settings (Slack Developer Docs)",
+      "publisher": "official",
+      "fetchedAt": "2026-12-06T11:55:53.270Z",
+      "via": "direct",
+      "readOk": true
+    },
+    {
+      "id": "s2",
+      "url": "https://docs.slack.dev/authentication/installing-with-oauth",
+      "title": "Installing via OAuth authorization code flow (Slack Developer Docs)",
+      "publisher": "official",
+      "fetchedAt": "2026-12-06T11:55:54.530Z",
+      "via": "direct",
+      "readOk": true
+    },
+    {
+      "id": "s3",
+      "url": "https://docs.slack.dev/app-management/distribution",
+      "title": "App lifecycle & distribution (Slack Developer Docs)",
+      "publisher": "official",
+      "fetchedAt": "2026-12-06T11:55:55.808Z",
+      "via": "direct",
+      "readOk": true
+    },
+    {
+      "id": "s4",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+      "title": "Slack Marketplace review process (Slack Developer Docs)",
+      "publisher": "official",
+      "fetchedAt": "2026-12-06T11:55:57.167Z",
+      "via": "direct",
+      "readOk": true
+    },
+    {
+      "id": "s5",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
+      "title": "Slack Marketplace submission guidelines and requirements (Slack Developer Docs)",
+      "publisher": "official",
+      "fetchedAt": "2026-12-06T11:55:59.340Z",
+      "via": "direct",
+      "readOk": true
+    },
+    {
+      "id": "s6",
+      "url": "https://docs.slack.dev/changelog/2026/11/02/slack-marketplace-submission-criteria",
+      "title": "Updated low-usage submission criteria for Slack Marketplace apps (Slack changelog, November 2026)",
+      "publisher": "official",
+      "fetchedAt": "2026-12-06T11:56:01.281Z",
+      "via": "direct",
+      "readOk": true
+    },
+    {
+      "id": "s7",
+      "url": "https://slack.com/help/articles/222386767-Manage-app-approval-for-your-workspace",
+      "title": "Manage app approval for your workspace (Slack Help Center)",
+      "publisher": "official",
+      "fetchedAt": "2026-12-06T11:56:01.965Z",
+      "via": "direct",
+      "readOk": true
+    },
+    {
+      "id": "s8",
+      "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
+      "title": "Rate limit changes for non-Marketplace apps (Slack changelog, May 2025)",
+      "publisher": "official",
+      "fetchedAt": "2026-12-06T11:56:02.626Z",
+      "via": "direct",
+      "readOk": true
+    }
+  ],
+  "probes": [
+    {
+      "url": "https://slack.com/.well-known/openid-configuration",
+      "checkedAt": "2026-12-06T11:56:02.635Z",
+      "httpStatus": 200,
+      "ok": true,
+      "authorizationEndpoint": "https://slack.com/openid/connect/authorize",
+      "tokenEndpoint": "https://slack.com/api/openid.connect.token",
+      "registrationEndpoint": null,
+      "pkceMethods": [],
+      "grantTypes": [
+        "authorization_code"
+      ]
+    }
+  ],
+  "meta": {
+    "origin": "library",
+    "mode": "full",
+    "generatedAt": "2026-12-06T11:55:51.461Z",
+    "reviewed": null,
+    "model": null,
+    "durationMs": null,
+    "runLog": [],
+    "evidencePassages": null
+  }
+}
