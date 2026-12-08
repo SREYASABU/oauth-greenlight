@@ -2,9 +2,8 @@
 
 Type an app name or website and get a guide to creating its OAuth app and getting it approved: how hard it is, how long it takes (approval wait included), what you need, and which steps an agent can do for you.
 
-- **Live site:** _added after deploy_
-- **Demo video:** _added after recording_
-- **What we checked:** `/audit` on the site, plus [docs/HARDENING.md](docs/HARDENING.md)
+- **Live site:** https://oauth-greenlight-nine.vercel.app (try the live agent with any app name)
+- **What we checked:** https://oauth-greenlight-nine.vercel.app/audit, plus [docs/HARDENING.md](docs/HARDENING.md)
 - **Proposal (the problem the brief doesn't name):** [docs/PROPOSAL.md](docs/PROPOSAL.md)
 
 ## What it does
