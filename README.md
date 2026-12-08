@@ -105,7 +105,3 @@ Other commands:
 - `src/data/audit.json`: hand tests, claim checks, comparisons, what we learned
 - `scripts/`: command-line tools
 - `tests/`: tests
-
-## Time spent
-
-_TODO: fill in real hours._
