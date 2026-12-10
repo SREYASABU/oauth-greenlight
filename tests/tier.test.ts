@@ -135,3 +135,14 @@ describe("the Why table", () => {
     expect(decidingSteps(rows).map((g) => g.title)).toEqual(["Audit"]);
   });
 });
+
+describe("confidence", () => {
+  it("is lower when a review is described only by a third-party page", () => {
+    const thirdParty: Claim = { ...sourced, id: "c2", status: "third_party" };
+    const sources: Source[] = [1, 2].map((n) => ({ id: `s${n}`, url: `https://docs.example.com/${n}`, title: "Docs", publisher: "official", fetchedAt: "2026-12-10", via: "direct", readOk: true }));
+    const review = gate({ kind: "provider_review", title: "Extended Quota Review", conditional: true, waitDays: { min: 42, max: 42 }, claimIds: ["c2"] });
+    const v = computeVerdict({ gates: [gate({ kind: "none" }), review], claims: [sourced, thirdParty], sources, handsOn: null });
+    expect(v.confidence).toBe("medium");
+    expect(v.confidenceReasons.join(" ")).toContain("Only a third-party page describes Extended Quota Review");
+  });
+});

@@ -57,6 +57,7 @@ EVIDENCE RULES (most important)
 - Every gate, step, requirement and blocker must cite the passage IDs that support it in "cite", e.g. ["p3"]. If nothing supports it, use an empty cite list.
 - Numbers (waits, costs, user caps) must be copied from a cited passage. If no cited passage states the number, set it to null. Never estimate.
 - Passages marked type="blog post" describe things as they were when written and may be out of date. When they disagree with the provider's docs, follow the docs.
+- Passages with publisher="third_party" (other people's guides and forums) can be out of date too. Take names (of plans, tiers and modes), review steps and wait times from publisher="official" passages when one covers them; use a third-party passage for these only when no official passage does.
 - If something important is not in the passages, add a question to "unknowns" instead of guessing. Write unknowns as questions to the provider's developer support.
 
 STAGES (always return three)

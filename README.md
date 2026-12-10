@@ -78,6 +78,7 @@ I picked 4 apps that are hard in different ways:
 | **Each guide says which app it picked.** If a name has two clear meanings (like Sage), the agent asks first. Otherwise the guide has a "Not the app you meant?" link. | The agent used to guess without saying, and a wrong guess wastes a 2-minute run. |
 | **The same 5 steps on every run:** identify the app, gather sources, fill gaps, write, check. The AI does 2 of them, code does the rest. | A run has to finish in under 2 minutes on free tiers, and I want every run to be easy to explain. |
 | **If the AI runs out of quota, show what it found.** The Steps page shows the raw text from the sources instead of an error. | You still get something. That page isn't kept as the app's guide, so the next search tries again. |
+| **A review only a third-party page describes lowers confidence.** | Spotify's guide quoted a third-party page that described the process before Spotify changed it. |
 | **Fast models first.** | On the free tier, the bigger Gemini model finished only 3 of 18 writing attempts. The downside is thinner live guides. |
 
 More detail: [docs/DECISIONS.md](docs/DECISIONS.md)
@@ -110,6 +111,40 @@ I picked GitHub because it's the one guide I could check both ways: against its 
 - **A full connection:** I stopped before generating a client secret, so I never saw a connection go live or ran a tool call.
 - **Rate limits:** the 5,000 requests an hour per user comes from GitHub's docs. I didn't test it.
 
+## Checking a sample: Spotify (written by the agent)
+
+The GitHub guide is one I wrote by hand. The stronger test is a guide the agent writes on its own, so I ran it for Spotify on 10 Dec and checked each of its 15 claims against Spotify's current docs. I picked Spotify because it changed its rules in 2025 and 2026.
+
+### What it got right
+
+- A new app allows only 5 allowlisted users, and the app owner needs Spotify Premium.
+- Create the app in the dashboard and accept the Developer Terms.
+- The redirect URI must be HTTPS or a loopback address like `http://127.0.0.1:3000/callback`. `localhost` is rejected.
+- Users who aren't allowlisted get a 403 error. Refresh tokens expire after about 6 months.
+
+### What it got wrong
+
+- **Old names:** it said "Development Mode" and "Extended Quota". On 8 Dec 2026 Spotify renamed them the **Personal tier** and the **Business tier**.
+- **Old process:** it described a "quota extension request" questionnaire. Now you apply for the Business tier with your company details, and Spotify verifies the business.
+- **A wait Spotify no longer publishes:** "up to 6 weeks" came from a third-party guide. Spotify's policy now says it makes "no guarantees or promises on processing times".
+- **A missed gotcha:** only a registered business can apply, so an individual's app stays at 5 users. The Personal tier is for non-commercial use only.
+
+**Why:** the search engine didn't have Spotify's new pages yet, so the agent leaned on a third-party guide written before the change. Every quote was really on its page, so code passed it all and the guide said its confidence was "high". **Sourced means a page says it, not that it's still true.**
+
+### What I corrected in the agent
+
+1. **Moved pages:** Spotify's old "quota modes" page now redirects elsewhere, but the agent used the search engine's old copy. Now it checks a page still exists and reads the live page if it moved.
+2. **Duplicates:** the same page as `.md` and HTML, and the same live check listed twice, now count once.
+3. **Official pages first:** the AI is told to take names, review steps and waits from official pages when one covers them, not from third-party guides.
+4. **Honest confidence:** a review that only a third-party page describes now lowers confidence. On the re-run, the guide says: "Only a third-party page describes Extended Quota Review, and it may be out of date."
+
+### What I couldn't verify
+
+- **The Business tier review time:** Spotify doesn't publish it.
+- **What business verification needs:** the application form needs a sign-in.
+- **A new policy line:** from 7 Jan 2027 Spotify's Developer Policy says "Do not create an agent or assistant (including any AI agent or AI assistant)…". It's unclear whether that covers an AI agent using Spotify through Composio. That's a question for Spotify.
+- **A real setup:** this needs a Spotify Premium account.
+
 ## Comparing the agent with my hand-checked guides
 
 On 6 Dec I ran the live agent on the same 4 apps as the library and compared its guides with mine:
@@ -127,6 +162,7 @@ On 6 Dec I ran the live agent on the same 4 apps as the library and compared its
 - **Missed gotchas:** the agent misses gotchas that aren't on a provider's main setup pages. (It used to mark optional reviews as required too. Now a review counts for every app only if the cited page says so.)
 - **Undated blog posts:** the agent reads docs before blog posts and skips blog posts older than 2 years. But many blogs (like Xero's, on Medium) hide their date, so References marks those "Date unknown".
 - **Picking the wrong app:** the agent now asks when a name clearly has two meanings (like Sage), but it can still guess wrong. Each guide says which app it picked, with a "Not the app you meant?" link.
+- **Very recent changes:** a search engine can be days behind a provider. Spotify renamed its tiers 2 days before my check, and the agent couldn't find the new pages. When only a third-party page describes a review, the guide now says so.
 - **Hand tests:** I fully tested GitHub by hand. I didn't test Slack or LinkedIn, and Google only partly.
 - **Capacity:** one live run at a time, and daily caps (60 runs, 15 per visitor) to protect the free quotas.
 

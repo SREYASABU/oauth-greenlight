@@ -161,6 +161,12 @@ function confidence(gates: Gate[], claimsById: Map<string, Claim>, sources: Sour
   const waiting = gates.filter((g) => WAITING_KINDS.includes(g.kind));
   if (waiting.every((g) => g.waitDays)) score++;
   else reasons.push("Some review waits are not published.");
+  // A third-party guide can describe a process the provider has since changed (Spotify, Dec 2026).
+  const thirdPartyOnly = waiting.filter((g) => g.claimIds.length > 0 && g.claimIds.every((id) => claimsById.get(id)?.status === "third_party"));
+  if (thirdPartyOnly.length) {
+    score = Math.max(0, score - 1);
+    reasons.push(`Only a third-party page describes ${thirdPartyOnly.map((g) => g.title).join(" and ")}, and it may be out of date.`);
+  }
   if (gates.filter((g) => g.kind === "paid_audit").every((g) => g.cost)) score++;
   else reasons.push("A required assessment has no published price.");
   if (sources.filter((s) => s.publisher === "official" && s.readOk).length >= 2) score++;
