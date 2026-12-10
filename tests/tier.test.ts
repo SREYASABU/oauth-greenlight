@@ -113,6 +113,9 @@ describe("the Why table", () => {
     expect(whenItApplies(gate({ kind: "provider_review", conditional: true, appliesWhen: "Only if you request gmail.readonly. More text." }))).toBe(
       "If you request gmail.readonly.",
     );
+    expect(whenItApplies(gate({ kind: "provider_review", conditional: true, unclear: true, appliesWhen: "Before going live" }))).toBe(
+      "Unclear if every app needs this",
+    );
   });
 
   it("lists every-app steps first, then the rest easiest first, and marks the row that sets the rating", () => {

@@ -72,7 +72,7 @@ export function guideToMarkdown(g: Guide, pageUrl: string): string {
       lines.push(`- [ ] **${s.title}** (${who})${s.detail ? `: ${s.detail}` : ""}${s.url ? ` ${s.url}` : ""}${claimTag(first(s.claimIds))}`);
     }
     for (const gate of g.gates.filter((x) => x.stage === stage.stage)) {
-      lines.push(`- ${gate.kind === "none" ? "✓" : "⏳"} **${gate.title}**: ${gate.appliesWhen}${gate.waitText ? ` Wait: ${gate.waitText}.` : ""}${claimTag(first(gate.claimIds))}`);
+      lines.push(`- ${gate.kind === "none" ? "✓" : "⏳"} **${gate.title}**: ${gate.appliesWhen}${gate.unclear ? " (Unclear if every app needs this.)" : ""}${gate.waitText ? ` Wait: ${gate.waitText}.` : ""}${claimTag(first(gate.claimIds))}`);
     }
     lines.push("");
   }
@@ -109,7 +109,7 @@ export function agentBrief(g: Guide): string {
     ...humanSteps.map((s) => `- [stage ${s.stage}] ${s.title}${s.handoffReason ? ` (${s.handoffReason})` : ""}`),
     "",
     "Known gates:",
-    ...g.gates.map((gate) => `- ${gate.title}: ${gate.appliesWhen}`),
+    ...g.gates.map((gate) => `- ${gate.title}: ${gate.appliesWhen}${gate.unclear ? " (unclear if every app needs this)" : ""}`),
   ].join("\n");
 }
 

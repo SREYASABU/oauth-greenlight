@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { finalize, onlySomeApps, type FinalizeInput } from "@/lib/pipeline/finalize";
+import { finalize, reviewScope, type FinalizeInput } from "@/lib/pipeline/finalize";
 import type { Draft, EvidenceItem } from "@/lib/schema/draft";
 import type { Source } from "@/lib/schema/guide";
 
@@ -101,35 +101,46 @@ describe("finalize", () => {
   });
 });
 
-describe("reviews count as every app only if a cited page says so", () => {
+describe("who has to pass a review: every app, some apps, or unclear", () => {
   const review = (title: string, appliesWhen: string, conditional = false) => ({ kind: "marketplace_review", title, appliesWhen, conditional });
 
-  it("keeps 'every app' when the page says all apps need it", () => {
-    expect(onlySomeApps(review("App review", "Before other workspaces can install it"), ["All apps must be reviewed before they can be installed."])).toBe(false);
-    expect(onlySomeApps(review("Production review", "Before going live"), ["To get production keys, complete the app assessment."])).toBe(false);
+  it("says 'every app' only when the page says all apps need it", () => {
+    expect(reviewScope(review("App review", "Before other workspaces can install it"), ["All apps must be reviewed before they can be installed."])).toBe("every");
+    expect(reviewScope(review("Production review", "Before going live"), ["To get production keys, complete the app assessment."])).toBe("every");
   });
 
-  it("switches to 'some apps' when the page does not say so", () => {
-    expect(onlySomeApps(review("App review", "Before other workspaces can install it"), ["Review takes up to 10 business days."])).toBe(true);
+  it("says 'unclear' when the page doesn't say either way, instead of guessing", () => {
+    expect(reviewScope(review("App review", "Before other workspaces can install it"), ["Review takes up to 10 business days."])).toBe("unclear");
     // "All apps that ..." describes some apps, not all of them.
-    expect(onlySomeApps(review("Verification", "Before launch"), ["All apps that request restricted scopes must be verified."])).toBe(true);
+    expect(reviewScope(review("Verification", "Before launch"), ["All apps that request restricted scopes must be verified."])).toBe("unclear");
   });
 
-  it("switches to 'some apps' when the review's own trigger is optional", () => {
-    expect(onlySomeApps(review("Slack Marketplace review", "To be listed"), ["All apps must be reviewed."])).toBe(true);
-    expect(onlySomeApps(review("Verification", "If you request sensitive scopes"), ["All apps must be verified."])).toBe(true);
+  it("says 'some apps' when the review's own trigger is optional", () => {
+    expect(reviewScope(review("Slack Marketplace review", "To be listed"), ["All apps must be reviewed."])).toBe("some");
+    expect(reviewScope(review("Verification", "If you request sensitive scopes"), ["All apps must be verified."])).toBe("some");
   });
 
   it("never touches limits that are not reviews, or what the writer already marked as some apps", () => {
-    expect(onlySomeApps({ kind: "user_threshold", title: "Testing mode", appliesWhen: "Every app starts here", conditional: false }, [])).toBe(false);
-    expect(onlySomeApps(review("App review", "Always", true), ["All apps must be reviewed."])).toBe(true);
+    expect(reviewScope({ kind: "user_threshold", title: "Testing mode", appliesWhen: "Every app starts here", conditional: false }, [])).toBe("every");
+    expect(reviewScope(review("App review", "Always", true), ["All apps must be reviewed."])).toBe("some");
   });
 
-  it("explains the change on the claim", () => {
+  it("explains an optional review on the claim", () => {
     const optional = { ...draft, gates: [{ ...draft.gates[0], title: "Marketplace review", appliesWhen: "To be listed in the Marketplace" }] };
     const g = finalize({ ...input, draft: optional });
     expect(g.gates[0].conditional).toBe(true);
+    expect(g.gates[0].unclear).toBeUndefined();
     expect(g.claims.find((c) => c.id === g.gates[0].claimIds[0])!.note).toContain("only for some apps");
+  });
+
+  it("labels an unclear review, and asks the provider about it", () => {
+    // p2 is a real passage, but it doesn't say whether every app is reviewed.
+    const silent = { ...draft, gates: [{ ...draft.gates[0], title: "App review", appliesWhen: "Before going live", waitMax: null, costMinUsd: null, cite: ["p2"] }] };
+    const g = finalize({ ...input, draft: silent });
+    expect(g.gates[0].unclear).toBe(true);
+    expect(g.gates[0].conditional).toBe(true);
+    expect(g.claims.find((c) => c.id === g.gates[0].claimIds[0])!.note).toContain("unclear");
+    expect(g.unknowns).toContain('Does every app need "App review", or only some apps?');
   });
 });
 

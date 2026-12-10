@@ -133,7 +133,7 @@ export function Ladder({ slug, stages, steps, gates, claims, claimRefs }: Props)
               {stageGates.map((g) => (
                 <div key={g.id} className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3">
                   <p className="text-xs font-semibold uppercase tracking-wide text-amber-800">
-                    {g.conditional ? "Approval for some apps" : "Approval for every app"}
+                    {g.unclear ? "Approval: unclear if every app needs it" : g.conditional ? "Approval for some apps" : "Approval for every app"}
                     <span className="font-normal normal-case tracking-normal"> · {g.waitText ? `Stated wait: ${g.waitText}` : "No published wait"}</span>
                   </p>
                   <p className="mt-0.5 font-medium text-amber-950">{g.title}</p>

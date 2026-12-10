@@ -72,6 +72,7 @@ export type RatingRow = { when: string; level: number; gates: Gate[]; setsRating
 
 /** "Only if you request X. More detail." becomes "If you request X." */
 export function whenItApplies(gate: Gate): string {
+  if (gate.unclear) return "Unclear if every app needs this";
   if (!gate.conditional) return "Every app";
   const first = gate.appliesWhen.trim().split(/(?<=\.)\s+(?=[A-Z])/)[0] ?? "";
   const text = first.replace(/^only\s+/i, "").trim();

@@ -58,14 +58,19 @@ const EVERY_APP =
 /** Words in a review's own title or trigger that show only some apps meet it. */
 const ONLY_SOME = /\b(?:optional|listing|listed|list your|marketplace|directory|app store|appexchange|sensitive|restricted|certain scopes|some scopes)\b/i;
 
+export type ReviewScope = "every" | "some" | "unclear";
+
 /**
- * A review counts as "every app" only if a page it cites says so. Otherwise
- * it is shown as "only some apps".
+ * Who has to pass a review: every app, only some apps, or unclear.
+ * A review counts as "every app" only if a page it cites says so. If the
+ * page doesn't say either way, it is "unclear": guessing "only some apps"
+ * would under-warn, and guessing "every app" would over-warn.
  */
-export function onlySomeApps(gate: { kind: string; conditional: boolean; title: string; appliesWhen: string }, citedTexts: string[]): boolean {
-  if (gate.conditional || !REVIEW_KINDS.has(gate.kind)) return gate.conditional;
-  if (ONLY_SOME.test(`${gate.title} ${gate.appliesWhen}`)) return true;
-  return !citedTexts.some((t) => EVERY_APP.test(t));
+export function reviewScope(gate: { kind: string; conditional: boolean; title: string; appliesWhen: string }, citedTexts: string[]): ReviewScope {
+  if (gate.conditional) return "some";
+  if (!REVIEW_KINDS.has(gate.kind)) return "every";
+  if (ONLY_SOME.test(`${gate.title} ${gate.appliesWhen}`)) return "some";
+  return citedTexts.some((t) => EVERY_APP.test(t)) ? "every" : "unclear";
 }
 
 export function finalize(input: FinalizeInput): Guide {
@@ -153,10 +158,14 @@ export function finalize(input: FinalizeInput): Guide {
       .filter(Boolean)
       .join(". ")
       .replace(/\.\./g, ".");
-    const conditional = onlySomeApps(g, texts);
+    const scope = reviewScope(g, texts);
+    // Unclear reviews stay out of the "every app" floor, but are labelled unclear and asked about.
+    const conditional = scope !== "every";
+    if (scope === "unclear") unknowns.push(`Does every app need "${g.title}", or only some apps?`);
     const note = [
       removed.length ? `Removed because the cited source does not state it: ${removed.join(", ")}.` : null,
-      conditional && !g.conditional ? "Shown as only for some apps, because the cited page does not say every app needs it." : null,
+      scope === "unclear" ? "Marked unclear, because the cited page does not say whether every app needs it." : null,
+      scope === "some" && !g.conditional ? "Shown as only for some apps, because the review itself is optional (like a marketplace listing or certain scopes)." : null,
     ].filter(Boolean).join(" ") || null;
     return {
       id: `g${i + 1}`,
@@ -165,6 +174,7 @@ export function finalize(input: FinalizeInput): Guide {
       title: g.title,
       appliesWhen: g.appliesWhen,
       conditional,
+      ...(scope === "unclear" ? { unclear: true } : {}),
       waitDays,
       waitText,
       cost,

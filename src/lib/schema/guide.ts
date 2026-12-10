@@ -128,6 +128,8 @@ export const GateSchema = z.object({
   title: z.string(),
   appliesWhen: z.string(),
   conditional: z.boolean(),
+  /** True when the cited pages don't say whether every app needs this review. */
+  unclear: z.boolean().optional(),
   waitDays: Range.nullable(),
   waitText: z.string().nullable(),
   cost: z
