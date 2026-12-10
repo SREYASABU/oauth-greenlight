@@ -23,9 +23,9 @@ The AI only writes content and points each statement at numbered passages. Code 
 
 This keeps guides comparable, and a correction to (say) "who handles the client secret" is one line in one table, not a prompt change.
 
-## Difficulty is a range
+## Difficulty is one level, for the hardest case
 
-Gmail is the reason: basic sign-in is easy; reading mail needs restricted scopes, a verification review and a paid security assessment. One number would be wrong for one of those two developers. The low end comes from gates every app hits; the high end includes gates only some apps hit.
+Gmail is the reason: basic sign-in is easy; reading mail needs restricted scopes, a verification review and a paid security assessment. I first showed a range ("Easy to Very hard"), but it didn't tell people what to expect. Now the guide shows one level, for the hardest case, and a "Why Very hard?" table lists each harder step and when it applies. A review whose page doesn't say who needs it shows as "Unclear if every app needs this". Trade-off: someone who only needs sign-in sees "Very hard" first; the better fix is to let them pick what their app needs and rate that.
 
 ## Library guides use the same pipeline
 

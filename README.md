@@ -1,189 +1,150 @@
 # OAuth Setup Guide
 
-Type an app name or website. Get a guide to setting up its OAuth app and getting it approved.
-
-## Links
+A website that tells developers how to set up an OAuth app with a provider like Google or Slack, and how long approval will take.
 
 | What | Link |
 | --- | --- |
-| Live site (try the live agent with any app name) | https://oauth-setup-guide-app.vercel.app |
-| My proposal: a problem the brief doesn't mention | [docs/PROPOSAL.md](docs/PROPOSAL.md) |
+| Try it | https://oauth-setup-guide-app.vercel.app |
+| Library | https://oauth-setup-guide-app.vercel.app/library |
 
-## The problem
+This README follows the same 4 sections as the submission PDF, then adds known limits and how to run it.
 
-- A developer wants to connect an app to Composio quickly.
-- To do that, they first have to create an OAuth app with the provider (GitHub, Google, Slack...).
-- Before they start, they can't tell if this will take **an hour or weeks**.
-- Why: some providers approve you right away. Others need a review that can take weeks.
+## 1. Problem statement
 
-## My scope
+**The setup.** Say you're building an AI assistant that reads your users' Gmail. Each user has to sign in to Google and click "Allow". Before Google will show that screen, you have to register your product with Google. That registration is called an **OAuth app**, and Google is the **provider**.
 
-**I focused on one question: "an hour or weeks?"**
+**The problem.** Every provider handles this differently:
 
-- Every guide starts with that answer: hands-on time and approval wait, shown separately.
-- Every step says who does it: **agent**, **you**, or **waiting on the provider**.
+- Some let you register in a few minutes. GitHub has no review at all.
+- Others review your app before real users can use it. For Gmail, the review can take weeks, and reading email also needs a yearly security check.
+- The rules are spread across many docs pages. Before starting, a developer can't tell how long it will take or what might block them.
 
-**Left out on purpose:**
+**Where Composio fits.** Composio connects AI agents to apps like these, and already has its own OAuth app for many providers. A developer still needs their own when Composio doesn't have one for that app, or when they want users to see their own product's name on the "Allow" screen.
 
-- Submitting apps for review on the developer's behalf.
-- Click-by-click screenshots. They go out of date the fastest.
+**What I built.** A website where you type an app's name and get a guide to setting up its OAuth app. An AI agent writes the guide in 15 seconds to 2 minutes. There's also a library of 4 ready-made guides.
 
-## What it does
+**My focus.** The question developers can't answer today: how long will this take, and what's in the way?
 
-### 1. A library of 4 guides
+**What I chose not to build:**
 
-I picked 4 apps that are hard in different ways:
+- **Sending the app for review for you.** Some providers, like Google, make you fill in a form and send your app for review. The guide tells you what the review needs, but you fill in the form and send it yourself. It needs your login and your company's details, which a bot shouldn't handle.
+- **Screenshots.** Each step is written in words, like "click New OAuth app", instead of a picture of the screen. Providers redesign their screens often, so pictures go out of date fast. In my GitHub test, the button names had already changed.
 
-| App | Review needed? |
-| --- | --- |
-| GitHub | No review at all |
-| Slack | Optional Marketplace review, up to 10 weeks |
-| Gmail | Restricted scopes need Google verification, plus a yearly security assessment by an outside assessor (they may charge for it) |
-| LinkedIn | Sign In is open to everyone. The Community Management and Advertising APIs need vetting and another review |
+## 2. Product decisions
 
-### 2. A live agent for any other app
+My top 5 product decisions. Each came from something I saw while building and testing. The last column is what each one costs, or what I'd improve next.
 
-1. Type any app name or website.
-2. Watch each step as it works.
-3. In 15 seconds to 2 minutes, it saves the guide at its own link (`/g/<slug>`) that you can share.
-
-### 3. What every guide shows
-
-- **Verdict:** difficulty (one level from Easy to Very hard, for the hardest case), hands-on time, and approval wait.
-- **What you need** before you start, and the gotchas.
-- **Steps**, each marked agent, you or waiting on the provider, with the reason a person has to step in.
-- **Agent brief:** text you can copy into your own agent.
-- **Email to the provider:** ready to send, asking about anything still unclear.
-
-### 4. Every claim has a label
-
-The guide sets these labels itself, from how each claim was checked. Nobody marks them by hand.
-
-| Label | What it means |
-| --- | --- |
-| **Tested** | Checked against the provider's live system, not just read on a page. In every guide, the agent reads the provider's public OAuth settings file (for example, its sign-in URL). In the GitHub library guide, it also means I did the step by hand in GitHub's console |
-| **Sourced** | Quoted from an official or third-party page. Code checks the quote is really on the page |
-| **Uncertain** | Nothing found backs it up yet |
-
-## Product decisions
-
-| What I decided | Why |
-| --- | --- |
-| **The AI writes, code checks.** Code labels every claim, and deletes any wait, cost or user limit whose number isn't in the page it cites. | In testing, the AI turned DocuSign's "48 hours" into "48 business days". |
-| **Every statement links to its source.** Each line on Overview and Steps ends with a number like [3]. It opens the page it came from, or the live check I ran. | You can check anything in one click instead of trusting the AI. |
-| **Each review says who needs it: every app, some apps, or "unclear".** It counts for every app only if its page says so. If the page doesn't say, the guide shows "Unclear if every app needs this" and adds the question to the email for the provider. | The live agent marked Slack's optional Marketplace review and Google's Gmail verification as required for everyone. |
-| **Difficulty is one level, for the hardest case.** The card says "hardest case" and shows the easiest case under it. "Why Very hard?" names the step that sets the rating, then a table of when each harder step applies. | For Gmail, sign-in is easy, but reading email needs Google verification and a yearly security assessment. A range like "Easy to Very hard" was hard to compare, and a plain list of steps was confusing. I copied how car safety ratings and SSL Labs explain a worst-case grade. |
-| **Library guides go through the same checks.** | Then they work as an answer key to measure the live agent against. |
-| **Missing info gives a thin guide, not a refusal.** The guide lists what it couldn't find and drafts an email asking the provider exactly that. | Knowing what's unknown is still useful. |
-| **Each guide has 3 pages: Overview, Steps and References.** | You want the overview first, then the steps to follow, and the sources only when you want to check something. |
-| **Docs before blog posts.** The agent reads the provider's docs first and skips blog posts older than 2 years. References shows each page's date when it's known. | For Xero, the agent read blog posts over 5 years old and none of the current docs. |
-| **Each guide says which app it picked.** If a name has two clear meanings (like Sage), the agent asks first. Otherwise the guide has a "Not the app you meant?" link. | The agent used to guess without saying, and a wrong guess wastes a 2-minute run. |
-| **The same 5 steps on every run:** identify the app, gather sources, fill gaps, write, check. The AI does 2 of them, code does the rest. | A run has to finish in under 2 minutes on free tiers, and I want every run to be easy to explain. |
-| **If the AI runs out of quota, show what it found.** The Steps page shows the raw text from the sources instead of an error. | You still get something. That page isn't kept as the app's guide, so the next search tries again. |
-| **A review only a third-party page describes lowers confidence.** | Spotify's guide quoted a third-party page that described the process before Spotify changed it. |
-| **Fast models first.** | On the free tier, the bigger Gemini model finished only 3 of 18 writing attempts. The downside is thinner live guides. |
+| Decision | Why | Trade-off |
+| --- | --- | --- |
+| **1. Show hands-on time and approval wait separately, at the top.** | GitHub has no review; Gmail's can take weeks. The wait, not the work, decides when you can launch. | Many providers don't publish wait times, so the wait is often "unknown". |
+| **2. Tag every step: Agent can do, You or Provider wait.** | An agent can fill in forms, but signing in, accepting terms and verifying a business need a person. | The tags come from reading the docs, not from an agent actually doing the steps. |
+| **3. Each statement links to its reference, and code checks it.** | So developers can check any statement themselves. And the AI gets things wrong: it turned DocuSign's "48 hours" into "48 business days". | Code checks the words are on the page, not that the AI understood them or that the page is current. |
+| **4. Trust the provider's own current pages first. Other sites only fill gaps.** | For Xero, the AI read 5-year-old blog posts. For Spotify, it trusted someone else's guide to Spotify's old process. | If search hasn't found the provider's newest page yet, the guide can still be out of date. |
+| **5. Rate the hardest case, and show when each harder step applies.** | With Gmail, sign-in is easy, but reading email needs Google's review and a yearly security check. A range like "Easy to Very hard" didn't tell people what to expect. | Someone who only needs sign-in sees "Very hard" first. Better: let them pick what their app needs, and rate that. |
 
 More detail: [docs/DECISIONS.md](docs/DECISIONS.md)
 
-## Checking a sample
+## 3. Implementation
 
-The brief asks me to check some of the guides against reality. I did three checks:
+### The two parts
 
-1. **GitHub:** I followed my own GitHub guide and created a real OAuth app.
-2. **The 4 library apps:** I ran the agent on GitHub, Slack, Gmail and LinkedIn, and compared its guides with the ones I wrote.
-3. **Spotify:** I checked a guide the agent wrote on its own, line by line, against Spotify's docs.
+- **Live agent:** type any app's name or website. The agent writes a guide, and the guide gets its own link you can share.
+- **Library:** 4 apps I picked because each is hard in a different way.
 
-The code checks catch made-up quotes and numbers. They don't catch a real passage the AI reads wrongly, or a page that's out of date. These checks look for those.
-
-### 1. GitHub: I did the setup myself
-
-I picked GitHub because it's the one guide I could check both ways: against its sources, and by setting it up myself.
-
-| How I checked | What I did |
+| App | Why it's in the library |
 | --- | --- |
-| Set it up by hand | Created a real OAuth app with Composio's callback and opened the consent screen, then deleted the app. I never generated a client secret. |
-| Re-read the sources | Code re-read GitHub's 6 docs pages and found all 23 quotes still on them. |
-| Read every claim | Checked each claim against the quote it cites, and looked up the Composio steps in Composio's docs. |
+| GitHub | No review at all |
+| Slack | A review only if you list the app in Slack's app store, which can take up to 10 weeks |
+| Gmail | Reading email needs Google's review, plus a yearly security check by an outside company |
+| LinkedIn | Anyone can add "Sign in with LinkedIn", but some of LinkedIn's other features need its approval |
 
-#### What I corrected
+### What a guide shows
 
-- **Out-of-date labels** (from the hand test): GitHub's docs still say "callback URL", but the form now says "Redirect URIs", and the button says "New OAuth app".
-- **A missing step** (from Composio's docs): you have to set the redirect URI in Composio yourself, because some toolkits default to an older callback that won't match the one you registered on GitHub. I added it to the steps, and added a "redirect error" fix under "If you get stuck".
-- **Steps with no source:** the Composio callback URL and the "Use your own developer credentials" setting weren't cited. Both now cite Composio's docs.
-- **A weak citation:** the guide said GitHub recommends GitHub Apps, but its quote only listed their features. It now quotes GitHub's own words: "In general, GitHub Apps are preferred over OAuth apps."
+Each guide has 3 tabs:
 
-#### What I learned
+| Tab and what it shows | The question it answers |
+| --- | --- |
+| **Overview:** the difficulty (Easy to Very hard), the hands-on time, and the wait for approval, shown separately. | How hard is this, and how long will it take? |
+| **Steps:** what to have ready, then each step tagged **Agent can do**, **You** or **Provider wait**, the gotchas, and "If you get stuck" with an email to the provider. | What do I do, what can an agent do for me, and what do I do when I'm blocked? |
+| **References:** every web page and live check the guide is based on. | Where does each statement come from? |
 
-- A brand-new app's consent screen warns users that it isn't owned by GitHub, was created less than a day ago and has fewer than 10 users. Early users may hesitate, so this is now in the guide.
-- Checking whether a page changed isn't enough. All 6 pages had "changed" since I wrote the guide, but only because GitHub added a "Copy markdown / Ask Copilot" menu. Checking the quotes is what tells you whether the facts changed.
+### How a guide shows what's proven
 
-#### What I couldn't verify
+Every statement ends with a label and a number, like **Sourced [3]**. The number opens the source on References. The guide sets the label itself:
 
-- **Organisation approval:** this needs an organisation with access restrictions turned on and a second user, which I don't have.
-- **A full connection:** I stopped before generating a client secret, so I never saw a connection go live or ran a tool call.
-- **Rate limits:** the 5,000 requests an hour per user comes from GitHub's docs. I didn't test it.
+| Label | What it means |
+| --- | --- |
+| **Tested** | Checked directly with the provider, not just read on a page. Most providers publish a small public file listing their sign-in addresses, and the agent downloads it. |
+| **Sourced** | A web page says so. |
+| **Uncertain** | Nothing found backs it up. |
 
-### 2. The agent's guides compared with mine
+**How code checks the AI.** The AI writes the guide, but it has to point to the exact passage on a web page behind each statement. Then code (not AI) checks two things:
 
-I ran the live agent on the same 4 apps as the library and compared its guides with mine:
+1. Is that passage really on the page? If not, the statement is marked Uncertain.
+2. Is every number in the statement (a wait, a price, a user limit) in that passage? If not, the number is deleted.
 
-| App | The agent said | My guide says | What I did |
-| --- | --- | --- | --- |
-| GitHub | No review; organisation owners may need to approve | Same | Nothing to fix |
-| LinkedIn | Easy, no review. It thought the provider was Microsoft, because LinkedIn's docs are on a Microsoft site | Hard for some APIs: LinkedIn reviews them | Fixed how it identifies the app. The next run found the reviews |
-| Slack | Every app needs Slack's review | Only apps listed on the Slack Marketplace | Fixed: a review counts for every app only if its page says so |
-| Gmail | Very hard; wait 5–7 days | Very hard; wait up to about 2 months | Not fixed yet: it merged Google's 3 separate reviews into one |
+### How the agent works
 
-### 3. Spotify: a guide the agent wrote on its own
+When you type an app's name, the agent goes through 5 steps. Example: you type "Notion".
 
-This is the stronger test, because I didn't write this guide. I ran the agent for Spotify and checked each of its 15 claims against Spotify's current docs. I picked Spotify because it has changed its developer rules more than once recently.
+1. **Work out what you mean (AI).** The AI decides which product "Notion" is, which company runs its developer program, and where its developer docs are. If a name could mean two products, it asks you.
+2. **Read the docs (code).** Code searches the web, mostly on the provider's own websites, and reads the pages it finds. It also downloads the provider's public sign-in settings file (the Tested check above).
+3. **Look for what's missing (code).** Code checks 4 questions: is there a review, how long does it take, is there a user limit before the review, and what does the review ask for? If no page answered one, it searches again for it.
+4. **Write the guide (AI).** The AI writes the guide using only the pages from steps 2 and 3, and points to the passage behind each statement.
+5. **Check the guide (code).** Code runs the checks above: each passage must really be on its page, and each number must be in its passage.
 
-#### What it got right
+**Why it's split this way:** the AI is good at understanding and writing text, so it does steps 1 and 4. Plain code does the rest, because code does the same thing every time and can't make things up.
 
-- A new app allows only 5 allowlisted users, and the app owner needs Spotify Premium.
-- Create the app in the dashboard and accept the Developer Terms.
-- The redirect URI must be HTTPS or a loopback address like `http://127.0.0.1:3000/callback`. `localhost` is rejected.
-- Users who aren't allowlisted get a 403 error. Refresh tokens expire after about 6 months.
+**Built with:**
 
-#### What it got wrong
+| Tool | What it does |
+| --- | --- |
+| Next.js, Vercel | Next.js is the framework the website is built with. Vercel hosts it. |
+| Gemini | Google's AI model, on its free plan. It does steps 1 and 4. |
+| Tavily | A web search service made for AI agents. It does the searching in steps 2 and 3. |
+| Upstash Redis | A small online database. It saves each finished guide, so its link keeps working. |
 
-- **Old names:** it said "Development Mode" and "Extended Quota". Spotify recently renamed them the **Personal tier** and the **Business tier**.
-- **Old process:** it described a "quota extension request" questionnaire. Now you apply for the Business tier with your company details, and Spotify verifies the business.
-- **A wait Spotify no longer publishes:** "up to 6 weeks" came from a third-party guide. Spotify's policy now says it makes "no guarantees or promises on processing times".
-- **A missed gotcha:** only a registered business can apply, so an individual's app stays at 5 users. The Personal tier is for non-commercial use only.
+## 4. Tests
 
-**Why:** the search engine didn't have Spotify's new pages yet, so the agent leaned on a third-party guide written before the change. Every quote was really on its page, so code passed it all and the guide said its confidence was "high". **Sourced means a page says it, not that it's still true.**
+**Automated tests:** 93 tests check the code: that quotes and numbers are matched correctly, that the difficulty level comes out right, that web pages are read correctly, and that the 4 library guides pass the same checks.
 
-#### What I corrected in the agent
+### Hand test: GitHub
 
-1. **Moved pages:** Spotify's old "quota modes" page now redirects elsewhere, but the agent used the search engine's old copy. Now it checks a page still exists and reads the live page if it moved.
-2. **Duplicates:** the same page as `.md` and HTML, and the same live check listed twice, now count once.
-3. **Official pages first:** the AI is told to take names, review steps and waits from official pages when one covers them, not from third-party guides.
-4. **Honest confidence:** a review that only a third-party page describes now lowers confidence. On the re-run, the guide says: "Only a third-party page describes Extended Quota Review, and it may be out of date."
+Code checks can't tell if a page is out of date or if the AI misread it, so I also followed the GitHub guide's steps myself on GitHub's real website. I created an OAuth app using Composio's **redirect URL** (the address GitHub sends users back to after they click "Allow"), went as far as the "Allow" screen, then deleted the app.
 
-#### What I couldn't verify
+#### What I found
 
-- **The Business tier review time:** Spotify doesn't publish it.
-- **What business verification needs:** the application form needs a sign-in.
-- **A new policy line:** Spotify's updated Developer Policy says "Do not create an agent or assistant (including any AI agent or AI assistant)…". It's unclear whether that covers an AI agent using Spotify through Composio. That's a question for Spotify.
-- **A real setup:** this needs a Spotify Premium account.
+1. **Names had changed.** The guide said "callback URL", like GitHub's docs. The real form says "Redirect URIs", and the button says "New OAuth app".
+2. **A step was missing.** Composio's docs say to enter the redirect URL in Composio yourself. If you don't, some Composio tools use an older address, GitHub sees the two don't match, and it blocks the sign-in.
+3. **A warning wasn't mentioned.** GitHub's "Allow" screen tells users when an app is less than a day old and has fewer than 10 users. This can put early users off.
+
+#### What I fixed
+
+- The guide now uses the real names, has the missing step, and mentions the warning. These are marked Tested, so readers know I saw them on the real screen.
+- "If you get stuck" now covers the redirect error and how to fix it.
+
+#### How I stop this from happening again
+
+- A script re-reads every page the guide cites and checks that each quote is still there. When I re-ran it, all 23 quotes were still on GitHub's 6 pages.
+- It checks quotes, not whole pages. GitHub had changed every page by adding a menu, but no facts changed. A whole-page check would have raised a false alarm.
+- The script can't catch docs that are behind the real screen, like the renamed field. Only a person doing the steps catches that, so a hand test stays part of checking a guide.
+
+#### What I couldn't test
+
+- Organisation approval: it needs a GitHub organisation with restrictions turned on, and a second person.
+- A full sign-in: I stopped before creating the client secret (the app's password).
+- The limit of 5,000 requests an hour: testing it means sending 5,000 requests.
 
 ## Known limits
 
-- **Free AI models:** Gemini Flash rarely finished in time, so most live guides are written by Flash-Lite. They're thinner: 9–20 claims, against 18–38 in the library.
-- **Missed gotchas:** the agent misses gotchas that aren't on a provider's main setup pages. (It used to mark optional reviews as required too. Now a review counts for every app only if the cited page says so.)
-- **Undated blog posts:** the agent reads docs before blog posts and skips blog posts older than 2 years. But many blogs (like Xero's, on Medium) hide their date, so References marks those "Date unknown".
-- **Picking the wrong app:** the agent now asks when a name clearly has two meanings (like Sage), but it can still guess wrong. Each guide says which app it picked, with a "Not the app you meant?" link.
-- **Very recent changes:** a search engine can be days behind a provider. Spotify renamed its tiers 2 days before my check, and the agent couldn't find the new pages. When only a third-party page describes a review, the guide now says so.
-- **Hand tests:** I fully tested GitHub by hand. I didn't test Slack or LinkedIn, and Google only partly.
+- **Shorter live guides:** on the free plan, the bigger Gemini model finished only 3 of 18 writing attempts in time, so live guides use smaller, faster models. They have 9–20 statements, against 18–38 in the library guides.
+- **Missed gotchas:** the agent misses gotchas that aren't on a provider's main setup pages.
+- **Unclear reviews:** when a provider's page doesn't say whether every app needs a review, the guide shows "Unclear if every app needs this" and adds the question to the email to the provider.
+- **Very recent changes:** a search engine can be days behind a provider. When I checked Spotify, it had just renamed its tiers, and the agent couldn't find the new pages. When only another site describes a review, the guide now warns it may be out of date.
+- **Undated blog posts:** the agent skips blog posts older than 2 years, but many blogs hide their date. References marks those "Date unknown".
+- **Picking the wrong app:** the agent asks when a name clearly has two meanings (like Sage), but it can still guess wrong. Each guide says which app it picked, with a "Not the app you meant?" link.
+- **Hand tests:** I hand-tested GitHub, up to the "Allow" screen. Gmail only partly: the setup stopped at Google's branding form, which needed a personal email address and accepting Google's policy. Slack and LinkedIn aren't hand-tested.
 - **Capacity:** one live run at a time, and daily caps (60 runs, 15 per visitor) to protect the free quotas.
-
-## How I'd get to 100 apps
-
-1. **Generate drafts.** Run the agent in bulk over Composio's toolkit list (`npm run generate -- "<app>" --save`). The free tier allows about 60 runs a day. A paid model key removes that limit and gives deeper guides.
-2. **Hand-pick the top 20.** A person turns the 20 most-used apps into library guides with exact quotes. `npm run fetch-sources` checks every quote against the live page.
-3. **Catch outdated guides.** Re-run `fetch-sources` every week. If a quote has disappeared, the guide gets flagged.
-4. **Re-test by hand.** Hand-test the top 10 every 3 months. Console wording changes fastest, like GitHub's just did.
 
 ## Run it locally
 
@@ -224,17 +185,17 @@ Without Upstash Redis keys, guides are saved to the local `.data/` folder.
 | `npm run typecheck` | Check types |
 | `npm run build` | Production build |
 | `npm run generate -- "Shopify" --save` | Run the live agent from the terminal |
-| `npm run fetch-sources`, then `npm run build-library` | Re-check library quotes and rebuild the 4 guides |
+| `npm run fetch-sources`, then `npm run build-library` | Re-check the library guides' quotes against the live pages, then rebuild the 4 guides |
 
 ## Where things are
 
 | Folder | What's inside |
 | --- | --- |
-| `src/lib/pipeline/` | The live agent's 5 steps |
-| `src/lib/llm/` | The model chain and prompts |
-| `src/lib/evidence/` | Quote and number checks |
-| `src/lib/scoring/` | Difficulty, time and who-does-what tables |
-| `src/data/drafts/` | The hand-written library guides, with their quotes and hand-test notes |
-| `src/data/audit.json` | Hand tests, claim checks, comparisons, what I learned |
+| `src/lib/pipeline/` | The agent's 5 steps |
+| `src/lib/llm/` | The AI models and prompts |
+| `src/lib/evidence/` | The quote and number checks |
+| `src/lib/scoring/` | Difficulty, time and who-does-what |
+| `src/data/drafts/` | The library guides' drafts, with their quotes and hand-test notes |
+| `src/data/audit.json` | Hand tests and what I learned from them |
 | `scripts/` | Command-line tools |
 | `tests/` | Tests |
