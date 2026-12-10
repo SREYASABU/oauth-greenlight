@@ -7,6 +7,7 @@ import { generateJson } from "@/lib/llm/client";
 import { IDENTIFY_INSTRUCTIONS, IdentifySchema, identifyPrompt, type Identity } from "@/lib/llm/prompts";
 import { webSearch, type SearchResult } from "@/lib/research/search";
 import { readPage, type PageRead } from "@/lib/research/read";
+import { dateFromText, dateFromUrl, isBlogPost, isOld, OLD_AFTER_YEARS } from "@/lib/research/dates";
 import { probeProvider } from "@/lib/research/probe";
 import { coverage, scorePassage, selectPassages, splitPassages, type Passage } from "@/lib/research/passages";
 import { classifyPublisher, isSafePublicUrl, officialDomains, registrableDomain } from "@/lib/research/urls";
@@ -55,10 +56,12 @@ interface Candidate {
   official: boolean;
 }
 
-function dedupeKey(url: string): string {
+/** One key per page: the plain-text twin (page.md) and an English locale segment (/en/, /en-us/) count as the same page. */
+export function dedupeKey(url: string): string {
   try {
     const u = new URL(url);
-    return `${u.hostname}${u.pathname.replace(/\/$/, "")}`.toLowerCase();
+    const path = u.pathname.replace(/\/(en|en-us|en-gb)(?=\/)/i, "").replace(/\.md$/i, "").replace(/\/$/, "");
+    return `${u.hostname.replace(/^www\./, "")}${path}`.toLowerCase();
   } catch {
     return url;
   }
@@ -97,23 +100,52 @@ export async function gather(identity: Identity, ctx: Ctx): Promise<Evidence> {
   for (const u of identity.docUrls) add(u, u, null);
   for (const r of results) add(r.url, r.title, r.rawContent);
 
+  // Docs before blog posts: a blog post describes the setup on the day it was written.
   const all = [...candidates.values()];
-  const picks = [...all.filter((c) => c.official).slice(0, 7), ...all.filter((c) => !c.official).slice(0, 3)];
+  const docsFirst = (list: Candidate[]) => [...list.filter((c) => !isBlogPost(c.url)), ...list.filter((c) => isBlogPost(c.url))];
+  const picks = [...docsFirst(all.filter((c) => c.official)).slice(0, 7), ...docsFirst(all.filter((c) => !c.official)).slice(0, 3)];
   ctx.log(`Reading ${picks.length} pages (${picks.filter((p) => p.official).length} from ${identity.providerName}'s own sites)…`);
 
   const reads = await Promise.all(picks.map((c) => readPage(c.url, { searchText: c.rawContent ?? undefined, searchTitle: c.title })));
   const probes = await probesPromise;
   ctx.log(probes.length ? `Probe found OAuth metadata at ${probes.map((p) => new URL(p.url).hostname).join(", ")}.` : "No public OAuth metadata document found.");
-  return buildEvidence(identity, reads, probes);
+  return buildEvidence(identity, reads, probes, undefined, ctx.log);
 }
 
-export function buildEvidence(identity: Identity, reads: PageRead[], probes: Probe[], existing?: Evidence): Evidence {
+/** Old blog posts are skipped only if at least this many other pages were read. */
+const MIN_PAGES_WITHOUT_OLD = 3;
+
+/** The page's date: from its HTML or reader, its address, or (for blog posts) the top of its text. */
+function pageDate(r: PageRead): string | null {
+  return r.published ?? dateFromUrl(r.url) ?? (isBlogPost(r.url) && r.ok ? dateFromText(r.text) : null);
+}
+
+export function buildEvidence(
+  identity: Identity,
+  reads: PageRead[],
+  probes: Probe[],
+  existing?: Evidence,
+  log?: (message: string) => void,
+  today: Date = new Date(),
+): Evidence {
   const sources: Source[] = existing ? [...existing.sources] : [];
   const snapshots = existing ? new Map(existing.snapshots) : new Map<string, string>();
   const known = new Set(sources.map((s) => dedupeKey(s.url)));
-  const now = new Date().toISOString();
+  const now = today.toISOString();
+
+  // Skip blog posts older than OLD_AFTER_YEARS, unless they are nearly all we have.
+  const dates = new Map(reads.map((r) => [r.url, pageDate(r)]));
+  const old = reads.filter((r) => r.ok && isBlogPost(r.url) && dates.get(r.url) && isOld(dates.get(r.url)!, today));
+  const others = sources.filter((s) => s.readOk).length + reads.filter((r) => r.ok && !old.includes(r)).length;
+  const skip = new Set(others >= MIN_PAGES_WITHOUT_OLD ? old.map((r) => r.url) : []);
+  if (skip.size) {
+    const years = [...skip].map((u) => dates.get(u)!.slice(0, 4)).sort();
+    log?.(`Skipped ${skip.size} blog post${skip.size === 1 ? "" : "s"} from ${years[0]}${years.at(-1) !== years[0] ? `–${years.at(-1)}` : ""}: older than ${OLD_AFTER_YEARS} years, so possibly out of date.`);
+  }
+
   for (const r of reads) {
-    if (known.has(dedupeKey(r.url))) continue;
+    if (known.has(dedupeKey(r.url)) || skip.has(r.url)) continue;
+    known.add(dedupeKey(r.url));
     const id = `s${sources.length + 1}`;
     sources.push({
       id,
@@ -123,12 +155,14 @@ export function buildEvidence(identity: Identity, reads: PageRead[], probes: Pro
       fetchedAt: now,
       via: r.via,
       readOk: r.ok,
+      publishedOn: dates.get(r.url) ?? null,
     });
     if (r.ok) snapshots.set(id, r.text);
   }
   const raw = sources
     .filter((s) => snapshots.has(s.id))
-    .flatMap((s) => splitPassages(snapshots.get(s.id)!, s.id).map((p) => scorePassage(p, s.publisher === "official")));
+    // Blog posts score like third-party pages, so the provider's docs win when both cover a question.
+    .flatMap((s) => splitPassages(snapshots.get(s.id)!, s.id).map((p) => scorePassage(p, s.publisher === "official" && !isBlogPost(s.url))));
   return { sources, snapshots, probes: existing ? [...existing.probes, ...probes] : probes, passages: selectPassages(raw) };
 }
 
@@ -154,5 +188,5 @@ export async function followUp(identity: Identity, evidence: Evidence, ctx: Ctx)
   );
   const results = settled.flatMap((s) => (s.status === "fulfilled" ? s.value.slice(0, 2) : []));
   const reads = await Promise.all(results.map((r) => readPage(r.url, { searchText: r.rawContent ?? undefined, searchTitle: r.title })));
-  return buildEvidence(identity, reads, [], evidence);
+  return buildEvidence(identity, reads, [], evidence, ctx.log);
 }

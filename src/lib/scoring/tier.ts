@@ -11,11 +11,17 @@ import type { Claim, Gate, GateKind, Range, Source, Verdict } from "@/lib/schema
 
 export const TIER_LABELS: Record<number, string> = {
   1: "Easy",
-  2: "Moderate",
-  3: "Involved",
+  2: "Fairly easy",
+  3: "Medium",
   4: "Hard",
   5: "Very hard",
 };
+
+/** Guides saved before the labels were renamed still start their reasons with the old words. */
+const OLD_TIER_WORDS: Record<string, string> = { Moderate: TIER_LABELS[2], Involved: TIER_LABELS[3] };
+export function currentTierWords(reason: string): string {
+  return reason.replace(/^(Moderate|Involved):/, (_, w: string) => `${OLD_TIER_WORDS[w]}:`);
+}
 
 const BASE_LEVEL: Record<GateKind, number> = {
   none: 1,
@@ -55,6 +61,40 @@ export function gateLevel(gate: Gate): number {
     level = 4;
   }
   return level;
+}
+
+/**
+ * One row of the "Why <level>?" table on the Overview page: when it applies,
+ * how hard the app is then, and the steps behind it. Steps every app hits share
+ * one "Every app" row; each step that only some apps hit gets its own row.
+ */
+export type RatingRow = { when: string; level: number; gates: Gate[]; setsRating: boolean };
+
+/** "Only if you request X. More detail." becomes "If you request X." */
+export function whenItApplies(gate: Gate): string {
+  if (!gate.conditional) return "Every app";
+  const first = gate.appliesWhen.trim().split(/(?<=\.)\s+(?=[A-Z])/)[0] ?? "";
+  const text = first.replace(/^only\s+/i, "").trim();
+  return text ? text[0].toUpperCase() + text.slice(1) : "Only some apps";
+}
+
+/** The rows, easiest first. A row's level never goes below what every app faces, or above the rating shown. */
+export function ratingRows(gates: Gate[], tier: Range): RatingRow[] {
+  const clamp = (n: number) => Math.min(tier.max, Math.max(tier.min, n));
+  const always = gates.filter((g) => !g.conditional);
+  const rows: RatingRow[] = always.length ? [{ when: "Every app", level: tier.min, gates: always, setsRating: false }] : [];
+  const some = gates
+    .filter((g) => g.conditional)
+    .map((g) => ({ when: whenItApplies(g), level: clamp(gateLevel(g)), gates: [g], setsRating: false }))
+    .sort((a, b) => a.level - b.level);
+  return [...rows, ...some].map((r) => ({ ...r, setsRating: r.level === tier.max }));
+}
+
+/** The steps that set the rating: the hardest ones, at most two. */
+export function decidingSteps(rows: RatingRow[]): Gate[] {
+  const top = rows.filter((r) => r.setsRating).flatMap((r) => r.gates);
+  const max = Math.max(...top.map(gateLevel));
+  return top.filter((g) => gateLevel(g) === max).slice(0, 2);
 }
 
 function isBacked(gate: Gate, claimsById: Map<string, Claim>): boolean {

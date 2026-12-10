@@ -1,6 +1,5 @@
 /** /method: how a guide is made, and why you can (and can't) trust each part. */
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Card, EvidenceBadge, SectionTitle } from "@/components/ui";
 
 export const metadata: Metadata = { title: "How it works" };
@@ -34,7 +33,7 @@ export default function MethodPage() {
               <EvidenceBadge status="probed" />
             </span>
             <span>
-              <strong>Tested.</strong> We did it: a hand test in the real console (listed on <Link href="/audit" className="underline">What we checked</Link>), or a
+              <strong>Tested.</strong> We did it: a hand test in the real console, or a
               live request to the provider&apos;s public OAuth address made while the guide was written.
             </span>
           </li>

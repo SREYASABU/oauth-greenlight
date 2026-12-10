@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeTier, computeVerdict, gateLevel, toCalendarDays } from "@/lib/scoring/tier";
+import { computeTier, computeVerdict, decidingSteps, gateLevel, ratingRows, toCalendarDays, whenItApplies } from "@/lib/scoring/tier";
 import type { Claim, Gate, Source } from "@/lib/schema/guide";
 
 function gate(partial: Partial<Gate> & Pick<Gate, "kind">): Gate {
@@ -93,5 +93,45 @@ describe("toCalendarDays", () => {
     expect(toCalendarDays(10, "business_days")).toBe(14);
     expect(toCalendarDays(6, "weeks")).toBe(42);
     expect(toCalendarDays(3, "days")).toBe(3);
+  });
+});
+
+describe("the Why table", () => {
+  const github = [
+    gate({ kind: "none", title: "No review to register or use the app" }),
+    gate({
+      kind: "customer_admin_approval",
+      title: "Organisation owner approval",
+      conditional: true,
+      appliesWhen: "Only for organisations with OAuth app access restrictions on, which is the default for new organisations. Owners can also approve requests later.",
+    }),
+  ];
+
+  it("turns the condition into a short 'when' phrase", () => {
+    expect(whenItApplies(github[0])).toBe("Every app");
+    expect(whenItApplies(github[1])).toBe("For organisations with OAuth app access restrictions on, which is the default for new organisations.");
+    expect(whenItApplies(gate({ kind: "provider_review", conditional: true, appliesWhen: "Only if you request gmail.readonly. More text." }))).toBe(
+      "If you request gmail.readonly.",
+    );
+  });
+
+  it("lists every-app steps first, then the rest easiest first, and marks the row that sets the rating", () => {
+    const rows = ratingRows(github, { min: 1, max: 2 });
+    expect(rows.map((r) => [r.when, r.level, r.setsRating])).toEqual([
+      ["Every app", 1, false],
+      ["For organisations with OAuth app access restrictions on, which is the default for new organisations.", 2, true],
+    ]);
+    expect(decidingSteps(rows).map((g) => g.title)).toEqual(["Organisation owner approval"]);
+  });
+
+  it("never shows a row easier than what every app faces, or harder than the rating", () => {
+    const gates = [
+      gate({ kind: "provider_review", title: "Review" }),
+      gate({ kind: "customer_admin_approval", title: "Admin", conditional: true, appliesWhen: "Only in some workspaces." }),
+      gate({ kind: "paid_audit", title: "Audit", conditional: true, appliesWhen: "Only for restricted scopes." }),
+    ];
+    const rows = ratingRows(gates, { min: 3, max: 4 });
+    expect(rows.map((r) => r.level)).toEqual([3, 3, 4]);
+    expect(decidingSteps(rows).map((g) => g.title)).toEqual(["Audit"]);
   });
 });

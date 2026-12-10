@@ -5,11 +5,12 @@
  *   3. Jina Reader, which renders JavaScript-heavy pages for us.
  * A read only counts if it returns enough real text.
  */
+import { dateFromHtml, normalizeDate } from "./dates";
 import { isSafePublicUrl } from "./urls";
 
 const MIN_TEXT = 600;
 const MAX_BYTES = 2_000_000;
-const UA = "Mozilla/5.0 (compatible; oauth-greenlight/1.0; +https://github.com)";
+const UA = "Mozilla/5.0 (compatible; oauth-setup-guide/1.0; +https://github.com)";
 
 export interface PageRead {
   url: string;
@@ -17,6 +18,8 @@ export interface PageRead {
   text: string;
   via: "search" | "direct" | "reader";
   ok: boolean;
+  /** The page's own date, when its HTML or the reader tells us ("2019-03-04"). */
+  published?: string | null;
   error?: string;
 }
 
@@ -47,9 +50,13 @@ export function htmlToText(html: string): { title: string; text: string } {
   return { title, text };
 }
 
-/** True if the text is real content rather than a "please enable JavaScript" shell. */
-export function looksReadable(text: string): boolean {
+/** Bot checks some sites show instead of the page (Medium, Cloudflare). */
+const BOT_CHECK = /just a moment\.\.\.|checking your browser|requiring captcha|verify you are human|attention required/i;
+
+/** True if the text is real content rather than a "please enable JavaScript" shell or a bot check. */
+export function looksReadable(text: string, title = ""): boolean {
   if (text.length < MIN_TEXT) return false;
+  if (BOT_CHECK.test(title) || BOT_CHECK.test(text.slice(0, 1500))) return false;
   const lower = text.slice(0, 2000).toLowerCase();
   if (/enable javascript|javascript is (disabled|required)|you need to enable javascript/.test(lower) && text.length < 3000) {
     return false;
@@ -89,7 +96,7 @@ async function readDirect(url: string, timeoutMs: number): Promise<PageRead | nu
     if (r.status >= 400) return null;
     if (/html/i.test(r.type) || /^\s*<(!doctype|html)/i.test(r.body)) {
       const { title, text } = htmlToText(r.body);
-      return { url, title: title || url, text, via: "direct", ok: looksReadable(text) };
+      return { url, title: title || url, text, via: "direct", ok: looksReadable(text, title), published: dateFromHtml(r.body) };
     }
     if (/text|markdown|json/i.test(r.type)) {
       const title = r.body.match(/^#\s+(.+)$/m)?.[1] ?? url;
@@ -109,22 +116,55 @@ async function readWithJina(url: string, timeoutMs: number): Promise<PageRead | 
     if (!res.ok) return null;
     const body = await res.text();
     const title = body.match(/^Title:\s*(.+)$/m)?.[1] ?? url;
+    const published = normalizeDate(body.match(/^Published Time:\s*(.+)$/m)?.[1] ?? "");
     const text = body.replace(/^(Title|URL Source|Published Time):.*$/gm, "").replace(/^Markdown Content:\s*/m, "").trim();
-    return { url, title, text, via: "reader", ok: looksReadable(text) };
+    return { url, title, text, via: "reader", ok: looksReadable(text, title), published };
   } catch {
     return null;
   }
 }
 
 /**
+ * The search engine's copy of a page can be older than the page. Checks the
+ * address is still where the copy says: returns the new address if it moved,
+ * null if it is gone, and undefined if it is still there or we can't tell.
+ */
+export async function movedTo(url: string, timeoutMs: number): Promise<string | null | undefined> {
+  try {
+    const res = await fetch(url, { method: "HEAD", headers: { "user-agent": UA }, redirect: "manual", signal: AbortSignal.timeout(timeoutMs) });
+    if (res.status === 404 || res.status === 410) return null;
+    if (res.status < 300 || res.status >= 400) return undefined;
+    const location = res.headers.get("location");
+    if (!location) return undefined;
+    const from = new URL(url);
+    const to = new URL(location, url);
+    const path = (u: URL) => u.pathname.replace(/\/$/, "").toLowerCase();
+    if (to.hostname.replace(/^www\./, "") === from.hostname.replace(/^www\./, "") && path(to) === path(from)) return undefined;
+    return isSafePublicUrl(to.href) ? to.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
  * Reads one page. `searchText` is the page text the search API already gave
- * us, if any; when it is long enough we skip fetching entirely.
+ * us, if any; we use it unless the page has since moved or gone.
  */
 export async function readPage(url: string, opts: { searchText?: string; searchTitle?: string; timeoutMs?: number } = {}): Promise<PageRead> {
   const timeoutMs = opts.timeoutMs ?? 10_000;
   if (!isSafePublicUrl(url)) return { url, title: url, text: "", via: "direct", ok: false, error: "unsafe address" };
-  if (opts.searchText && looksReadable(opts.searchText)) {
-    return { url, title: opts.searchTitle ?? url, text: opts.searchText, via: "search", ok: true };
+  if (opts.searchText && looksReadable(opts.searchText, opts.searchTitle)) {
+    const moved = await movedTo(url, Math.min(timeoutMs, 4_000));
+    if (moved === null) return { url, title: opts.searchTitle ?? url, text: "", via: "search", ok: false, error: "page no longer exists" };
+    if (moved) {
+      // The old copy describes a page that has been replaced: read the page it points to now.
+      const live = await readPage(moved, { timeoutMs });
+      if (live.ok) return live;
+    }
+    // Search titles are sometimes just the site's name ("Medium"); the page's own heading says more.
+    const heading = opts.searchText.match(/^#\s+(.+)$/m)?.[1]?.replace(/[*_]/g, "").trim();
+    const title = opts.searchTitle && /\s/.test(opts.searchTitle.trim()) ? opts.searchTitle : heading || opts.searchTitle || url;
+    return { url, title, text: opts.searchText, via: "search", ok: true };
   }
   const direct = await readDirect(url, timeoutMs);
   if (direct?.ok) return direct;

@@ -1,7 +1,7 @@
-/** /g/<slug>: a guide's permanent, shareable page. */
+/** /g/<slug>: a guide's overview, its permanent, shareable page. */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { GuideView } from "@/components/GuideView";
+import { GuideOverview, GuideShell } from "@/components/GuideView";
 import { getGuide } from "@/lib/store/guides";
 import { tierText, waitText } from "@/lib/export";
 
@@ -17,5 +17,9 @@ export async function generateMetadata({ params }: PageProps<"/g/[slug]">): Prom
 export default async function GuidePage({ params }: PageProps<"/g/[slug]">) {
   const guide = await getGuide((await params).slug);
   if (!guide) notFound();
-  return <GuideView guide={guide} />;
+  return (
+    <GuideShell guide={guide} tab="overview">
+      <GuideOverview guide={guide} />
+    </GuideShell>
+  );
 }

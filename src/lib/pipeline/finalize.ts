@@ -46,6 +46,28 @@ const NO_CLAIM_KINDS = new Set(["sign_in", "accept_terms", "wait", "copy_credent
 
 const clampStage = (n: number) => Math.min(3, Math.max(1, Math.round(Number.isFinite(n) ? n : 1)));
 
+/**
+ * Reviews an app may never meet. Free models often mark these as needed by
+ * every app (Slack's optional Marketplace review, Google's checks for extra
+ * Gmail permissions), which makes a provider look harder than it is.
+ */
+const REVIEW_KINDS = new Set(["provider_review", "marketplace_review", "business_verification", "paid_audit", "partner_gate", "customer_admin_approval"]);
+/** Page wording that says every app needs it: "All apps must be reviewed", "required for all", "production keys". */
+const EVERY_APP =
+  /\b(?:all|every)\s+(?:new\s+|public\s+|external\s+|third[- ]party\s+)?(?:apps?|applications?|integrations?|developers?)\b(?!\s+(?:that|which|with|using|requesting|listed|published|in)\b)|\b(?:required|mandatory)\s+for\s+(?:all|every)\b|\bproduction\s+(?:keys|credentials|access)\b/i;
+/** Words in a review's own title or trigger that show only some apps meet it. */
+const ONLY_SOME = /\b(?:optional|listing|listed|list your|marketplace|directory|app store|appexchange|sensitive|restricted|certain scopes|some scopes)\b/i;
+
+/**
+ * A review counts as "every app" only if a page it cites says so. Otherwise
+ * it is shown as "only some apps".
+ */
+export function onlySomeApps(gate: { kind: string; conditional: boolean; title: string; appliesWhen: string }, citedTexts: string[]): boolean {
+  if (gate.conditional || !REVIEW_KINDS.has(gate.kind)) return gate.conditional;
+  if (ONLY_SOME.test(`${gate.title} ${gate.appliesWhen}`)) return true;
+  return !citedTexts.some((t) => EVERY_APP.test(t));
+}
+
 export function finalize(input: FinalizeInput): Guide {
   const { draft } = input;
   const evidence = new Map(input.evidence.map((e) => [e.id, e]));
@@ -131,14 +153,18 @@ export function finalize(input: FinalizeInput): Guide {
       .filter(Boolean)
       .join(". ")
       .replace(/\.\./g, ".");
-    const note = removed.length ? `Removed because the cited source does not state it: ${removed.join(", ")}.` : null;
+    const conditional = onlySomeApps(g, texts);
+    const note = [
+      removed.length ? `Removed because the cited source does not state it: ${removed.join(", ")}.` : null,
+      conditional && !g.conditional ? "Shown as only for some apps, because the cited page does not say every app needs it." : null,
+    ].filter(Boolean).join(" ") || null;
     return {
       id: `g${i + 1}`,
       kind: g.kind,
       stage: clampStage(g.stage),
       title: g.title,
       appliesWhen: g.appliesWhen,
-      conditional: g.conditional,
+      conditional,
       waitDays,
       waitText,
       cost,
@@ -203,25 +229,33 @@ export function finalize(input: FinalizeInput): Guide {
     ? { text: draft.ownTeamShortcutText, claimIds: [claim(draft.ownTeamShortcutText, draft.ownTeamShortcutCite)] }
     : null;
 
-  // Live probes are tested facts in their own right.
+  // Live probes are tested facts in their own right. Two metadata documents on one host
+  // (OpenID and OAuth) often say the same thing, so each fact is listed once.
+  const probed = (text: string) => claims.some((c) => c.status === "probed" && c.text === text);
   for (const p of input.probes.filter((x) => x.ok)) {
     const quote = `authorization_endpoint: ${p.authorizationEndpoint}; token_endpoint: ${p.tokenEndpoint}` +
       (p.pkceMethods.length ? `; code_challenge_methods_supported: ${p.pkceMethods.join(", ")}` : "");
-    claims.push({
-      id: `c${claims.length + 1}`,
-      text: `The provider publishes its OAuth endpoints${p.pkceMethods.includes("S256") ? " and advertises PKCE (S256)" : ""}.`,
-      status: "probed", sourceId: null, quote: `${p.url} → ${quote}`, quoteCheck: "not_applicable", note: null,
-    });
-    claims.push({
-      id: `c${claims.length + 1}`,
-      text: p.registrationEndpoint
-        ? "Software can register an OAuth client automatically (dynamic client registration is advertised). Review rules still apply to it."
-        : "Automatic client registration is not advertised, so expect a person to create the app in the developer console.",
-      status: "probed", sourceId: null,
-      quote: `${p.url} → registration_endpoint: ${p.registrationEndpoint ?? "(not present)"}`,
-      quoteCheck: "not_applicable",
-      note: p.registrationEndpoint ? null : "Not advertised does not always mean not supported.",
-    });
+    const endpoints = `The provider publishes its OAuth endpoints${p.pkceMethods.includes("S256") ? " and advertises PKCE (S256)" : ""}.`;
+    if (!probed(endpoints)) {
+      claims.push({
+        id: `c${claims.length + 1}`,
+        text: endpoints,
+        status: "probed", sourceId: null, quote: `${p.url} → ${quote}`, quoteCheck: "not_applicable", note: null,
+      });
+    }
+    const registration = p.registrationEndpoint
+      ? "Software can register an OAuth client automatically (dynamic client registration is advertised). Review rules still apply to it."
+      : "Automatic client registration is not advertised, so expect a person to create the app in the developer console.";
+    if (!probed(registration)) {
+      claims.push({
+        id: `c${claims.length + 1}`,
+        text: registration,
+        status: "probed", sourceId: null,
+        quote: `${p.url} → registration_endpoint: ${p.registrationEndpoint ?? "(not present)"}`,
+        quoteCheck: "not_applicable",
+        note: p.registrationEndpoint ? null : "Not advertised does not always mean not supported.",
+      });
+    }
   }
 
   if (gates.length === 0) unknowns.push("Is any review or verification required before people outside our own account can authorise the app?");

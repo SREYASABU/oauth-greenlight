@@ -1,18 +1,22 @@
 /**
- * One guide, top to bottom: the short answer, your next step, whether you
- * need your own app yet, the three stages, requirements, what to do when
- * stuck, and how we know.
+ * One guide, split over three pages:
+ *  1. Overview (/g/<slug>): the short answer and your next step.
+ *  2. Steps (/g/<slug>/steps): what to have ready, the three stages (who does each step), and what to do when stuck.
+ *  3. References (/g/<slug>/references): every page the guide rests on, and every claim by how we know it.
+ * GuideShell draws the title and the tabs that every page shares.
  */
+import type { ReactNode } from "react";
 import Link from "next/link";
-import { evidenceGroup, type Guide } from "@/lib/schema/guide";
-import { agentBrief, unblockEmail } from "@/lib/export";
-import { ClaimChip } from "./ClaimChip";
-import { ComposioCard } from "./ComposioCard";
+import { visibleStages, type Guide } from "@/lib/schema/guide";
+import { agentBrief, guideToMarkdown, unblockEmail } from "@/lib/export";
+import { buildReferences } from "@/lib/references";
+import { registrableDomain } from "@/lib/research/urls";
+import { ClaimChip, RefLinks } from "./ClaimChip";
+import { CopyMenu } from "./CopyMenu";
 import { CopyButton } from "./CopyButton";
 import { EvidenceLedger } from "./EvidenceLedger";
 import { Ladder } from "./Ladder";
-import { ShareBar } from "./ShareBar";
-import { Card, SectionTitle } from "./ui";
+import { Card, hostOf, SectionTitle } from "./ui";
 import { VerdictCard } from "./VerdictCard";
 
 const REQUIREMENT_LABELS: Record<Guide["requirements"][number]["kind"], string> = {
@@ -30,21 +34,32 @@ const REQUIREMENT_LABELS: Record<Guide["requirements"][number]["kind"], string> 
   other: "Other",
 };
 
+/** Where the page address goes in the copied Markdown (the browser swaps in the real one). */
+const PAGE_URL_TOKEN = "__PAGE_URL__";
+
+export type GuideTab = "overview" | "steps" | "references";
+
+const TABS: { id: GuideTab; title: string; path: string }[] = [
+  { id: "overview", title: "Overview", path: "" },
+  { id: "steps", title: "Steps", path: "/steps" },
+  { id: "references", title: "References", path: "/references" },
+];
+
 function ModeBanner({ guide }: { guide: Guide }) {
   const { meta, app } = guide;
   if (meta.mode === "not_oauth") {
     return (
       <div className="rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm text-sky-900">
         <strong>{app.name} does not seem to use OAuth for outside apps.</strong> The sources we found describe API keys only, so there is no OAuth app to
-        register or get approved. Check the evidence below before relying on this.
+        register or get approved. Check the References page before relying on this.
       </div>
     );
   }
   if (meta.mode === "evidence_only") {
     return (
       <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-        <strong>The AI could not write this guide</strong> (its free daily limit was reached), so this page shows the raw evidence we gathered instead.
-        Run it again later for a full guide.
+        <strong>The AI could not write this guide</strong> (the free AI models were busy or out of quota), so the Steps page shows the raw text we found instead.
+        Search again later for a full guide.
       </div>
     );
   }
@@ -52,48 +67,75 @@ function ModeBanner({ guide }: { guide: Guide }) {
     return (
       <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
         <strong>Thin evidence.</strong> We found few sources we could check for {app.name}. Treat the steps as a starting point; the email under &ldquo;If you
-        get stuck&rdquo; asks the provider what is missing.
+        get stuck&rdquo; on the Steps page asks the provider what is missing.
       </div>
     );
   }
   return null;
 }
 
-export function GuideView({ guide }: { guide: Guide }) {
-  const { meta, app } = guide;
+/** The evidence label for the first claim behind a statement, with its reference number. */
+function chipFor(guide: Guide) {
   const claimById = new Map(guide.claims.map((c) => [c.id, c]));
-  const sourceById = new Map(guide.sources.map((s) => [s.id, s]));
-  const chip = (ids: string[]) => {
+  const refs = buildReferences(guide).claim;
+  return function chip(ids: string[]) {
     const c = claimById.get(ids[0]);
-    return c ? <ClaimChip claim={c} source={c.sourceId ? sourceById.get(c.sourceId) : undefined} /> : null;
+    return c ? <ClaimChip claim={c} refNo={refs[c.id]} base={`/g/${guide.slug}/references`} /> : null;
   };
-  const counts = { Tested: 0, Sourced: 0, Uncertain: 0 };
-  for (const c of guide.claims) counts[evidenceGroup(c.status)]++;
-  const email = unblockEmail(guide);
-  const secs = meta.durationMs ? Math.round(meta.durationMs / 1000) : null;
+}
 
+/** Live guides: which app the agent took the search to mean, with a way to pick another. */
+function WrongApp({ guide }: { guide: Guide }) {
+  const id = guide.meta.identified;
+  if (!id) return null;
+  const site = guide.app.website ? hostOf(guide.app.website) : null;
+  // An app on the same website as this one (Sage Intacct and Sage Accounting) is searched by name.
+  const searchFor = (a: { name: string; domain: string }) => (a.domain && (!site || a.domain !== registrableDomain(site)) ? a.domain : a.name);
+  return (
+    <details className="mt-2 text-sm text-stone-600">
+      <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+        This guide is for {guide.app.name}
+        {id.description ? `, ${id.description}` : ""}
+        {site ? ` (${site})` : ""}.{" "}
+        <span className="font-medium text-stone-900 underline decoration-stone-300 underline-offset-2">Not the app you meant?</span>
+      </summary>
+      <div className="mt-2 max-w-xl rounded-xl border border-stone-200 bg-white p-3">
+        {id.alternatives.length ? (
+          <>
+            <p>&ldquo;{id.input}&rdquo; could also mean:</p>
+            <ul className="mt-1 space-y-1">
+              {id.alternatives.map((a) => (
+                <li key={a.name}>
+                  <Link href={`/?run=${encodeURIComponent(searchFor(a))}`} className="font-medium text-emerald-700 underline">
+                    {a.name}
+                  </Link>
+                  <span className="text-stone-500">
+                    {a.domain ? ` · ${a.domain}` : ""}
+                    {a.description ? ` · ${a.description}` : ""}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+        <p className={id.alternatives.length ? "mt-2" : ""}>
+          {id.alternatives.length ? "Or " : ""}
+          <Link href="/" className="underline">
+            {id.alternatives.length ? "search again" : "Search again"}
+          </Link>{" "}
+          with the app&apos;s website instead of its name, so the agent knows exactly which one you mean.
+        </p>
+      </div>
+    </details>
+  );
+}
+
+export function GuideShell({ guide, tab, children }: { guide: Guide; tab: GuideTab; children: ReactNode }) {
+  const { app } = guide;
   return (
     <div className="space-y-6">
       <header>
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          {meta.reviewed ? (
-            <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 font-medium text-emerald-800">Reviewed by a person · {meta.reviewed.at}</span>
-          ) : meta.origin === "library" ? (
-            <span className="rounded-full bg-sky-100 px-2.5 py-0.5 font-medium text-sky-800">
-              Library guide · written from the provider&apos;s docs, every quote checked by code
-            </span>
-          ) : (
-            <span className="rounded-full bg-violet-100 px-2.5 py-0.5 font-medium text-violet-800">
-              Written live by the agent · not reviewed by a person
-            </span>
-          )}
-          <span className="text-stone-500">
-            {meta.origin === "live" ? `Generated ${meta.generatedAt.slice(0, 16).replace("T", " ")} UTC${secs ? ` in ${secs} s` : ""}` : `Checked ${meta.generatedAt.slice(0, 10)}`}
-            {" · "}
-            {counts.Tested} tested · {counts.Sourced} sourced · {counts.Uncertain} uncertain
-          </span>
-        </div>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight">{app.name}: getting an OAuth app set up and approved</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">{app.name}: getting an OAuth app set up and approved</h1>
         <p className="mt-1 text-stone-600">
           Provider: {app.provider}
           {app.consoleUrl ? (
@@ -113,24 +155,46 @@ export function GuideView({ guide }: { guide: Guide }) {
             </>
           ) : null}
         </p>
-        {meta.reviewed?.note ? <p className="mt-1 text-sm text-stone-500">Reviewer&apos;s note: {meta.reviewed.note}</p> : null}
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          <ShareBar slug={guide.slug} brief={agentBrief(guide)} />
-          <Link
-            href={`/?run=${encodeURIComponent(app.name)}`}
-            className="rounded-lg bg-stone-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-stone-700"
-          >
-            Run the agent again live
-          </Link>
+        <WrongApp guide={guide} />
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <nav className="flex gap-2 text-sm" aria-label="Guide pages">
+            {TABS.map((t) => (
+              <Link
+                key={t.id}
+                href={`/g/${guide.slug}${t.path}`}
+                aria-current={t.id === tab ? "page" : undefined}
+                className={
+                  t.id === tab
+                    ? "rounded-full bg-stone-900 px-3.5 py-1 font-medium text-white"
+                    : "rounded-full border border-stone-300 bg-white px-3.5 py-1 font-medium text-stone-700 hover:border-emerald-500"
+                }
+              >
+                {t.title}
+              </Link>
+            ))}
+          </nav>
+          <CopyMenu slug={guide.slug} brief={agentBrief(guide)} markdown={guideToMarkdown(guide, PAGE_URL_TOKEN)} urlToken={PAGE_URL_TOKEN} />
         </div>
       </header>
-
       <ModeBanner guide={guide} />
+      {children}
+    </div>
+  );
+}
+
+export function GuideOverview({ guide }: { guide: Guide }) {
+  const chip = chipFor(guide);
+  // The next step is one of the steps; it points to the same reference as that step.
+  const next = guide.steps.find((s) => s.title === guide.nextStep.text || (guide.nextStep.url !== null && s.url === guide.nextStep.url));
+  return (
+    <>
       <VerdictCard guide={guide} />
 
       <section className="rounded-xl border-2 border-emerald-500 bg-emerald-50 p-5">
         <div className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Your next step</div>
-        <p className="mt-1 text-lg font-medium">{guide.nextStep.text}</p>
+        <p className="mt-1 text-lg font-medium">
+          {guide.nextStep.text} {next ? chip(next.claimIds) : null}
+        </p>
         {guide.nextStep.url ? (
           <a
             href={guide.nextStep.url}
@@ -141,45 +205,66 @@ export function GuideView({ guide }: { guide: Guide }) {
             Open it →
           </a>
         ) : null}
+        <p className="mt-3 text-sm">
+          <Link href={`/g/${guide.slug}/steps`} className="font-medium text-emerald-800 underline">
+            See all the steps →
+          </Link>
+        </p>
       </section>
+    </>
+  );
+}
 
-      <ComposioCard guide={guide} />
+export function GuideSteps({ guide }: { guide: Guide }) {
+  const { meta, app } = guide;
+  const chip = chipFor(guide);
+  const email = unblockEmail(guide);
+  const hasSteps = meta.mode !== "evidence_only" && meta.mode !== "not_oauth";
 
-      {meta.mode !== "evidence_only" && meta.mode !== "not_oauth" ? (
-        <Card>
-          <SectionTitle sub="Tick steps off as you go. Each step says who can do it: an agent, you, or nobody (waiting on the provider).">
-            The path, in three stages
-          </SectionTitle>
-          <Ladder slug={guide.slug} stages={guide.stages} steps={guide.steps} gates={guide.gates} claims={guide.claims} sources={guide.sources} />
-        </Card>
-      ) : null}
-
+  return (
+    <>
       {guide.requirements.length ? (
         <Card>
-          <SectionTitle sub="What to have ready before you ask for review.">Requirements and gotchas</SectionTitle>
-          <ul className="space-y-2 text-sm">
+          <SectionTitle>Before you start</SectionTitle>
+          <ul className="space-y-2.5 text-sm">
             {guide.requirements.map((r, i) => (
-              <li key={i} className="flex flex-wrap items-center gap-2">
-                <span className="font-medium">{REQUIREMENT_LABELS[r.kind]}:</span>
-                <span className="text-stone-700">{r.detail}</span>
-                {chip(r.claimIds)}
+              <li key={i} className="flex gap-2.5">
+                <span aria-hidden className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[10px] font-bold text-emerald-700">
+                  ✓
+                </span>
+                <span className="leading-relaxed text-stone-700">
+                  {r.kind !== "other" ? <strong className="font-medium text-stone-900">{REQUIREMENT_LABELS[r.kind]}. </strong> : null}
+                  {r.detail} {chip(r.claimIds)}
+                </span>
               </li>
             ))}
           </ul>
         </Card>
       ) : null}
 
+      {hasSteps ? (
+        <Card>
+          <SectionTitle>The steps</SectionTitle>
+          <Ladder slug={guide.slug} stages={visibleStages(guide)} steps={guide.steps} gates={guide.gates} claims={guide.claims} claimRefs={buildReferences(guide).claim} />
+        </Card>
+      ) : meta.mode === "evidence_only" ? (
+        <FoundText guide={guide} />
+      ) : (
+        <Card>
+          <p className="text-sm text-stone-600">There are no OAuth steps: {app.name} seems to use API keys only.</p>
+        </Card>
+      )}
+
       <Card>
         <SectionTitle>If you get stuck</SectionTitle>
         {guide.blockers.length ? (
-          <ul className="space-y-2 text-sm">
+          <ul className="divide-y divide-stone-100 text-sm">
             {guide.blockers.map((b, i) => (
-              <li key={i}>
-                <div className="flex flex-wrap items-center gap-2">
-                  <strong>{b.problem}</strong>
-                  {chip(b.claimIds)}
-                </div>
-                <p className="text-stone-700">{b.fix}</p>
+              <li key={i} className="py-3 first:pt-0 last:pb-0">
+                <p className="font-medium text-stone-900">{b.problem}</p>
+                <p className="mt-0.5 leading-relaxed text-stone-600">
+                  {b.fix} {chip(b.claimIds)}
+                </p>
               </li>
             ))}
           </ul>
@@ -188,7 +273,7 @@ export function GuideView({ guide }: { guide: Guide }) {
         )}
         {guide.whileWaiting.length ? (
           <>
-            <h3 className="mt-4 font-semibold">While you wait</h3>
+            <h3 className="mt-5 border-t border-stone-100 pt-4 font-semibold">While you wait</h3>
             <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-stone-700">
               {guide.whileWaiting.map((w) => (
                 <li key={w}>{w}</li>
@@ -198,7 +283,7 @@ export function GuideView({ guide }: { guide: Guide }) {
         ) : null}
         {guide.unknowns.length ? (
           <>
-            <h3 className="mt-4 font-semibold">What we could not find out</h3>
+            <h3 className="mt-5 border-t border-stone-100 pt-4 font-semibold">What we could not find out</h3>
             <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-stone-700">
               {guide.unknowns.map((u) => (
                 <li key={u}>{u}</li>
@@ -219,8 +304,35 @@ export function GuideView({ guide }: { guide: Guide }) {
           </details>
         ) : null}
       </Card>
-
-      <EvidenceLedger guide={guide} />
-    </div>
+    </>
   );
+}
+
+/** When the AI couldn't write the steps: the text the agent found, by question, each pointing to its page in References. */
+function FoundText({ guide }: { guide: Guide }) {
+  const refs = buildReferences(guide).source;
+  const passages = guide.meta.evidencePassages ?? [];
+  return (
+    <Card>
+      <SectionTitle>What the agent found</SectionTitle>
+      {passages.length ? (
+        <ul className="divide-y divide-stone-100 border-t border-stone-100">
+          {passages.map((p, i) => (
+            <li key={i} className="py-3">
+              <p className="text-xs font-semibold uppercase tracking-wide text-stone-500">{p.question}</p>
+              <p className="mt-1.5 whitespace-pre-line border-l-2 border-stone-200 pl-3 text-sm leading-relaxed text-stone-600">
+                {p.text} <RefLinks numbers={[refs[p.sourceId]]} base={`/g/${guide.slug}/references`} />
+              </p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-sm text-stone-500">The agent found no useful text on the pages it read.</p>
+      )}
+    </Card>
+  );
+}
+
+export function GuideReferences({ guide }: { guide: Guide }) {
+  return <EvidenceLedger guide={guide} />;
 }

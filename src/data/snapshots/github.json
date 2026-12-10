@@ -1,66 +1,75 @@
 {
   "slug": "github",
-  "fetchedAt": "2026-12-06T11:45:10.996Z",
+  "fetchedAt": "2026-12-10T16:05:54.640Z",
   "sources": {
     "s1": {
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
       "title": "Creating an OAuth app - GitHub Docs",
-      "fetchedAt": "2026-12-06T11:45:11.560Z",
+      "fetchedAt": "2026-12-10T16:05:54.783Z",
       "via": "direct",
       "ok": true,
-      "chars": 2554,
-      "sha256": "b3256e3d735cd0500a192fefc8e858b052b02b53db92a057ad73886226e144fa"
+      "chars": 2707,
+      "sha256": "ba2da55fb5ff0ab5c122e7acb53e2582e57d32ef57a49cd2e58aaffd43dd9db3"
     },
     "s2": {
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
       "title": "Authorizing OAuth apps - GitHub Docs",
-      "fetchedAt": "2026-12-06T11:45:11.667Z",
+      "fetchedAt": "2026-12-10T16:05:54.813Z",
       "via": "direct",
       "ok": true,
-      "chars": 26623,
-      "sha256": "6f8f9d9988ab490a31099cd478164163ecfed829ab02efb18920c4c07e3d0829"
+      "chars": 26776,
+      "sha256": "ca96146af02cc4804f4096ea88bda10200109deb6aa4865558549645413d4a25"
     },
     "s3": {
       "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
       "title": "About OAuth app access restrictions - GitHub Docs",
-      "fetchedAt": "2026-12-06T11:45:11.699Z",
+      "fetchedAt": "2026-12-10T16:05:54.840Z",
       "via": "direct",
       "ok": true,
-      "chars": 4208,
-      "sha256": "67c6332831b3ebc53f70dd0c075c605c9a010c9b17eb9811ef1edfce6a37e3f6"
+      "chars": 4361,
+      "sha256": "3b41190b77d360ba86626566b4b9c59e978a20c24181cb2cbf2ae7cf2316a683"
     },
     "s4": {
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps",
       "title": "Differences between GitHub Apps and OAuth apps - GitHub Docs",
-      "fetchedAt": "2026-12-06T11:45:11.729Z",
+      "fetchedAt": "2026-12-10T16:05:54.868Z",
       "via": "direct",
       "ok": true,
-      "chars": 12451,
-      "sha256": "daca90ad2870bce477a9a010ce8d813ab3cac28906b9afceec14f2d5b1908259"
+      "chars": 12604,
+      "sha256": "e4a3207962210cdad25b859c708945112c7ff69e61e4f647df899587c2960c4e"
     },
     "s5": {
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
       "title": "Scopes for OAuth apps - GitHub Docs",
-      "fetchedAt": "2026-12-06T11:45:11.760Z",
+      "fetchedAt": "2026-12-10T16:05:54.895Z",
       "via": "direct",
       "ok": true,
-      "chars": 8306,
-      "sha256": "e8cb83573a938e9ed42bb6d82f9a5c29ab7b5cd9680585cab7c6dac8cb0fb930"
+      "chars": 8459,
+      "sha256": "4e5cae56334739f666d59fdbc6bf15dd43e2b0474b4a279859e8d8e5c34725e2"
     },
     "s6": {
       "url": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/about-github-marketplace-for-apps",
       "title": "About GitHub Marketplace for apps - GitHub Docs",
-      "fetchedAt": "2026-12-06T11:45:11.783Z",
+      "fetchedAt": "2026-12-10T16:05:54.916Z",
       "via": "direct",
       "ok": true,
-      "chars": 3647,
-      "sha256": "7eb61b419893b48f546a5b5dac2e94fbb0d269ef2d9a903527da5123b73f4277"
+      "chars": 3800,
+      "sha256": "cd132b4332d419ad2de37d394e9719f9decc7376293c7e84ae99c8a9edfc137c"
+    },
+    "s7": {
+      "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+      "title": "White-labeling authentication (/docs/authentication/white-labeling-authentication)",
+      "fetchedAt": "2026-12-10T16:05:55.519Z",
+      "via": "direct",
+      "ok": true,
+      "chars": 41756,
+      "sha256": "faad8b0991ace5122c83371541f21df677843d2ff420db63792ddc03598df490"
     }
   },
   "quotes": {
     "q1": {
       "found": true,
-      "context": "- creating an oauth app - github docs - skip to main content skip to content collapse sidebar expand sidebar creating an oauth app you can create and register an oauth app under your personal account or under any organization you have administrative access to. while creating your oauth app, remember to protect your privacy by only using information you consider public. copy markdown note consider building a github app instead of an oauth app. both oauth apps and github apps use oauth 2.0. oauth apps can o"
+      "context": "- creating an oauth app - github docs - skip to main content skip to content collapse sidebar expand sidebar creating an oauth app you can create and register an oauth app under your personal account or under any organization you have administrative access to. while creating your oauth app, remember to protect your privacy by only using information you consider public. copy markdown copy markdown use with any llm view as markdown (opens in new tab) open page in another tab ask copilot (opens in new tab) o"
     },
     "q2": {
       "found": true,
@@ -102,9 +111,13 @@
       "found": true,
       "context": "the account picker will also appear if the application has a non-http redirect uri or if the user has multiple accounts signed in. cors pre-flight requests (options) are not supported at this time. 2. users are redirected back to your site by github if the user accepts your request, github redirects back to your site with a temporary code in a code parameter as well as the state you provided in the previous step in a state parameter. the temporary code will expire after 10 minutes. if the states don't match, then a third party created the request, and you should abort the process. exchange this code for"
     },
+    "q27": {
+      "found": true,
+      "context": "match: https://oauth.example.com/path match: https://oauth.example.com/path/subdir/other fail: https://example.com/bar fail: https://example.com/ fail: https://example.com:8080/path fail: https://oauth.example.com:8080/path fail: https://example.org when wildcard matching is disabled, the redirect url must exactly match the callback url. you can enable or disable wildcard matching for each callback url in your app's settings. warning enabling wildcard matching can expose your app to security risks, because it allows an attacker to send authorization codes to any subdomain or subdire"
+    },
     "q10": {
       "found": true,
-      "context": " article about oauth app access restrictions organizations can choose which oauth apps have access to their repositories and other resources by enabling oauth app access restrictions. copy markdown in this article about oauth app access restrictions when oauth app access restrictions are enabled, organization members and outside collaborators cannot authorize oauth app access to organization resources. users can request owner approval for oauth apps they'd like to use, and organization owners receive a notification of pending requests. organization owners can choose whether to allow outside collaborators to request access for unapproved oauth apps"
+      "context": "oauth app access restrictions. copy markdown copy markdown use with any llm view as markdown (opens in new tab) open page in another tab ask copilot (opens in new tab) open directly in copilot chat in this article about oauth app access restrictions when oauth app access restrictions are enabled, organization members and outside collaborators cannot authorize oauth app access to organization resources. users can request owner approval for oauth apps they'd like to use, and organization owners receive a notification of pending requests. organization owners can choose whether to allow outside collaborators to request access for unapproved oauth apps"
     },
     "q11": {
       "found": true,
@@ -112,7 +125,7 @@
     },
     "q12": {
       "found": true,
-      "context": "th app access restrictions. copy markdown in this article about oauth app access restrictions when oauth app access restrictions are enabled, organization members and outside collaborators cannot authorize oauth app access to organization resources. users can request owner approval for oauth apps they'd like to use, and organization owners receive a notification of pending requests. organization owners can choose whether to allow outside collaborators to request access for unapproved oauth apps and github apps. for more information, see limiting oauth app and github app access requests and installations. even if you restrict oa"
+      "context": "in new tab) open directly in copilot chat in this article about oauth app access restrictions when oauth app access restrictions are enabled, organization members and outside collaborators cannot authorize oauth app access to organization resources. users can request owner approval for oauth apps they'd like to use, and organization owners receive a notification of pending requests. organization owners can choose whether to allow outside collaborators to request access for unapproved oauth apps and github apps. for more information, see limiting oauth app and github app access requests and installations. even if you restrict oa"
     },
     "q13": {
       "found": true,
@@ -128,7 +141,7 @@
     },
     "q16": {
       "found": true,
-      "context": "-grained permissions, give more control over which repositories the app can access, and use short-lived installation access tokens. copy markdown in this article about github apps and oauth apps in general, github apps are preferred over oauth apps. github apps use fine-grained permissions, give the user more control over which repositories the app can access, and use short-lived installation access tokens. these properties can harden the security of your app by limiting the damage that could be done if your app's credentials were leaked. similar to oauth apps, github apps can still use oauth 2.0 and generate a type of oauth token (called a user access"
+      "context": "rkdown use with any llm view as markdown (opens in new tab) open page in another tab ask copilot (opens in new tab) open directly in copilot chat in this article about github apps and oauth apps in general, github apps are preferred over oauth apps. github apps use fine-grained permissions, give the user more control over which repositories the app can access, and use short-lived installation access tokens. these properties can harden the security of your app by limiting the damage that could be done if your app's credentials were leaked. similar to oauth apps, github apps can still use oauth 2.0 and generate a type of oauth token (called a user access"
     },
     "q20": {
       "found": true,
@@ -142,6 +155,10 @@
       "found": true,
       "context": " can install a third-party build service on your employer's organization, but decide not to grant that build service access to repositories in your personal account. a github app remains installed if the person who set it up leaves the organization. an authorized oauth app has access to all of the user's or organization owner's accessible resources. github apps oauth apps installing a github app grants the app access to a user or organization account's chosen repositories. authorizing an oauth app grants the app access to the user's accessible resources. for example, repositories they can acces"
     },
+    "q28": {
+      "found": true,
+      "context": "lived installation access tokens. copy markdown copy markdown use with any llm view as markdown (opens in new tab) open page in another tab ask copilot (opens in new tab) open directly in copilot chat in this article about github apps and oauth apps in general, github apps are preferred over oauth apps. github apps use fine-grained permissions, give the user more control over which repositories the app can access, and use short-lived installation access tokens. these properties can harden the security of your app by limiting the damage that could b"
+    },
     "q8": {
       "found": true,
       "context": " app instead of an oauth app. github apps use fine-grained permissions instead of scopes, which give you more control over what your app can do. for more information, see differences between github apps and oauth apps and about creating github apps. when setting up an oauth app on github, requested scopes are displayed to the user on the authorization form. note if you're building a github app, you don't provide scopes in your authorization request. for more on this, see authenticating with a github app on behalf of a user. check headers to see what oauth scopes you have, and what the api action accept"
@@ -149,12 +166,24 @@
     "q9": {
       "found": true,
       "context": "ur token has authorized. - x-accepted-oauth-scopes lists the scopes that the action checks for. available scopes name description (no scope) grants read-only access to public information (including user profile info, repository info, and gists) repo grants full access to public and private repositories including read and write access to code, commit statuses, repository invitations, collaborators, deployment statuses, and repository webhooks. note: in addition to repository related resources, the repo scope also grants access to manage organization-owned resources including projects, in"
+    },
+    "q24": {
+      "found": true,
+      "context": "ails, and the scopes your product needs. complete any provider verification or publishing requirements before offering it to customers. 2. register https://backend.composio.dev/api/v3/toolkits/auth/callback as the provider's authorized redirect uri. set this same url explicitly as oauthredirecturi in composio. some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add; don't rely on a default that differs from your provider registration. 3. in the dashboard's auth configs, create an auth config for the toolkit. select oauth2, enable use"
+    },
+    "q25": {
+      "found": true,
+      "context": "gister https://backend.composio.dev/api/v3/toolkits/auth/callback as the provider's authorized redirect uri. set this same url explicitly as oauthredirecturi in composio. some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add; don't rely on a default that differs from your provider registration. 3. in the dashboard's auth configs, create an auth config for the toolkit. select oauth2, enable use your own developer credentials, and enter the client id, client secret, scopes, and redirect uri. copy the resulting ac... id. 4. keep the client s"
+    },
+    "q26": {
+      "found": true,
+      "context": " composio. some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add; don't rely on a default that differs from your provider registration. 3. in the dashboard's auth configs, create an auth config for the toolkit. select oauth2, enable use your own developer credentials, and enter the client id, client secret, scopes, and redirect uri. copy the resulting ac... id. 4. keep the client secret and composio api key on your server. use separate oauth apps and auth configs for environments that need different credentials or redirect uris. for code-based provisioning, see programmatic au"
     }
   },
   "probes": [
     {
       "url": "https://github.com/login/oauth/.well-known/openid-configuration",
-      "checkedAt": "2026-12-06T11:45:11.784Z",
+      "checkedAt": "2026-12-10T16:05:55.529Z",
       "httpStatus": 200,
       "ok": true,
       "authorizationEndpoint": "https://github.com/login/oauth/authorize",

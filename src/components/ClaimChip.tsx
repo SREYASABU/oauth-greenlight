@@ -1,37 +1,37 @@
 /**
- * The little evidence label next to every statement in a guide.
- * Click it to see the exact words the claim rests on and where they came from.
+ * What follows a statement: how we know it (Tested, Sourced or Uncertain) and
+ * "[n]", a link to the page or check it comes from on the References page.
+ * Hover the label to read the exact words the statement rests on.
  */
-import type { Claim, Source } from "@/lib/schema/guide";
-import { EvidenceBadge } from "./ui";
+import { evidenceGroup, type Claim } from "@/lib/schema/guide";
+import { EVIDENCE_DOT } from "./ui";
 
-export function ClaimChip({ claim, source }: { claim: Claim | undefined; source?: Source }) {
+export function ClaimChip({ claim, refNo, base }: { claim: Claim | undefined; refNo?: number; base: string }) {
   if (!claim) return null;
+  const group = evidenceGroup(claim.status);
+  const tip = claim.quote ? `“${claim.quote.length > 240 ? `${claim.quote.slice(0, 240)}…` : claim.quote}”` : "No source text backs this statement.";
   return (
-    <details className="group inline-block align-middle">
-      <summary className="inline-flex items-center gap-1" title="Show the evidence">
-        <EvidenceBadge status={claim.status} />
-        <span className="text-[11px] text-stone-400 group-open:hidden">evidence</span>
-      </summary>
-      <div className="mt-2 max-w-xl rounded-lg border border-stone-200 bg-stone-50 p-3 text-xs leading-relaxed text-stone-700">
-        {claim.quote ? (
-          <blockquote className="border-l-2 border-stone-300 pl-2 italic">“{claim.quote}”</blockquote>
-        ) : (
-          <p className="italic text-stone-500">No source text backs this statement.</p>
-        )}
-        {source ? (
-          <p className="mt-2">
-            <a href={source.url} target="_blank" rel="noreferrer" className="font-medium text-stone-900 underline">
-              {source.title}
-            </a>{" "}
-            <span className="text-stone-500">
-              · {source.publisher === "official" ? "provider's own site" : "third-party site"} · read {source.fetchedAt.slice(0, 10)}
-              {claim.quoteCheck === "found" ? " · quote found on the saved page" : ""}
-            </span>
-          </p>
-        ) : null}
-        {claim.note ? <p className="mt-2 text-amber-800">{claim.note}</p> : null}
-      </div>
-    </details>
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap align-baseline text-[11px] font-normal text-stone-500">
+      <span title={tip} className="inline-flex cursor-help items-center gap-1">
+        <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${EVIDENCE_DOT[group]}`} />
+        {group}
+      </span>
+      <RefLinks numbers={refNo ? [refNo] : []} base={base} />
+    </span>
+  );
+}
+
+/** "[3][5]": links to entries on the References page. */
+export function RefLinks({ numbers, base }: { numbers: (number | undefined)[]; base: string }) {
+  const list = [...new Set(numbers.filter((n): n is number => typeof n === "number"))].sort((a, b) => a - b);
+  if (list.length === 0) return null;
+  return (
+    <span className="whitespace-nowrap align-baseline text-[11px] font-normal tabular-nums text-stone-500">
+      {list.map((n) => (
+        <a key={n} href={`${base}#ref-${n}`} title="See this on the References page" className="hover:text-stone-900">
+          [{n}]
+        </a>
+      ))}
+    </span>
   );
 }

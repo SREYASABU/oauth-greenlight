@@ -39,6 +39,12 @@
       "url": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/about-github-marketplace-for-apps",
       "title": "About GitHub Marketplace for apps (GitHub Docs)",
       "publisher": "official"
+    },
+    {
+      "id": "s7",
+      "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+      "title": "White-labeling authentication (Composio Docs)",
+      "publisher": "third_party"
     }
   ],
   "quotes": [
@@ -156,6 +162,31 @@
       "id": "q23",
       "sourceId": "s4",
       "text": "An authorized OAuth app has access to all of the user's or organization owner's accessible resources."
+    },
+    {
+      "id": "q24",
+      "sourceId": "s7",
+      "text": "Set this same URL explicitly as oauth_redirect_uri in Composio."
+    },
+    {
+      "id": "q25",
+      "sourceId": "s7",
+      "text": "don't rely on a default that differs from your provider registration"
+    },
+    {
+      "id": "q26",
+      "sourceId": "s7",
+      "text": "enable Use your own developer credentials, and enter the client ID, client secret, scopes, and redirect URI"
+    },
+    {
+      "id": "q27",
+      "sourceId": "s2",
+      "text": "When wildcard matching is disabled, the redirect URL must exactly match the callback URL."
+    },
+    {
+      "id": "q28",
+      "sourceId": "s4",
+      "text": "In general, GitHub Apps are preferred over OAuth apps."
     }
   ],
   "attempts": [
@@ -292,10 +323,11 @@
         "stage": 1,
         "kind": "set_redirect_uri",
         "title": "Add Composio's callback under Redirect URIs",
-        "detail": "Enter https://backend.composio.dev/api/v3/toolkits/auth/callback. Leave 'Allow wildcard matching' off. You can add up to 10 redirect URIs if you also need your own.",
+        "detail": "Enter https://backend.composio.dev/api/v3/toolkits/auth/callback. Leave 'Allow wildcard matching' off, so the address must match exactly. You can add up to 10 redirect URIs if you also need your own.",
         "url": null,
         "cite": [
           "q4",
+          "q27",
           "a2"
         ]
       },
@@ -315,11 +347,14 @@
         "stage": 1,
         "kind": "copy_credentials",
         "title": "Generate a client secret and paste the client ID and secret into Composio",
-        "detail": "On the app's page click 'Generate a new client secret'; no secret exists before that. Create a Composio auth config for GitHub with 'Use your own developer credentials'. The secret goes there and nowhere else.",
+        "detail": "On the app's page click 'Generate a new client secret'; no secret exists before that. In Composio, create an auth config for GitHub, turn on 'Use your own developer credentials', and enter the client ID, the secret and the same callback URL as the redirect URI. Set it yourself: some Composio toolkits default to an older callback, which would not match the one you registered. The secret goes there and nowhere else.",
         "url": null,
         "cite": [
-          "q7",
-          "a4"
+          "a4",
+          "q26",
+          "q24",
+          "q25",
+          "q7"
         ]
       },
       {
@@ -331,6 +366,7 @@
         "cite": [
           "q8",
           "q9",
+          "q26",
           "a5"
         ]
       },
@@ -358,6 +394,7 @@
         "kind": "other",
         "detail": "GitHub recommends GitHub Apps over OAuth apps because they use fine-grained permissions. An OAuth app gets everything the user can reach, limited only by scopes.",
         "cite": [
+          "q28",
           "q16",
           "q23"
         ]
@@ -377,6 +414,15 @@
         "cite": [
           "q12",
           "q10"
+        ]
+      },
+      {
+        "problem": "GitHub shows a redirect error when a user tries to connect.",
+        "fix": "The redirect URI in your Composio auth config must exactly match one registered on GitHub. Set it to https://backend.composio.dev/api/v3/toolkits/auth/callback yourself rather than trusting the default.",
+        "cite": [
+          "q27",
+          "q24",
+          "q25"
         ]
       },
       {

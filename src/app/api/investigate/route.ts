@@ -18,7 +18,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 function errorEvent(err: unknown): ProgressEvent {
   if (err instanceof NotAnAppError) return { type: "error", code: "not_an_app", message: err.message };
-  if (err instanceof NoModelAvailableError) return { type: "error", code: "ai_limit", message: `The free AI limit was reached before the agent could start. Saved guides still work. (${err.message})` };
+  if (err instanceof NoModelAvailableError) return { type: "error", code: "ai_limit", message: "The free AI models are busy or out of quota right now. Saved guides still work, so try again in a few minutes." };
   if (err instanceof SearchUnavailableError) return { type: "error", code: "search_limit", message: `Web search is unavailable right now: ${err.message}` };
   return { type: "error", code: "failed", message: "Something went wrong during the run. Please try again." };
 }

@@ -24,10 +24,10 @@ const TIER_STYLE: Record<number, string> = {
   5: "bg-red-100 text-red-800",
 };
 
+/** One difficulty tag: the hardest case (tier.max). */
 export function TierBadge({ tier }: { tier: { min: number; max: number } | null }) {
-  if (!tier) return <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-stone-600">Not rated</span>;
-  const label = tier.min === tier.max ? TIER_LABELS[tier.min] : `${TIER_LABELS[tier.min]} → ${TIER_LABELS[tier.max]}`;
-  return <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${TIER_STYLE[tier.max]}`}>{label}</span>;
+  if (!tier) return <span className="whitespace-nowrap rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-stone-600">Not rated</span>;
+  return <span className={`whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ${TIER_STYLE[tier.max]}`}>{TIER_LABELS[tier.max]}</span>;
 }
 
 const GROUP_STYLE = {
@@ -35,6 +35,23 @@ const GROUP_STYLE = {
   Sourced: "bg-emerald-50 text-emerald-800 border-emerald-200",
   Uncertain: "bg-amber-50 text-amber-800 border-amber-200",
 } as const;
+
+/** The coloured dot for each evidence group (Tested, Sourced, Uncertain), shown in the small labels. */
+export const EVIDENCE_DOT = { Tested: "bg-sky-500", Sourced: "bg-emerald-500", Uncertain: "bg-amber-500" } as const;
+
+/** "6 Dec 2026" from an ISO date. */
+export function shortDate(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+}
+
+/** "docs.github.com" from a URL. */
+export function hostOf(url: string): string {
+  try {
+    return new URL(url).host.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
 
 const STATUS_WORD: Record<EvidenceStatus, string> = {
   attempted: "Tested by hand",

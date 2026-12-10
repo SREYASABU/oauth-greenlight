@@ -32,7 +32,7 @@ The biggest problem was speed, not content.
 
 ## The live agent against the library
 
-We also ran the agent on the four library apps and compared each result with the library guide. The full comparison is on the site's "What we checked" page. In short: it found the main gate and the console link for all four, but marked optional reviews as required for Slack and Gmail, and missed nuances outside the main setup pages (Gmail's 7-day testing expiry, the composio.dev domain trap).
+We also ran the agent on the four library apps and compared each result with the library guide. The full comparison is in `src/data/audit.json`. In short: it found the main gate and the console link for all four, but marked optional reviews as required for Slack and Gmail, and missed nuances outside the main setup pages (Gmail's 7-day testing expiry, the composio.dev domain trap).
 
 The first LinkedIn run named **Microsoft** as the provider, because LinkedIn's API docs are hosted on learn.microsoft.com. Its searches then drifted to Microsoft 365 consent articles and it missed every LinkedIn review (difficulty 1–1). The identify step now separates the company whose console issues the app from the site hosting its docs; the second run found the Community Management review and rated LinkedIn 1–4, like the library.
 

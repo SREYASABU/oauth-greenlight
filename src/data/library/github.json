@@ -18,7 +18,7 @@
   "ownTeamShortcut": {
     "text": "Register the app under your organisation instead of your personal account. When access restrictions are on, apps the organisation owns get access to its resources automatically, so your own team needs no approval.",
     "claimIds": [
-      "c16"
+      "c17"
     ]
   },
   "stages": [
@@ -134,7 +134,7 @@
       "stage": 1,
       "kind": "set_redirect_uri",
       "title": "Add Composio's callback under Redirect URIs",
-      "detail": "Enter https://backend.composio.dev/api/v3/toolkits/auth/callback. Leave 'Allow wildcard matching' off. You can add up to 10 redirect URIs if you also need your own.",
+      "detail": "Enter https://backend.composio.dev/api/v3/toolkits/auth/callback. Leave 'Allow wildcard matching' off, so the address must match exactly. You can add up to 10 redirect URIs if you also need your own.",
       "url": null,
       "actor": "agent",
       "handoffReason": null,
@@ -170,7 +170,7 @@
       "stage": 1,
       "kind": "copy_credentials",
       "title": "Generate a client secret and paste the client ID and secret into Composio",
-      "detail": "On the app's page click 'Generate a new client secret'; no secret exists before that. Create a Composio auth config for GitHub with 'Use your own developer credentials'. The secret goes there and nowhere else.",
+      "detail": "On the app's page click 'Generate a new client secret'; no secret exists before that. In Composio, create an auth config for GitHub, turn on 'Use your own developer credentials', and enter the client ID, the secret and the same callback URL as the redirect URI. Set it yourself: some Composio toolkits default to an older callback, which would not match the one you registered. The secret goes there and nowhere else.",
       "url": null,
       "actor": "you",
       "handoffReason": "The client secret should go straight into your secret store, not through an agent",
@@ -252,17 +252,24 @@
       ]
     },
     {
+      "problem": "GitHub shows a redirect error when a user tries to connect.",
+      "fix": "The redirect URI in your Composio auth config must exactly match one registered on GitHub. Set it to https://backend.composio.dev/api/v3/toolkits/auth/callback yourself rather than trusting the default.",
+      "claimIds": [
+        "c14"
+      ]
+    },
+    {
       "problem": "The agent suddenly loses access to a repository.",
       "fix": "A GitHub token only reaches what the user can reach, and GitHub does not tell your app when that changes. Ask the user to check their access, then reconnect.",
       "claimIds": [
-        "c14"
+        "c15"
       ]
     },
     {
       "problem": "Heavy users hit rate limits.",
       "fix": "Each token uses that user's own limit of 5,000 requests an hour. GitHub grants increases per OAuth app, which is one reason to have your own.",
       "claimIds": [
-        "c15"
+        "c16"
       ]
     }
   ],
@@ -276,7 +283,7 @@
       "max": 2
     },
     "tierReasons": [
-      "Moderate: Organisation owner approval, each customer's admin must allow it (only for organisations with OAuth app access restrictions on, which is the default for new organisations.)",
+      "Fairly easy: Organisation owner approval, each customer's admin must allow it (only for organisations with OAuth app access restrictions on, which is the default for new organisations.)",
       "Easy: No review to register or use the app, no review needed"
     ],
     "handsOnMinutes": {
@@ -338,7 +345,7 @@
     },
     {
       "id": "c5",
-      "text": "Add Composio's callback under Redirect URIs: Enter https://backend.composio.dev/api/v3/toolkits/auth/callback. Leave 'Allow wildcard matching' off. You can add up to 10 redirect URIs if you also need your own.",
+      "text": "Add Composio's callback under Redirect URIs: Enter https://backend.composio.dev/api/v3/toolkits/auth/callback. Leave 'Allow wildcard matching' off, so the address must match exactly. You can add up to 10 redirect URIs if you also need your own.",
       "status": "attempted",
       "sourceId": null,
       "quote": "Hand test, 2026-12-07: the form requires Application name and Homepage URL; the description is optional. Callback URLs go under 'Redirect URIs' ('You may add up to 10 redirect URIs'), each with an 'Allow wildcard matching' box that is off by default.",
@@ -356,7 +363,7 @@
     },
     {
       "id": "c7",
-      "text": "Generate a client secret and paste the client ID and secret into Composio: On the app's page click 'Generate a new client secret'; no secret exists before that. Create a Composio auth config for GitHub with 'Use your own developer credentials'. The secret goes there and nowhere else.",
+      "text": "Generate a client secret and paste the client ID and secret into Composio: On the app's page click 'Generate a new client secret'; no secret exists before that. In Composio, create an auth config for GitHub, turn on 'Use your own developer credentials', and enter the client ID, the secret and the same callback URL as the redirect URI. Set it yourself: some Composio toolkits default to an older callback, which would not match the one you registered. The secret goes there and nowhere else.",
       "status": "attempted",
       "sourceId": null,
       "quote": "Hand test, 2026-12-07: the new app's page shows the client ID and a 'Generate a new client secret' button. No secret exists until you click it.",
@@ -395,7 +402,7 @@
       "text": "GitHub recommends GitHub Apps over OAuth apps because they use fine-grained permissions. An OAuth app gets everything the user can reach, limited only by scopes.",
       "status": "official",
       "sourceId": "s4",
-      "quote": "GitHub Apps use fine-grained permissions, give the user more control over which repositories the app can access, and use short-lived installation access tokens.",
+      "quote": "In general, GitHub Apps are preferred over OAuth apps.",
       "quoteCheck": "found",
       "note": null
     },
@@ -419,6 +426,15 @@
     },
     {
       "id": "c14",
+      "text": "GitHub shows a redirect error when a user tries to connect. Fix: The redirect URI in your Composio auth config must exactly match one registered on GitHub. Set it to https://backend.composio.dev/api/v3/toolkits/auth/callback yourself rather than trusting the default.",
+      "status": "official",
+      "sourceId": "s2",
+      "quote": "When wildcard matching is disabled, the redirect URL must exactly match the callback URL.",
+      "quoteCheck": "found",
+      "note": null
+    },
+    {
+      "id": "c15",
       "text": "The agent suddenly loses access to a repository. Fix: A GitHub token only reaches what the user can reach, and GitHub does not tell your app when that changes. Ask the user to check their access, then reconnect.",
       "status": "official",
       "sourceId": "s4",
@@ -427,7 +443,7 @@
       "note": null
     },
     {
-      "id": "c15",
+      "id": "c16",
       "text": "Heavy users hit rate limits. Fix: Each token uses that user's own limit of 5,000 requests an hour. GitHub grants increases per OAuth app, which is one reason to have your own.",
       "status": "official",
       "sourceId": "s4",
@@ -436,7 +452,7 @@
       "note": null
     },
     {
-      "id": "c16",
+      "id": "c17",
       "text": "Register the app under your organisation instead of your personal account. When access restrictions are on, apps the organisation owns get access to its resources automatically, so your own team needs no approval.",
       "status": "official",
       "sourceId": "s3",
@@ -445,7 +461,7 @@
       "note": null
     },
     {
-      "id": "c17",
+      "id": "c18",
       "text": "The provider publishes its OAuth endpoints.",
       "status": "probed",
       "sourceId": null,
@@ -454,7 +470,7 @@
       "note": null
     },
     {
-      "id": "c18",
+      "id": "c19",
       "text": "Automatic client registration is not advertised, so expect a person to create the app in the developer console.",
       "status": "probed",
       "sourceId": null,
@@ -469,7 +485,7 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
       "title": "Creating an OAuth app (GitHub Docs)",
       "publisher": "official",
-      "fetchedAt": "2026-12-06T11:45:11.560Z",
+      "fetchedAt": "2026-12-10T16:05:54.783Z",
       "via": "direct",
       "readOk": true
     },
@@ -478,7 +494,7 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
       "title": "Authorizing OAuth apps (GitHub Docs)",
       "publisher": "official",
-      "fetchedAt": "2026-12-06T11:45:11.667Z",
+      "fetchedAt": "2026-12-10T16:05:54.813Z",
       "via": "direct",
       "readOk": true
     },
@@ -487,7 +503,7 @@
       "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
       "title": "About OAuth app access restrictions (GitHub Docs)",
       "publisher": "official",
-      "fetchedAt": "2026-12-06T11:45:11.699Z",
+      "fetchedAt": "2026-12-10T16:05:54.840Z",
       "via": "direct",
       "readOk": true
     },
@@ -496,7 +512,7 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps",
       "title": "Differences between GitHub Apps and OAuth apps (GitHub Docs)",
       "publisher": "official",
-      "fetchedAt": "2026-12-06T11:45:11.729Z",
+      "fetchedAt": "2026-12-10T16:05:54.868Z",
       "via": "direct",
       "readOk": true
     },
@@ -505,7 +521,7 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
       "title": "Scopes for OAuth apps (GitHub Docs)",
       "publisher": "official",
-      "fetchedAt": "2026-12-06T11:45:11.760Z",
+      "fetchedAt": "2026-12-10T16:05:54.895Z",
       "via": "direct",
       "readOk": true
     },
@@ -514,7 +530,16 @@
       "url": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/about-github-marketplace-for-apps",
       "title": "About GitHub Marketplace for apps (GitHub Docs)",
       "publisher": "official",
-      "fetchedAt": "2026-12-06T11:45:11.783Z",
+      "fetchedAt": "2026-12-10T16:05:54.916Z",
+      "via": "direct",
+      "readOk": true
+    },
+    {
+      "id": "s7",
+      "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+      "title": "White-labeling authentication (Composio Docs)",
+      "publisher": "third_party",
+      "fetchedAt": "2026-12-10T16:05:55.519Z",
       "via": "direct",
       "readOk": true
     }
@@ -522,7 +547,7 @@
   "probes": [
     {
       "url": "https://github.com/login/oauth/.well-known/openid-configuration",
-      "checkedAt": "2026-12-06T11:45:11.784Z",
+      "checkedAt": "2026-12-10T16:05:55.529Z",
       "httpStatus": 200,
       "ok": true,
       "authorizationEndpoint": "https://github.com/login/oauth/authorize",
@@ -539,7 +564,7 @@
   "meta": {
     "origin": "library",
     "mode": "full",
-    "generatedAt": "2026-12-06T11:45:10.996Z",
+    "generatedAt": "2026-12-10T16:05:54.640Z",
     "reviewed": null,
     "model": null,
     "durationMs": null,

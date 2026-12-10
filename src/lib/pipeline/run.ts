@@ -12,7 +12,7 @@ import { SYNTH_INSTRUCTIONS, synthPrompt, type Identity } from "@/lib/llm/prompt
 import { DraftSchema, type Draft, type EvidenceItem } from "@/lib/schema/draft";
 import type { Guide } from "@/lib/schema/guide";
 import { QUESTIONS } from "@/lib/research/passages";
-import { officialDomains, parseUserInput, slugify } from "@/lib/research/urls";
+import { hostOf, officialDomains, parseUserInput, registrableDomain, slugify } from "@/lib/research/urls";
 import { lookupComposio } from "@/lib/composio";
 import { finalize } from "./finalize";
 import { followUp, gather, identify, type Evidence } from "./gather";
@@ -46,7 +46,7 @@ function evidenceOnlyGuide(identity: Identity, ev: Evidence, slug: string, base:
     docsUrl: ev.sources.find((s) => s.publisher === "official" && s.readOk)?.url ?? null,
     authModel: "unknown",
     summary:
-      "The AI writing step was unavailable (free usage limits were reached), so this page shows the raw evidence the agent gathered, grouped by question. Nothing below has been interpreted.",
+      "The AI writing step was unavailable (the free AI models were busy or out of quota), so this page shows the raw evidence the agent gathered, grouped by question. Nothing below has been interpreted.",
     ownTeamShortcutText: null,
     ownTeamShortcutCite: [],
     stages: [],
@@ -65,6 +65,19 @@ function evidenceOnlyGuide(identity: Identity, ev: Evidence, slug: string, base:
     ev.passages.filter((p) => p.questions.includes(q.id)).slice(0, 2).map((p) => ({ question: q.label, sourceId: p.sourceId, text: p.text })),
   );
   return { ...guide, meta: { ...guide.meta, mode: "evidence_only", evidencePassages } };
+}
+
+/** Which app the agent took the search to mean, and what else it could have meant ("Not the app you meant?"). */
+export function identifiedAs(rawInput: string, identity: Identity): NonNullable<Guide["meta"]["identified"]> {
+  const same = (name: string) => name.trim().toLowerCase() === identity.productName.trim().toLowerCase();
+  const alternatives = identity.candidates
+    .filter((c) => c.name && !same(c.name))
+    .map((c) => {
+      const host = hostOf(/^https?:\/\//i.test(c.domain) ? c.domain : `https://${c.domain}`);
+      return { name: c.name.slice(0, 80), domain: host ? registrableDomain(host) : "", description: c.description.slice(0, 120) };
+    })
+    .slice(0, 3);
+  return { input: rawInput.trim().slice(0, 80), description: identity.productDescription.slice(0, 120), alternatives };
 }
 
 export async function investigate(rawInput: string, emit: (e: ProgressEvent) => void, opts: { choice?: string } = {}): Promise<Guide | null> {
@@ -87,7 +100,9 @@ export async function investigate(rawInput: string, emit: (e: ProgressEvent) => 
     emit({ type: "candidates", candidates: identity.candidates.slice(0, 3) });
     return null;
   }
-  emit({ type: "step", step: "identify", status: "done", detail: `${identity.productName} (OAuth apps from ${identity.providerName}, ${identity.providerDomain})` });
+  const what = identity.productDescription ? `, ${identity.productDescription}` : "";
+  emit({ type: "step", step: "identify", status: "done", detail: `${identity.productName}${what} (OAuth apps from ${identity.providerName}, ${identity.providerDomain})` });
+  const identified = identifiedAs(rawInput, identity);
 
   // 2. Gather
   emit({ type: "step", step: "gather", status: "running" });
@@ -134,12 +149,13 @@ export async function investigate(rawInput: string, emit: (e: ProgressEvent) => 
   } catch (err) {
     if (err instanceof NoModelAvailableError) {
       log(err.message);
-      emit({ type: "step", step: "write", status: "failed", detail: "AI limit reached; showing raw evidence instead" });
-      return evidenceOnlyGuide(identity, ev, slug, base, runLog, started);
+      emit({ type: "step", step: "write", status: "failed", detail: "AI busy or out of quota; showing raw evidence instead" });
+      const raw = evidenceOnlyGuide(identity, ev, slug, base, runLog, started);
+      return { ...raw, meta: { ...raw.meta, identified } };
     }
     throw err;
   }
-  emit({ type: "step", step: "write", status: "done", detail: `Draft written by ${model}` });
+  emit({ type: "step", step: "write", status: "done", detail: "Draft written" });
 
   // 5. Check
   emit({ type: "step", step: "check", status: "running" });
@@ -154,5 +170,5 @@ export async function investigate(rawInput: string, emit: (e: ProgressEvent) => 
     type: "step", step: "check", status: "done",
     detail: `${guide.claims.length} claims: ${counts.probed ?? 0} probed, ${(counts.official ?? 0) + (counts.third_party ?? 0)} sourced, ${counts.uncertain ?? 0} uncertain`,
   });
-  return guide;
+  return { ...guide, meta: { ...guide.meta, identified } };
 }

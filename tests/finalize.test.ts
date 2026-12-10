@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { finalize, type FinalizeInput } from "@/lib/pipeline/finalize";
+import { finalize, onlySomeApps, type FinalizeInput } from "@/lib/pipeline/finalize";
 import type { Draft, EvidenceItem } from "@/lib/schema/draft";
 import type { Source } from "@/lib/schema/guide";
 
@@ -33,7 +33,7 @@ const draft: Draft = {
 };
 
 const evidence: EvidenceItem[] = [
-  { id: "p1", kind: "passage", sourceId: "s1", text: "Review takes up to 10 business days.", found: true },
+  { id: "p1", kind: "passage", sourceId: "s1", text: "All apps must pass review, which takes up to 10 business days.", found: true },
   { id: "p2", kind: "passage", sourceId: "s2", text: "Click New app to create an app.", found: true },
   { id: "q1", kind: "quote", sourceId: "s1", text: "You must provide a privacy policy.", found: false },
 ];
@@ -98,5 +98,56 @@ describe("finalize", () => {
     expect(added.url).toBe("https://docs.example.com/oauth"); // no console found, so the docs
     expect(g.claims.find((c) => c.id === added.claimIds[0])!.status).toBe("uncertain");
     expect(g.nextStep).toEqual({ text: added.title, url: "https://docs.example.com/oauth" });
+  });
+});
+
+describe("reviews count as every app only if a cited page says so", () => {
+  const review = (title: string, appliesWhen: string, conditional = false) => ({ kind: "marketplace_review", title, appliesWhen, conditional });
+
+  it("keeps 'every app' when the page says all apps need it", () => {
+    expect(onlySomeApps(review("App review", "Before other workspaces can install it"), ["All apps must be reviewed before they can be installed."])).toBe(false);
+    expect(onlySomeApps(review("Production review", "Before going live"), ["To get production keys, complete the app assessment."])).toBe(false);
+  });
+
+  it("switches to 'some apps' when the page does not say so", () => {
+    expect(onlySomeApps(review("App review", "Before other workspaces can install it"), ["Review takes up to 10 business days."])).toBe(true);
+    // "All apps that ..." describes some apps, not all of them.
+    expect(onlySomeApps(review("Verification", "Before launch"), ["All apps that request restricted scopes must be verified."])).toBe(true);
+  });
+
+  it("switches to 'some apps' when the review's own trigger is optional", () => {
+    expect(onlySomeApps(review("Slack Marketplace review", "To be listed"), ["All apps must be reviewed."])).toBe(true);
+    expect(onlySomeApps(review("Verification", "If you request sensitive scopes"), ["All apps must be verified."])).toBe(true);
+  });
+
+  it("never touches limits that are not reviews, or what the writer already marked as some apps", () => {
+    expect(onlySomeApps({ kind: "user_threshold", title: "Testing mode", appliesWhen: "Every app starts here", conditional: false }, [])).toBe(false);
+    expect(onlySomeApps(review("App review", "Always", true), ["All apps must be reviewed."])).toBe(true);
+  });
+
+  it("explains the change on the claim", () => {
+    const optional = { ...draft, gates: [{ ...draft.gates[0], title: "Marketplace review", appliesWhen: "To be listed in the Marketplace" }] };
+    const g = finalize({ ...input, draft: optional });
+    expect(g.gates[0].conditional).toBe(true);
+    expect(g.claims.find((c) => c.id === g.gates[0].claimIds[0])!.note).toContain("only for some apps");
+  });
+});
+
+describe("live probes", () => {
+  const probe = (url: string, auth: string) => ({
+    url, checkedAt: "2026-12-10", httpStatus: 200, ok: true, authorizationEndpoint: auth,
+    tokenEndpoint: "https://accounts.example.com/api/token", registrationEndpoint: null, pkceMethods: ["S256"], grantTypes: [],
+  });
+  it("lists each probed fact once when two metadata documents agree", () => {
+    const guide = finalize({
+      ...input,
+      probes: [
+        probe("https://accounts.example.com/.well-known/openid-configuration", "https://accounts.example.com/oauth2/v2/auth"),
+        probe("https://accounts.example.com/.well-known/oauth-authorization-server", "https://accounts.example.com/authorize"),
+      ],
+    });
+    const probed = guide.claims.filter((c) => c.status === "probed").map((c) => c.text);
+    expect(probed).toHaveLength(2);
+    expect(new Set(probed).size).toBe(2);
   });
 });

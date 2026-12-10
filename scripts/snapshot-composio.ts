@@ -16,7 +16,7 @@ const PRICING_URL = "https://composio.dev/pricing.md";
 const OUT = path.join(process.cwd(), "src/data/composio.json");
 
 async function get(url: string): Promise<string> {
-  const res = await fetch(url, { headers: { "user-agent": "oauth-greenlight/1.0 (research script)" } });
+  const res = await fetch(url, { headers: { "user-agent": "oauth-setup-guide/1.0 (research script)" } });
   if (!res.ok) throw new Error(`${url} returned HTTP ${res.status}`);
   return res.text();
 }

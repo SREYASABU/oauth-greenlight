@@ -18,7 +18,8 @@ interface ModelChoice {
 }
 
 /** Free Gemini models, best first. Override with GEMINI_MODELS in .env.local. */
-const DEFAULT_GEMINI = "gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-2.5-flash-lite";
+// gemini-2.5-flash-lite was dropped on 2026-12-10: it answers "not available" (404) to this key.
+const DEFAULT_GEMINI = "gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite";
 const DEFAULT_GROQ = "openai/gpt-oss-120b";
 
 export class NoModelAvailableError extends Error {}

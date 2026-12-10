@@ -39,9 +39,12 @@ export function libraryGuide(slug: string): Guide | null {
 }
 
 export async function saveLiveGuide(guide: Guide): Promise<void> {
+  // A raw-evidence page (the AI was over its free limit) is saved so its link works, but it
+  // doesn't become the app's latest guide: the next visitor should get a fresh run, not this page.
+  const isLatest = guide.meta.mode !== "evidence_only";
   if (redis) {
     await redis.set(`guide:${guide.slug}`, guide);
-    await redis.set(`latest:${guide.baseSlug}`, guide.slug);
+    if (isLatest) await redis.set(`latest:${guide.baseSlug}`, guide.slug);
     await redis.lrem("recent", 0, guide.slug);
     await redis.lpush("recent", guide.slug);
     await redis.ltrim("recent", 0, RECENT_MAX - 1);
@@ -49,7 +52,7 @@ export async function saveLiveGuide(guide: Guide): Promise<void> {
   }
   await writeLocal(`guides/${guide.slug}.json`, guide);
   const index = (await readLocal<{ latest: Record<string, string>; recent: string[] }>("index.json")) ?? { latest: {}, recent: [] };
-  index.latest[guide.baseSlug] = guide.slug;
+  if (isLatest) index.latest[guide.baseSlug] = guide.slug;
   index.recent = [guide.slug, ...index.recent.filter((s) => s !== guide.slug)].slice(0, RECENT_MAX);
   await writeLocal("index.json", index);
 }

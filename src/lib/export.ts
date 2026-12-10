@@ -6,7 +6,7 @@
  *  - an email to the provider's developer support, built from the questions
  *    the evidence could not answer.
  */
-import { evidenceGroup, type Claim, type Guide } from "@/lib/schema/guide";
+import { evidenceGroup, visibleStages, type Claim, type Guide } from "@/lib/schema/guide";
 import { TIER_LABELS } from "@/lib/scoring/tier";
 import { COMPOSIO_CALLBACK_URL } from "@/lib/composio";
 
@@ -15,10 +15,10 @@ export function range(r: { min: number; max: number } | null, unit: string, unkn
   return r.min === r.max ? `${r.min} ${unit}` : `${r.min}–${r.max} ${unit}`;
 }
 
+/** One word for difficulty: the hardest case (tier.max). "Why this rating?" says when it's easier. */
 export function tierText(g: Guide): string {
   const t = g.verdict.tier;
-  if (!t) return "Not rated";
-  return t.min === t.max ? TIER_LABELS[t.min] : `${TIER_LABELS[t.min]} to ${TIER_LABELS[t.max]}`;
+  return t ? TIER_LABELS[t.max] : "Not rated";
 }
 
 export function minutesText(m: { min: number; max: number }): string {
@@ -64,7 +64,7 @@ export function guideToMarkdown(g: Guide, pageUrl: string): string {
     );
   }
   if (g.ownTeamShortcut) lines.push(`**Only your own team?** ${g.ownTeamShortcut.text}`, "");
-  for (const stage of g.stages) {
+  for (const stage of visibleStages(g)) {
     lines.push(`## Stage ${stage.stage}: ${stage.title}`, "");
     lines.push(`${stage.outcome}${stage.limits ? ` Limits: ${stage.limits}` : ""}`, "");
     for (const s of g.steps.filter((x) => x.stage === stage.stage)) {

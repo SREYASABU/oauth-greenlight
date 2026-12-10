@@ -1,4 +1,4 @@
-# OAuth Greenlight
+# OAuth Setup Guide
 
 Type an app name or website. Get a guide to setting up its OAuth app and getting it approved.
 
@@ -6,8 +6,7 @@ Type an app name or website. Get a guide to setting up its OAuth app and getting
 
 | What | Link |
 | --- | --- |
-| Live site (try the live agent with any app name) | https://oauth-greenlight-nine.vercel.app |
-| What I checked, fixed and couldn't verify | https://oauth-greenlight-nine.vercel.app/audit |
+| Live site (try the live agent with any app name) | https://oauth-setup-guide-app.vercel.app |
 | My proposal: a problem the brief doesn't mention | [docs/PROPOSAL.md](docs/PROPOSAL.md) |
 
 ## The problem
@@ -50,10 +49,9 @@ I picked 4 apps that are hard in different ways:
 
 ### 3. What every guide shows
 
-- **Verdict:** difficulty (a range from Easy to Very hard), hands-on time, and approval wait.
+- **Verdict:** difficulty (one level from Easy to Very hard, for the hardest case), hands-on time, and approval wait.
 - **What you need** before you start, and the gotchas.
 - **Steps**, each marked agent, you or waiting on the provider, with the reason a person has to step in.
-- **Start-by planner:** put in your user numbers and it gives the date to apply for your own OAuth app. That way approval lands before you pass the monthly allowance of Composio's shared app, and fewer users have to reconnect when you switch.
 - **Agent brief:** text you can copy into your own agent.
 - **Email to the provider:** ready to send, asking about anything still unclear.
 
@@ -65,86 +63,71 @@ I picked 4 apps that are hard in different ways:
 | **Sourced** | Quoted from an official or third-party page. Code checks the quote is really on the page |
 | **Uncertain** | Nothing I found backs it up yet |
 
-## Key decisions
+## Product decisions
 
-Each one comes from something I saw while building or testing.
-
-### 1. The AI writes, code checks
-
-- **What I saw:** in testing, the AI turned DocuSign's "48 hours" into "48 business days".
-- **What I decided:** the AI never grades its own work. Code labels each claim from what it cites, and deletes any wait, cost or user limit whose number and unit aren't in the cited text.
-
-### 2. Difficulty is a range, not one number
-
-- **What I saw:** for Gmail, sign-in is easy, but reading email needs verification and a security assessment.
-- **What I decided:** show a range. One number would mislead one of those two developers.
-
-### 3. Fast models first
-
-- **What I saw:** on the free tier, the bigger Gemini model finished only 3 of 18 writing attempts.
-- **What I decided:** switch to faster, smaller models early.
-- **Trade-off:** live guides are thinner (see Known limits).
-
-### 4. Five fixed steps, not free browsing
-
-- **Why:** a run has to finish in under 2 minutes on free tiers, and I want every run to be explainable.
-- **What I decided:** the same 5 steps every time:
-  1. Identify the app (AI)
-  2. Gather sources: search, read pages, check the OAuth address (code)
-  3. Fill gaps (code)
-  4. Write the guide (AI)
-  5. Check the guide (code)
-
-### 5. Library guides go through the same checks
-
-- **Why:** then they work as an answer key to measure the live agent against.
-
-### 6. Not enough info gives a thin guide, not a refusal
-
-- The guide says what it couldn't find.
-- It drafts an email to the provider asking exactly those questions.
+| What I decided | Why |
+| --- | --- |
+| **The AI writes, code checks.** Code labels every claim, and deletes any wait, cost or user limit whose number isn't in the page it cites. | In testing, the AI turned DocuSign's "48 hours" into "48 business days". |
+| **Every statement links to its source.** Each line on Overview and Steps ends with a number like [3]. It opens the page it came from, or the live check I ran. | You can check anything in one click instead of trusting the AI. |
+| **A review counts for every app only if its page says so.** Otherwise the guide shows it as "only some apps". | The live agent marked Slack's optional Marketplace review and Google's Gmail verification as required for everyone. |
+| **Difficulty is one level, for the hardest case.** The card says "hardest case" and shows the easiest case under it. "Why Very hard?" names the step that sets the rating, then a table of when each harder step applies. | For Gmail, sign-in is easy, but reading email needs Google verification and a yearly security assessment. A range like "Easy to Very hard" was hard to compare, and a plain list of steps was confusing. I copied how car safety ratings and SSL Labs explain a worst-case grade. |
+| **Library guides go through the same checks.** | Then they work as an answer key to measure the live agent against. |
+| **Missing info gives a thin guide, not a refusal.** The guide lists what it couldn't find and drafts an email asking the provider exactly that. | Knowing what's unknown is still useful. |
+| **Each guide has 3 pages: Overview, Steps and References.** | You want the overview first, then the steps to follow, and the sources only when you want to check something. |
+| **Docs before blog posts.** The agent reads the provider's docs first and skips blog posts older than 2 years. References shows each page's date when it's known. | For Xero, the agent read blog posts from 2019–2021 and none of the current docs. |
+| **Each guide says which app it picked.** If a name has two clear meanings (like Sage), the agent asks first. Otherwise the guide has a "Not the app you meant?" link. | The agent used to guess without saying, and a wrong guess wastes a 2-minute run. |
+| **The same 5 steps on every run:** identify the app, gather sources, fill gaps, write, check. The AI does 2 of them, code does the rest. | A run has to finish in under 2 minutes on free tiers, and I want every run to be easy to explain. |
+| **If the AI runs out of quota, show what it found.** The Steps page shows the raw text from the sources instead of an error. | You still get something. That page isn't kept as the app's guide, so the next search tries again. |
+| **Fast models first.** | On the free tier, the bigger Gemini model finished only 3 of 18 writing attempts. The downside is thinner live guides. |
 
 More detail: [docs/DECISIONS.md](docs/DECISIONS.md)
 
-## What I checked
+## Checking a sample: GitHub
 
-### How I checked
+I picked GitHub because it's the one guide I could check both ways: against its sources, and by setting it up myself.
 
-| Check | What I did |
+| How I checked | What I did |
 | --- | --- |
-| Hand tests (7 Dec 2026) | GitHub: full setup. Google: partial. Slack: not tried |
-| Live agent vs library | Ran the live agent on all 4 library apps and compared side by side |
-| Tricky inputs | 10 inputs: a misspelling, a URL, an app with API keys but no OAuth, an obscure app, an ambiguous word, and "banana bread recipe" ([docs/HARDENING.md](docs/HARDENING.md)) |
-| Automated tests | 74 tests (`npm test`) |
+| Set it up by hand (7 Dec 2026) | Created a real OAuth app with Composio's callback and opened the consent screen, then deleted the app. I never generated a client secret. |
+| Re-read the sources (10 Dec 2026) | Code re-read GitHub's 6 docs pages and found all 23 quotes still on them. |
+| Read every claim | Checked each claim against the quote it cites, and looked up the Composio steps in Composio's docs. |
 
-For safety, I never generated a client secret, and I deleted the test apps.
+### What I corrected
 
-### What I fixed
-
-- **GitHub labels were out of date** (found in the hand test):
-  - "Authorization callback URL" is now "Redirect URIs".
-  - The button now says "New OAuth app".
-  - I fixed both. 9 GitHub claims are now Tested.
-- **The agent got LinkedIn's provider wrong** (found comparing with the library):
-  - It named Microsoft, because LinkedIn's docs are on learn.microsoft.com, and it missed every review.
-  - I fixed the identify step. It now separates the company that issues the app from the site that hosts its docs.
+- **Out-of-date labels** (from the hand test): GitHub's docs still say "callback URL", but the form now says "Redirect URIs", and the button says "New OAuth app".
+- **A missing step** (from Composio's docs): you have to set the redirect URI in Composio yourself, because some toolkits default to an older callback that won't match the one you registered on GitHub. I added it to the steps, and added a "redirect error" fix under "If you get stuck".
+- **Steps with no source:** the Composio callback URL and the "Use your own developer credentials" setting weren't cited. Both now cite Composio's docs.
+- **A weak citation:** the guide said GitHub recommends GitHub Apps, but its quote only listed their features. It now quotes GitHub's own words: "In general, GitHub Apps are preferred over OAuth apps."
 
 ### What I learned
 
-- A brand-new GitHub OAuth app shows warnings on its consent screen (not owned by GitHub, created less than a day ago, fewer than 10 users). Early users may hesitate. This is now in the guide.
+- A brand-new app's consent screen warns users that it isn't owned by GitHub, was created less than a day ago and has fewer than 10 users. Early users may hesitate, so this is now in the guide.
+- Checking whether a page changed isn't enough. All 6 pages had "changed" since 6 Dec, but only because GitHub added a "Copy markdown / Ask Copilot" menu. Checking the quotes is what tells you whether the facts changed.
 
 ### What I couldn't verify
 
-- **Slack:** not hand-tested. I don't have a personal Slack workspace.
-- **LinkedIn:** not hand-tested.
-- **Google:** only partly. I created a project, turned on the Gmail API and opened the branding form.
+- **Organisation approval:** this needs an organisation with access restrictions turned on and a second user, which I don't have.
+- **A full connection:** I stopped before generating a client secret, so I never saw a connection go live or ran a tool call.
+- **Rate limits:** the 5,000 requests an hour per user comes from GitHub's docs. I didn't test it.
+
+## Comparing the agent with my hand-checked guides
+
+On 6 Dec I ran the live agent on the same 4 apps as the library and compared its guides with mine:
+
+| App | The agent said | My guide says | What I did |
+| --- | --- | --- | --- |
+| GitHub | No review; organisation owners may need to approve | Same | Nothing to fix |
+| LinkedIn | Easy, no review. It thought the provider was Microsoft, because LinkedIn's docs are on a Microsoft site | Hard for some APIs: LinkedIn reviews them | Fixed how it identifies the app. The next run found the reviews |
+| Slack | Every app needs Slack's review | Only apps listed on the Slack Marketplace | Fixed: a review counts for every app only if its page says so |
+| Gmail | Very hard; wait 5–7 days | Very hard; wait up to about 2 months | Not fixed yet: it merged Google's 3 separate reviews into one |
 
 ## Known limits
 
 - **Free AI models:** Gemini Flash rarely finished in time, so most live guides are written by Flash-Lite. They're thinner: 9–20 claims, against 18–38 in the library.
-- **Too careful about reviews:** the live agent marked optional reviews as required for Slack and Gmail. It also misses gotchas that aren't on a provider's main setup pages.
-- **Old pages:** search sometimes returns outdated pages (e.g. Xero blog posts from 2019–2021).
-- **Unclear names:** the agent rarely stops to ask which app you meant.
+- **Missed gotchas:** the agent misses gotchas that aren't on a provider's main setup pages. (It used to mark optional reviews as required too. Now a review counts for every app only if the cited page says so.)
+- **Undated blog posts:** the agent reads docs before blog posts and skips blog posts older than 2 years. But many blogs (like Xero's, on Medium) hide their date, so References marks those "Date unknown".
+- **Picking the wrong app:** the agent now asks when a name clearly has two meanings (like Sage), but it can still guess wrong. Each guide says which app it picked, with a "Not the app you meant?" link.
+- **Hand tests:** I fully tested GitHub by hand. I didn't test Slack or LinkedIn, and Google only partly.
 - **Capacity:** one live run at a time, and daily caps (60 runs, 15 per visitor) to protect the free quotas.
 
 ## How I'd get to 100 apps

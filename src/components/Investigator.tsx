@@ -12,10 +12,10 @@ import { useRouter } from "next/navigation";
 import type { ProgressEvent, StepId } from "@/lib/pipeline/run";
 
 const STEPS: { id: StepId; label: string; how: string }[] = [
-  { id: "identify", label: "Work out which app and provider you mean", how: "AI call 1" },
+  { id: "identify", label: "Work out which app and provider you mean", how: "AI" },
   { id: "gather", label: "Search and read the provider's docs, and probe its OAuth address", how: "code" },
   { id: "followup", label: "Fill gaps with targeted searches", how: "code" },
-  { id: "write", label: "Write the guide, citing numbered passages", how: "AI call 2" },
+  { id: "write", label: "Write the guide, citing numbered passages", how: "AI" },
   { id: "check", label: "Check every quote and number, label the evidence, rate difficulty", how: "code" },
 ];
 
@@ -33,7 +33,6 @@ export function Investigator({ autoRun }: { autoRun?: string }) {
   const [running, setRunning] = useState(false);
   const [status, setStatus] = useState<Record<string, StepStatus>>({});
   const [details, setDetails] = useState<Record<string, string>>({});
-  const [log, setLog] = useState<string[]>([]);
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [elapsed, setElapsed] = useState(0);
@@ -71,7 +70,6 @@ export function Investigator({ autoRun }: { autoRun?: string }) {
       setLookup(null);
       setCandidates([]);
       setError(null);
-      setLog([]);
       setStatus({});
       setDetails({});
       setRunning(true);
@@ -103,8 +101,6 @@ export function Investigator({ autoRun }: { autoRun?: string }) {
             if (e.type === "step") {
               setStatus((s) => ({ ...s, [e.step]: e.status }));
               if (e.detail) setDetails((d) => ({ ...d, [e.step]: e.detail! }));
-            } else if (e.type === "log") {
-              setLog((l) => [...l, e.message]);
             } else if (e.type === "candidates") {
               finished = true;
               settle("done");
@@ -178,7 +174,7 @@ export function Investigator({ autoRun }: { autoRun?: string }) {
       </form>
       {!running && !lookup && !error && candidates.length === 0 ? (
         <p className="mt-2 text-sm text-stone-500">
-          Try one that is not in the library:{" "}
+          Try:{" "}
           {examples.map((x, i) => (
             <span key={x}>
               {i > 0 ? ", " : ""}
@@ -190,7 +186,7 @@ export function Investigator({ autoRun }: { autoRun?: string }) {
               </button>
             </span>
           ))}
-          . A live run takes one to two minutes.
+          . It takes up to 2 minutes.
         </p>
       ) : null}
 
@@ -259,16 +255,6 @@ export function Investigator({ autoRun }: { autoRun?: string }) {
               );
             })}
           </ol>
-          {log.length ? (
-            <details className="mt-3" open={running}>
-              <summary className="cursor-pointer text-xs text-stone-500">Live log ({log.length})</summary>
-              <ol className="mt-1 max-h-48 space-y-0.5 overflow-y-auto font-mono text-xs text-stone-600">
-                {log.map((l, i) => (
-                  <li key={i}>{l}</li>
-                ))}
-              </ol>
-            </details>
-          ) : null}
         </div>
       ) : null}
 

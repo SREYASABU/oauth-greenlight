@@ -1,130 +1,79 @@
 /**
- * Every claim in the guide, grouped the way the brief asks:
- * what we tested, what sources support, and what remains uncertain.
- * Then the sources we read and the live checks of the provider's OAuth address.
+ * The References page: one numbered list that every "[n]" on the Overview and
+ * Steps pages points to.
+ *  - Sources: the pages the guide was written from.
+ *  - Live checks: calls to the provider's public OAuth address, and our hand
+ *    tests in its console.
  */
-import { evidenceGroup, type Guide } from "@/lib/schema/guide";
-import { Card, EvidenceBadge, SectionTitle } from "./ui";
+import type { Guide } from "@/lib/schema/guide";
+import { buildReferences, type SourceRef } from "@/lib/references";
+import { Card, hostOf, SectionTitle, shortDate } from "./ui";
 
-const GROUPS = [
-  { key: "Tested", blurb: "We did it ourselves: a hand test in the real console, or a live check of the provider's public OAuth address." },
-  { key: "Sourced", blurb: "A source says so, and code found the quoted words on the saved copy of that page." },
-  { key: "Uncertain", blurb: "We could not check it: no source, or the quote was not on the page. Treat as a lead, not a fact." },
-] as const;
+function originLabel(s: SourceRef): string {
+  if (s.origin === "provider") return s.blog ? "Provider's blog" : "Provider's own docs";
+  return s.blog ? "Third-party blog" : "Third-party site";
+}
+
+/** "Mar 2019" */
+function monthYear(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+}
+
+const NUM = "w-5 shrink-0 text-right text-sm tabular-nums text-stone-400";
+const ROW = "flex scroll-mt-20 gap-3 rounded py-2.5 first:pt-0 last:pb-0 target:bg-emerald-50";
+const LINK = "text-sm font-medium text-stone-900 underline decoration-stone-300 underline-offset-2 hover:decoration-stone-900";
 
 export function EvidenceLedger({ guide }: { guide: Guide }) {
-  const sourceById = new Map(guide.sources.map((s) => [s.id, s]));
+  const { sources, checks } = buildReferences(guide);
   return (
-    <Card>
-      <SectionTitle sub="Click any evidence label on this page to see the words it rests on. Here is the full list.">How we know</SectionTitle>
-      <div className="space-y-5">
-        {GROUPS.map(({ key, blurb }) => {
-          const claims = guide.claims.filter((c) => evidenceGroup(c.status) === key);
-          return (
-            <div key={key}>
-              <h3 className="font-semibold">
-                {key} <span className="font-normal text-stone-500">({claims.length})</span>
-              </h3>
-              <p className="text-xs text-stone-500">{blurb}</p>
-              {claims.length === 0 ? (
-                <p className="mt-2 text-sm text-stone-500">None.</p>
-              ) : (
-                <ul className="mt-2 space-y-2">
-                  {claims.map((c) => {
-                    const src = c.sourceId ? sourceById.get(c.sourceId) : undefined;
-                    return (
-                      <li key={c.id} className="rounded-lg border border-stone-100 bg-stone-50/60 p-3 text-sm">
-                        <div className="flex flex-wrap items-start gap-2">
-                          <EvidenceBadge status={c.status} />
-                          <span className="min-w-0 flex-1">{c.text}</span>
-                        </div>
-                        {c.quote ? <blockquote className="mt-1.5 border-l-2 border-stone-300 pl-2 text-xs italic text-stone-600">“{c.quote}”</blockquote> : null}
-                        {src ? (
-                          <p className="mt-1 text-xs text-stone-500">
-                            <a href={src.url} target="_blank" rel="noreferrer" className="underline">
-                              {src.title}
-                            </a>{" "}
-                            · read {src.fetchedAt.slice(0, 10)}
-                          </p>
-                        ) : null}
-                        {c.note ? <p className="mt-1 text-xs text-amber-800">{c.note}</p> : null}
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </div>
-          );
-        })}
-      </div>
-
-      {guide.meta.evidencePassages?.length ? (
-        <details className="mt-6" open>
-          <summary className="cursor-pointer font-semibold">Raw evidence we gathered ({guide.meta.evidencePassages.length} passages)</summary>
-          <ul className="mt-2 space-y-2">
-            {guide.meta.evidencePassages.map((p, i) => (
-              <li key={i} className="rounded-lg border border-stone-100 p-3 text-xs">
-                <div className="font-medium text-stone-700">On: {p.question}</div>
-                <p className="mt-1 whitespace-pre-line text-stone-600">{p.text}</p>
-                {sourceById.get(p.sourceId) ? (
-                  <a href={sourceById.get(p.sourceId)!.url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-stone-500 underline">
-                    {sourceById.get(p.sourceId)!.title}
-                  </a>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        </details>
-      ) : null}
-
-      <details className="mt-6">
-        <summary className="cursor-pointer font-semibold">
-          Sources read ({guide.sources.filter((s) => s.readOk).length}) and live checks ({guide.probes.length})
-        </summary>
-        <ul className="mt-2 space-y-1 text-sm">
-          {guide.sources.map((s) => (
-            <li key={s.id} className="flex flex-wrap gap-x-2">
-              <a href={s.url} target="_blank" rel="noreferrer" className="underline">
-                {s.title}
-              </a>
-              <span className="text-xs text-stone-500">
-                {s.publisher === "official" ? "provider's own site" : "third-party"} · read {s.fetchedAt.slice(0, 10)}
-                {s.readOk ? "" : " · could not read the page"}
-              </span>
+    <>
+      <Card>
+        <SectionTitle>Sources</SectionTitle>
+        <ol className="divide-y divide-stone-100">
+          {sources.map((s) => (
+            <li key={s.n} id={`ref-${s.n}`} className={ROW}>
+              <span className={NUM}>{s.n}</span>
+              <div className="min-w-0">
+                <a href={s.url} target="_blank" rel="noreferrer" className={LINK}>
+                  {s.title}
+                </a>
+                <p className="mt-0.5 text-xs text-stone-500">
+                  {hostOf(s.url)} · {originLabel(s)}
+                  {s.datedOn ? ` · Dated ${monthYear(s.datedOn)}` : s.blog ? " · Date unknown" : ""} · Read {shortDate(s.readOn)}
+                  {s.readOk ? "" : " · We couldn't open the page"}
+                  {s.old ? <span className="font-medium text-amber-700"> · May be out of date</span> : null}
+                </p>
+              </div>
             </li>
           ))}
-        </ul>
-        {guide.probes.length ? (
-          <div className="mt-4 space-y-2">
-            {guide.probes.map((p) => (
-              <div key={p.url} className="rounded-lg border border-stone-100 p-3 font-mono text-xs text-stone-600">
-                <div>
-                  GET {p.url} → {p.httpStatus ?? "no answer"} · checked {p.checkedAt.slice(0, 16).replace("T", " ")} UTC
-                </div>
-                {p.ok ? (
-                  <>
-                    <div>authorization: {p.authorizationEndpoint ?? "-"}</div>
-                    <div>token: {p.tokenEndpoint ?? "-"}</div>
-                    <div>PKCE: {p.pkceMethods.length ? p.pkceMethods.join(", ") : "not advertised"}</div>
-                    <div>self-registration: {p.registrationEndpoint ?? "not offered"}</div>
-                  </>
-                ) : null}
-              </div>
-            ))}
-          </div>
-        ) : null}
-      </details>
+        </ol>
+      </Card>
 
-      {guide.meta.runLog.length ? (
-        <details className="mt-4">
-          <summary className="cursor-pointer font-semibold">What the agent did ({guide.meta.runLog.length} steps)</summary>
-          <ol className="mt-2 list-decimal space-y-0.5 pl-5 font-mono text-xs text-stone-600">
-            {guide.meta.runLog.map((l, i) => (
-              <li key={i}>{l}</li>
+      {checks.length ? (
+        <Card>
+          <SectionTitle>Live checks</SectionTitle>
+          <ol className="divide-y divide-stone-100">
+            {checks.map((c) => (
+              <li key={c.n} id={`ref-${c.n}`} className={ROW}>
+                <span className={NUM}>{c.n}</span>
+                <div className="min-w-0">
+                  {c.kind === "probe" && c.url ? (
+                    <a href={c.url} target="_blank" rel="noreferrer" className={`break-all ${LINK}`}>
+                      {c.url.replace(/^https?:\/\//, "")}
+                    </a>
+                  ) : (
+                    <p className="text-sm font-medium text-stone-900">{c.result}</p>
+                  )}
+                  <p className="mt-0.5 text-xs text-stone-500">
+                    {c.kind === "probe" ? `We called the provider's public OAuth address · ${c.result}` : `Hand test${c.url ? ` · ${hostOf(c.url)}` : ""}`} ·{" "}
+                    {shortDate(c.on)}
+                  </p>
+                </div>
+              </li>
             ))}
           </ol>
-        </details>
+        </Card>
       ) : null}
-    </Card>
+    </>
   );
 }

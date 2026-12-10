@@ -90,6 +90,8 @@ export const SourceSchema = z.object({
   fetchedAt: z.string(),
   via: z.enum(["search", "direct", "reader", "manual"]),
   readOk: z.boolean(),
+  /** The page's own date ("2019-03-04"), when we could tell. Older guides do not have it. */
+  publishedOn: z.string().nullable().optional(),
 });
 export type Source = z.infer<typeof SourceSchema>;
 
@@ -220,9 +222,28 @@ export const GuideSchema = z.object({
     evidencePassages: z
       .array(z.object({ question: z.string(), sourceId: z.string(), text: z.string() }))
       .nullable(),
+    /** Live guides: which app the agent took the search to mean, and what else it could have meant. */
+    identified: z
+      .object({
+        input: z.string(),
+        description: z.string(),
+        alternatives: z.array(z.object({ name: z.string(), domain: z.string(), description: z.string() })),
+      })
+      .nullable()
+      .optional(),
   }),
 });
 export type Guide = z.infer<typeof GuideSchema>;
+
+/** The stages worth showing: one marked "not needed" with no steps or reviews in it is left out. */
+export function visibleStages(g: Pick<Guide, "stages" | "steps" | "gates">): Stage[] {
+  return g.stages.filter(
+    (st) =>
+      st.status !== "not_needed" ||
+      g.steps.some((s) => s.stage === st.stage) ||
+      g.gates.some((x) => x.stage === st.stage && x.kind !== "none"),
+  );
+}
 
 export const STAGE_TITLES: Record<number, string> = {
   1: "Set it up and test it yourself",
